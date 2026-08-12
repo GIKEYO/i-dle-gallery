@@ -23,8 +23,13 @@
     {"id":"yt-demo-1","videoId":"dQw4w9WgXcQ","title":"i-dle — OFFICIAL CHANNEL (demo)","date":"2026-08-01","thumbnail":"https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"}
   ],
   "social": [
-    {"type":"x","url":"https://x.com/official_i_dle/status/REPLACE_WITH_TWEET_ID","member":"GROUP"},
-    {"type":"instagram","url":"https://www.instagram.com/p/REPLACE_WITH_POST_ID/","member":"SOYEON"}
+    {"type":"x","url":"https://x.com/official_i_dle","member":"GROUP"},
+    {"type":"instagram","url":"https://www.instagram.com/i_dle_official/","member":"GROUP"}
+    {"type":"instagram","url":"https://www.instagram.com/noodle.zip/","member":"MIYEON"}
+    {"type":"instagram","url":"https://www.instagram.com/min.nicha/","member":"MINNIE"}
+    {"type":"instagram","url":"https://www.instagram.com/tiny.pretty.j/","member":"SOYEON"}
+    {"type":"instagram","url":"https://www.instagram.com/yuqisong.923/","member":"YUQI"}
+    {"type":"instagram","url":"https://www.instagram.com/yeh.shaa_/","member":"SHUHUA"}
   ],
   "music": [
     {"title":"Sample Track 01","artist":"i-dle Gallery","art":"i-dle","audio":"assets/music/sample-01.mp3"},
