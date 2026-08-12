@@ -1,6 +1,9 @@
-const state = { member: 'ALL', introSeen: false };
+const state = { member: 'ALL', introSeen: false, page: 1 };
 let media = null;
+let lightboxItem = null;
+let lightboxIndex = 0;
 const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/16HKKse5bNiwoQ7rG0sM50VkYPOHyO5rM1DlSdWl4WZY/export?format=csv';
+const PAGE_SIZE = 12;
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -15,12 +18,18 @@ async function loadData() {
   ]);
   media = content;
   media.items = sheetRows.filter(r => r.type === 'item').map(r => ({
-    id: r.id, title: r.title, member: r.member, date: r.date, source: r.source, image: r.image,
-  }));
-  media.photos = sheetRows.filter(r => r.type === 'photo').map(r => ({ title: r.title, image: r.image }));
+    id: r.id, title: r.title, member: r.member, date: r.date, source: r.source,
+    images: splitImages(r.image), link: r.link || '',
+  })).filter(r => r.images.length);
+  media.photos = sheetRows.filter(r => r.type === 'photo').map(r => ({ title: r.title, image: splitImages(r.image)[0] }));
   renderLatest();
   renderPhotos();
   renderSocial();
+}
+
+// 同一則貼文的多張圖用 | 隔開
+function splitImages(value) {
+  return String(value || '').split('|').map(s => s.trim()).filter(Boolean);
 }
 
 async function fetchSheetRows(url) {
@@ -54,20 +63,63 @@ function parseCsv(text) {
 
 function renderLatest() {
   const list = (media.items || []).filter(x => state.member === 'ALL' || x.member === state.member);
-  $('#resultCount').textContent = `${list.length} ARCHIVES`;
-  $('#galleryGrid').innerHTML = list.map(item => `
+  const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (state.page > pageCount) state.page = pageCount;
+  const pageList = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+
+  $('#resultCount').textContent = pageCount > 1
+    ? `${list.length} ARCHIVES · ${state.page}/${pageCount}`
+    : `${list.length} ARCHIVES`;
+
+  $('#galleryGrid').innerHTML = pageList.map(item => `
     <article class="gallery-card" data-id="${item.id}" tabindex="0">
-      <img loading="lazy" src="${item.image}" alt="${escapeHtml(item.title)}">
+      <img loading="lazy" src="${item.images[0]}" alt="${escapeHtml(item.title)}">
       <div class="card-overlay">
         <div><div class="card-title">${escapeHtml(item.title)}</div><div class="card-meta">${item.member} · ${item.date}</div></div>
         <span class="source-badge">${item.source}</span>
       </div>
+      ${item.images.length > 1 ? `<span class="count-badge">1/${item.images.length}</span>` : ''}
     </article>`).join('');
+
   $$('.gallery-card').forEach(card => {
-    const item = list.find(x => x.id === card.dataset.id);
+    const item = pageList.find(x => x.id === card.dataset.id);
     card.addEventListener('click', () => openLightbox(item));
     card.addEventListener('keydown', e => { if (e.key === 'Enter') openLightbox(item); });
   });
+
+  renderPagination(pageCount);
+}
+
+function renderPagination(pageCount) {
+  const nav = $('#pagination');
+  if (pageCount <= 1) { nav.innerHTML = ''; return; }
+  const pages = pageNumbers(state.page, pageCount);
+  nav.innerHTML = [
+    `<button class="page-btn" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>‹ PREV</button>`,
+    ...pages.map(p => p === '...'
+      ? '<span class="page-gap">…</span>'
+      : `<button class="page-btn ${p === state.page ? 'active' : ''}" data-page="${p}">${p}</button>`),
+    `<button class="page-btn" data-page="${state.page + 1}" ${state.page === pageCount ? 'disabled' : ''}>NEXT ›</button>`,
+  ].join('');
+  $$('#pagination .page-btn').forEach(btn => btn.addEventListener('click', () => {
+    if (btn.disabled) return;
+    state.page = Number(btn.dataset.page);
+    renderLatest();
+    document.getElementById('latest').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+}
+
+// 頁數多的時候只顯示目前頁附近的頁碼，中間用 … 省略
+function pageNumbers(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const out = [1];
+  const from = Math.max(2, current - 1);
+  const to = Math.min(total - 1, current + 1);
+  if (from > 2) out.push('...');
+  for (let i = from; i <= to; i++) out.push(i);
+  if (to < total - 1) out.push('...');
+  out.push(total);
+  return out;
 }
 
 function renderPhotos() {
@@ -95,13 +147,37 @@ function renderSocial() {
 
 function openLightbox(item) {
   if (!item) return;
-  $('#lightboxImage').src = item.image;
-  $('#lightboxImage').alt = item.title;
+  lightboxItem = item;
+  lightboxIndex = 0;
+  showLightboxImage();
   $('#lightboxMeta').textContent = `${item.title}  ·  ${item.member}  ·  ${item.date}  ·  ${item.source}`;
+  const link = $('#lightboxLink');
+  if (item.link) { link.href = item.link; link.style.display = ''; }
+  else link.style.display = 'none';
   $('#lightbox').classList.add('open');
   $('#lightbox').setAttribute('aria-hidden', 'false');
 }
+
+function showLightboxImage() {
+  if (!lightboxItem) return;
+  const images = lightboxItem.images;
+  const multi = images.length > 1;
+  $('#lightboxImage').src = images[lightboxIndex];
+  $('#lightboxImage').alt = lightboxItem.title;
+  $('#lightboxCount').textContent = multi ? `${lightboxIndex + 1} / ${images.length}` : '';
+  $('#lightboxPrev').style.display = multi ? '' : 'none';
+  $('#lightboxNext').style.display = multi ? '' : 'none';
+}
+
+function stepLightbox(delta) {
+  if (!lightboxItem) return;
+  const len = lightboxItem.images.length;
+  lightboxIndex = (lightboxIndex + delta + len) % len;
+  showLightboxImage();
+}
+
 function closeLightbox() {
+  lightboxItem = null;
   $('#lightbox').classList.remove('open');
   $('#lightbox').setAttribute('aria-hidden', 'true');
 }
@@ -112,6 +188,7 @@ function setupFilters() {
     $$('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.member = btn.dataset.member;
+    state.page = 1;
     renderLatest();
   }));
 }
@@ -132,5 +209,12 @@ setupIntro();
 setupReveal();
 $('#lightboxClose').addEventListener('click', closeLightbox);
 $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+$('#lightboxPrev').addEventListener('click', e => { e.stopPropagation(); stepLightbox(-1); });
+$('#lightboxNext').addEventListener('click', e => { e.stopPropagation(); stepLightbox(1); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+  if (!lightboxItem) return;
+  if (e.key === 'ArrowLeft') stepLightbox(-1);
+  if (e.key === 'ArrowRight') stepLightbox(1);
+});
 loadData().catch(err => { console.error(err); $('#galleryGrid').innerHTML = `<div style="grid-column:1/-1;padding:2rem;color:#777">Unable to load gallery data.</div>`; });

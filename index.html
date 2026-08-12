@@ -66,14 +66,15 @@
       </div>
       <div class="filters" role="group" aria-label="Gallery filters">
         <button class="filter-btn active" data-member="ALL">ALL</button>
-        <button class="filter-btn" data-member="SOYEON">SOYEON</button>
+        <button class="filter-btn" data-member="GROUP">GROUP</button>
         <button class="filter-btn" data-member="MIYEON">MIYEON</button>
         <button class="filter-btn" data-member="MINNIE">MINNIE</button>
+        <button class="filter-btn" data-member="SOYEON">SOYEON</button>
         <button class="filter-btn" data-member="YUQI">YUQI</button>
         <button class="filter-btn" data-member="SHUHUA">SHUHUA</button>
-        <button class="filter-btn" data-member="GROUP">GROUP</button>
       </div>
       <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+      <nav id="pagination" class="pagination" aria-label="Gallery pages"></nav>
     </section>
 
     <section id="photos" class="section reveal">
@@ -131,8 +132,14 @@
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button id="lightboxClose" class="lightbox-close" aria-label="Close">×</button>
     <div class="lightbox-inner">
-      <img id="lightboxImage" alt="" />
+      <div class="lightbox-stage">
+        <button id="lightboxPrev" class="lightbox-nav prev" aria-label="Previous image">‹</button>
+        <img id="lightboxImage" alt="" />
+        <button id="lightboxNext" class="lightbox-nav next" aria-label="Next image">›</button>
+        <span id="lightboxCount" class="lightbox-count"></span>
+      </div>
       <div id="lightboxMeta" class="lightbox-meta"></div>
+      <a id="lightboxLink" class="lightbox-link" href="#" target="_blank" rel="noopener">VIEW POST ↗</a>
     </div>
   </div>
 
