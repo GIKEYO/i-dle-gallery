@@ -21,9 +21,7 @@ async function loadData() {
     id: r.id, title: r.title, member: r.member, date: r.date, source: r.source,
     images: splitImages(r.image), link: r.link || '',
   })).filter(r => r.images.length);
-  media.photos = sheetRows.filter(r => r.type === 'photo').map(r => ({ title: r.title, image: splitImages(r.image)[0] }));
   renderLatest();
-  renderPhotos();
   renderSocial();
 }
 
@@ -120,11 +118,6 @@ function pageNumbers(current, total) {
   if (to < total - 1) out.push('...');
   out.push(total);
   return out;
-}
-
-function renderPhotos() {
-  $('#photoStrip').innerHTML = (media.photos || []).slice(0, 5).map(item => `
-    <div class="photo-thumb" title="${escapeHtml(item.title)}"><img loading="lazy" src="${item.image}" alt="${escapeHtml(item.title)}"></div>`).join('');
 }
 
 function renderSocial() {
