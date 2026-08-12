@@ -1,16 +1,55 @@
 const state = { member: 'ALL', introSeen: false };
 let media = null;
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/16HKKse5bNiwoQ7rG0sM50VkYPOHyO5rM1DlSdWl4WZY/export?format=csv';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
 async function loadData() {
-  const res = await fetch('data/content.json');
-  if (!res.ok) throw new Error('Failed to load data/content.json');
-  media = await res.json();
+  const [content, sheetRows] = await Promise.all([
+    fetch('data/content.json').then(res => {
+      if (!res.ok) throw new Error('Failed to load data/content.json');
+      return res.json();
+    }),
+    fetchSheetRows(SHEET_CSV_URL),
+  ]);
+  media = content;
+  media.items = sheetRows.filter(r => r.type === 'item').map(r => ({
+    id: r.id, title: r.title, member: r.member, date: r.date, source: r.source, image: r.image,
+  }));
+  media.photos = sheetRows.filter(r => r.type === 'photo').map(r => ({ title: r.title, image: r.image }));
   renderLatest();
   renderPhotos();
   renderSocial();
+}
+
+async function fetchSheetRows(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to load Google Sheet');
+  return parseCsv(await res.text());
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQuotes = false; }
+      else field += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (c === '\r') { /* skip */ }
+    else field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  const header = (rows.shift() || []).map(h => h.trim());
+  return rows.filter(r => r.some(v => v.trim())).map(r => {
+    const obj = {};
+    header.forEach((h, i) => obj[h] = (r[i] || '').trim());
+    return obj;
+  });
 }
 
 function renderLatest() {

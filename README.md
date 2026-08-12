@@ -11,8 +11,23 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 - **Videos** — embeds a YouTube playlist directly (native YouTube player UI includes the playlist sidebar to pick any video)
 - **Music** — embeds the same YouTube playlist with `shuffle=1` for random playback
 - **X / Instagram 嵌入** — X 用官方 timeline widget 顯示該帳號的即時貼文；Instagram 用官方 embed.js 顯示個人檔案卡片，皆為官方嵌入元件，合法且穩定
-- JSON data layer in `data/content.json`
+- **items / photos 資料來源是 Google Sheet**，不用改程式碼、不用推 GitHub 就能新增照片（見下方說明）
+- Social 帳號設定在 `data/content.json`
 - GitHub Pages-ready static project
+
+## 新增照片（items / photos）
+
+items（主畫廊）跟 photos（下方小圖列）的資料來自 Google Sheet，網址寫在 `js/app.js` 開頭的 `SHEET_CSV_URL`。
+
+1. 打開該試算表（連結見 `SHEET_CSV_URL` 所指的 spreadsheet ID）
+2. 新增一列，欄位：
+   - `type`：`item`（主畫廊）或 `photo`（下方小圖列）
+   - `id`：只有 item 需要，隨意不重複的編號
+   - `title` / `member` / `date` / `source`：文字資訊，photo 可留空
+   - `image`：圖片網址（必填）
+3. 存檔後重新整理網站就會看到新照片，不用改程式碼或推送 GitHub
+
+> 試算表的共用權限必須設成「知道連結的任何人 / 檢視者」，網站才能讀取到資料。
 
 ## 更換影片 / 音樂播放清單
 
@@ -50,7 +65,7 @@ Then open `http://localhost:8080`.
 
 ## Replace media
 
-Edit `data/content.json` for photos and social accounts. Videos and music come from the YouTube playlist embedded in `index.html` (see above).
+Photos (items / photos) come from the Google Sheet — see "新增照片" above. Social accounts are in `data/content.json`. Videos and music come from the YouTube playlist embedded in `index.html` (see above).
 
 ## Next integration layer
 
