@@ -4,6 +4,9 @@
 const YT_DATA_URL = 'data/youtube.json';
 const players = [];
 
+// 進站後隔多久自動開始播放 music 區塊
+const MUSIC_AUTOPLAY_DELAY = 10000;
+
 class Player {
   constructor(root) {
     this.root = root;
@@ -31,10 +34,14 @@ class Player {
     this.shuffleBtn.classList.toggle('active', this.shuffle);
     this.shuffleBtn.setAttribute('aria-pressed', String(this.shuffle));
 
+    // 使用者自己動過播放器之後，就不要再自動搶播
+    this.touched = false;
+
     this.bind();
   }
 
   bind() {
+    this.root.addEventListener('click', () => { this.touched = true; });
     this.root.querySelector('.ctrl.prev').addEventListener('click', () => this.step(-1));
     this.root.querySelector('.ctrl.next').addEventListener('click', () => this.step(1));
 
@@ -110,6 +117,12 @@ class Player {
     else this.pending = track.videoId;
   }
 
+  /** 隨機挑一首開始播。瀏覽器擋掉自動播放時會安靜失敗，使用者仍可自己按播放。 */
+  playRandom() {
+    if (!this.tracks.length) return;
+    this.play(Math.floor(Math.random() * this.tracks.length));
+  }
+
   step(delta) {
     if (!this.tracks.length) return;
     if (this.shuffle && delta > 0) {
@@ -173,6 +186,33 @@ async function loadPlayers() {
     const items = data.playlists?.[p.key]?.items || [];
     p.setTracks(items.filter(x => x.videoId));
   });
+
+  scheduleMusicAutoplay();
+}
+
+/**
+ * 進入畫廊 10 秒後自動隨機播放 music 區塊。
+ * 瀏覽器規定要有使用者互動才能播放有聲音的內容，按下 ENTER GALLERY 就滿足這個條件；
+ * 如果仍被擋下（例如 Safari），只會靜靜地不播，使用者按播放鍵一樣能聽。
+ */
+function scheduleMusicAutoplay() {
+  const music = players.find(p => p.key === 'music');
+  if (!music || !music.tracks.length) return;
+
+  const start = () => {
+    if (music.touched) return;      // 使用者已經自己操作過就不搶播
+    music.playRandom();
+  };
+
+  const intro = document.getElementById('intro');
+  const enterBtn = document.getElementById('enterBtn');
+
+  // 這次瀏覽階段已看過開場動畫的話，直接從現在開始計時
+  if (!intro || intro.classList.contains('hide') || !enterBtn) {
+    setTimeout(start, MUSIC_AUTOPLAY_DELAY);
+    return;
+  }
+  enterBtn.addEventListener('click', () => setTimeout(start, MUSIC_AUTOPLAY_DELAY), { once: true });
 }
 
 // YouTube IFrame API 載入完成後才能建立播放器
