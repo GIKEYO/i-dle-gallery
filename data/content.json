@@ -1,8 +1,4 @@
 {
-  "youtube": {
-    "channelId": "REPLACE_WITH_CHANNEL_ID",
-    "note": "去 YouTube 頻道頁面右鍵『檢視原始碼』搜尋 channelId 或用 https://commentpicker.com/youtube-channel-id.php 查詢，填入這裡後 GitHub Actions 會自動更新 videos。"
-  },
   "items": [
     {"id":"001","title":"ARCHIVE 001","member":"GROUP","date":"2026-08-12","source":"LOCAL","image":"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85"},
     {"id":"002","title":"MIDNIGHT FRAME","member":"MINNIE","date":"2026-08-10","source":"IG","image":"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85"},
@@ -19,9 +15,6 @@
     {"title":"Archive 04","image":"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80"},
     {"title":"Archive 05","image":"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=80"}
   ],
-  "videos": [
-    {"id":"yt-demo-1","videoId":"dQw4w9WgXcQ","title":"i-dle — OFFICIAL CHANNEL (demo)","date":"2026-08-01","thumbnail":"https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"}
-  ],
   "social": [
     {"type":"x","url":"https://x.com/official_i_dle","member":"GROUP"},
     {"type":"instagram","url":"https://www.instagram.com/i_dle_official/","member":"GROUP"},
@@ -30,9 +23,5 @@
     {"type":"instagram","url":"https://www.instagram.com/tiny.pretty.j/","member":"SOYEON"},
     {"type":"instagram","url":"https://www.instagram.com/yuqisong.923/","member":"YUQI"},
     {"type":"instagram","url":"https://www.instagram.com/yeh.shaa_/","member":"SHUHUA"}
-  ],
-  "music": [
-    {"title":"Sample Track 01","artist":"i-dle Gallery","art":"i-dle","audio":"assets/music/sample-01.mp3"},
-    {"title":"Sample Track 02","artist":"i-dle Gallery","art":"IDLE","audio":"assets/music/sample-02.mp3"}
   ]
 }
