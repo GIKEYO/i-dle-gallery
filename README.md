@@ -8,8 +8,7 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 - Responsive masonry-style photo gallery，每頁 12 筆並附分頁
 - Member filtering: ALL / GROUP / MIYEON / MINNIE / SOYEON / YUQI / SHUHUA
 - Lightbox photo viewer — 多張圖的貼文可左右切換（也支援鍵盤 ←→），並附原貼文連結
-- **Videos** — embeds a YouTube playlist directly (native YouTube player UI includes the playlist sidebar to pick any video)
-- **Music** — embeds the same YouTube playlist with `shuffle=1` for random playback
+- **Videos / Music** — 自訂 YouTube 播放器：側欄歌曲清單、搜尋、上下首、隨機、單曲循環、播完自動下一首。曲目資料由 GitHub Actions 用 YouTube Data API 定期同步
 - **X / Instagram 嵌入** — X 用官方 timeline widget 顯示該帳號的即時貼文；Instagram 用官方 embed.js 顯示個人檔案卡片，皆為官方嵌入元件，合法且穩定
 - **畫廊資料來源是 Google Sheet**，不用改程式碼、不用推 GitHub 就能新增照片（見下方說明）
 - Social 帳號設定在 `data/content.json`
@@ -44,9 +43,23 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 會自動補齊標題列、依 `image` 第一張圖去除重複、寫入後依日期排序。
 帶 `"mode": "replace"` 會先清空既有資料整批換新，不帶則是只附加新資料。
 
-## 更換影片 / 音樂播放清單
+## Videos / Music 播放清單
 
-打開 `index.html`，搜尋 `list=PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X`（Videos 與 Music 區塊各出現一次），換成你要的 YouTube 播放清單 ID 即可。
+曲目資料存在 `data/youtube.json`，由 `.github/workflows/update-youtube.yml` 每 6 小時執行 `scripts/fetch-youtube.js` 更新（也可以到 Actions 分頁手動按 Run workflow 立即更新）。
+
+**前置設定**：需要一組 YouTube Data API v3 金鑰，存成 repo 的 Actions secret，名稱 `YOUTUBE_API_KEY`。
+金鑰不要寫進程式碼或前端 JS。
+
+**更換播放清單**：改 `scripts/fetch-youtube.js` 開頭 `PLAYLISTS` 裡的 id，或在 workflow 加上環境變數 `YOUTUBE_VIDEOS_PLAYLIST_ID` / `YOUTUBE_MUSIC_PLAYLIST_ID` 覆寫。同時記得更新 `index.html` 裡兩個 `OPEN PLAYLIST` 連結。
+
+目前設定：
+
+| 區塊 | 播放清單 |
+|------|---------|
+| videos | `PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X` |
+| music | `OLAK5uy_nsqlD2_RJ-HE2rjfygPHv76qT2cGLW_QI` |
+
+> API 免費額度為每天 10,000 單位，抓一次播放清單約 1 單位，每 6 小時跑一次完全用不完。
 
 ## 新增 X / Instagram 帳號
 
