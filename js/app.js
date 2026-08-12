@@ -10,7 +10,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 async function loadData() {
   const [content, sheetRows] = await Promise.all([
-    fetch('data/content.json').then(res => {
+    fetch(`data/content.json?v=${Date.now()}`).then(res => {
       if (!res.ok) throw new Error('Failed to load data/content.json');
       return res.json();
     }),
@@ -123,18 +123,10 @@ function pageNumbers(current, total) {
 function renderSocial() {
   const list = media.social || [];
   const grid = $('#socialGrid');
-  if (!list.length) { grid.innerHTML = '<p class="social-empty">尚未加入任何 X / Instagram 網址。</p>'; return; }
-  grid.innerHTML = list.map(p => {
-    if (p.type === 'x') {
-      return `<div class="social-card social-x"><a class="twitter-timeline" data-theme="dark" data-height="420" href="${p.url}">Tweets by ${escapeHtml(p.member || '')}</a></div>`;
-    }
-    if (p.type === 'instagram') {
-      return `<div class="social-card social-ig"><blockquote class="instagram-media" data-instgrm-permalink="${p.url}" data-instgrm-version="14"></blockquote></div>`;
-    }
-    return '';
-  }).join('');
+  if (!list.length) { grid.innerHTML = '<p class="social-empty">尚未加入任何 Instagram 帳號。</p>'; return; }
+  grid.innerHTML = list.map(p => `
+    <div class="social-card social-ig"><blockquote class="instagram-media" data-instgrm-permalink="${p.url}" data-instgrm-version="14"></blockquote></div>`).join('');
   // 官方 widget script 只有在頁面第一次載入時會自動掃描,動態插入的內容要手動再叫一次
-  if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(grid);
   if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
 }
 

@@ -9,7 +9,7 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 - Member filtering: ALL / GROUP / MIYEON / MINNIE / SOYEON / YUQI / SHUHUA
 - Lightbox photo viewer — 多張圖的貼文可左右切換（也支援鍵盤 ←→），並附原貼文連結
 - **Videos / Music** — 自訂 YouTube 播放器：側欄歌曲清單、搜尋、上下首、隨機、單曲循環、播完自動下一首。曲目資料由 GitHub Actions 用 YouTube Data API 定期同步
-- **X / Instagram 嵌入** — X 用官方 timeline widget 顯示該帳號的即時貼文；Instagram 用官方 embed.js 顯示個人檔案卡片，皆為官方嵌入元件，合法且穩定
+- **Instagram 嵌入** — 用官方 embed.js 顯示各帳號的個人檔案卡片，合法且穩定
 - **畫廊資料來源是 Google Sheet**，不用改程式碼、不用推 GitHub 就能新增照片（見下方說明）
 - Social 帳號設定在 `data/content.json`
 - GitHub Pages-ready static project
@@ -61,18 +61,17 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 
 > API 免費額度為每天 10,000 單位，抓一次播放清單約 1 單位，每 6 小時跑一次完全用不完。
 
-## 新增 X / Instagram 帳號
+## 新增 Instagram 帳號
 
 打開 `data/content.json` 的 `social` 陣列，貼上帳號主頁網址即可，例如：
 
 ```json
 "social": [
-  { "type": "x", "url": "https://x.com/official_i_dle", "member": "GROUP" },
   { "type": "instagram", "url": "https://www.instagram.com/i_dle_official/", "member": "GROUP" }
 ]
 ```
 
-X 會顯示該帳號的即時貼文時間軸，Instagram 會顯示個人檔案預覽卡片。
+會顯示該帳號的個人檔案預覽卡片。
 
 ## Run locally
 
