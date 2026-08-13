@@ -1,4 +1,4 @@
-const state = { member: 'ALL', introSeen: false, page: 1, dateFrom: '', dateTo: '' };
+const state = { member: 'ALL', introSeen: false, page: 1, dateFrom: '', dateTo: '', source: '' };
 let media = null;
 let lightboxItem = null;
 let lightboxIndex = 0;
@@ -31,7 +31,7 @@ async function loadData() {
     images: splitImages(r.image), link: r.link || '',
   })).filter(r => r.images.length);
 
-  if (needsGallery) renderLatest();
+  if (needsGallery) { renderLatest(); renderSources(); }
   if (needsSocial) { renderSocial(); renderTikTok(); renderBerriz(); }
 }
 
@@ -72,6 +72,7 @@ function parseCsv(text) {
 // 日期是 YYYY-MM-DD 字串，可以直接比大小
 function matchesFilters(x) {
   if (state.member !== 'ALL' && x.member !== state.member) return false;
+  if (state.source && x.title !== state.source) return false;
   if (state.dateFrom && x.date < state.dateFrom) return false;
   if (state.dateTo && x.date > state.dateTo) return false;
   return true;
@@ -106,6 +107,45 @@ function renderLatest() {
   });
 
   renderPagination(pageCount);
+}
+
+// 側欄：依成員列出圖庫收錄了哪些帳號、各有幾則。點帳號可以只看該帳號的貼文。
+const MEMBER_ORDER = ['GROUP', 'MIYEON', 'MINNIE', 'SOYEON', 'YUQI', 'SHUHUA'];
+
+function renderSources() {
+  const panel = $('#sourceList');
+  if (!panel) return;
+
+  const byMember = new Map();
+  (media.items || []).forEach(item => {
+    if (!byMember.has(item.member)) byMember.set(item.member, new Map());
+    const accounts = byMember.get(item.member);
+    accounts.set(item.title, (accounts.get(item.title) || 0) + 1);
+  });
+
+  const members = MEMBER_ORDER.filter(m => byMember.has(m));
+  if (!members.length) { panel.innerHTML = '<p class="list-empty">尚無資料</p>'; return; }
+
+  panel.innerHTML = members.map(m => {
+    const accounts = [...byMember.get(m)].sort((a, b) => b[1] - a[1]);
+    const total = accounts.reduce((sum, a) => sum + a[1], 0);
+    return `
+      <div class="source-group">
+        <p class="source-member">${m}<span>${total}</span></p>
+        ${accounts.map(([handle, n]) => `
+          <button class="source-item ${state.source === handle ? 'active' : ''}" data-handle="${escapeHtml(handle)}" type="button">
+            <span class="source-handle">${escapeHtml(handle)}</span><span class="source-count">${n}</span>
+          </button>`).join('')}
+      </div>`;
+  }).join('');
+
+  $$('#sourceList .source-item').forEach(btn => btn.addEventListener('click', () => {
+    // 再點一次同一個帳號就取消篩選
+    state.source = state.source === btn.dataset.handle ? '' : btn.dataset.handle;
+    state.page = 1;
+    renderLatest();
+    renderSources();
+  }));
 }
 
 function renderPagination(pageCount) {
@@ -279,8 +319,10 @@ function setupFilters() {
     $$('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     state.member = btn.dataset.member;
+    state.source = '';   // 換成員時清掉帳號篩選，免得選到互斥的組合變成空白
     state.page = 1;
     renderLatest();
+    renderSources();
   }));
 }
 

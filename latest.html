@@ -70,8 +70,16 @@
         </label>
         <button type="button" id="dateReset" class="date-reset">清除</button>
       </div>
-      <div id="galleryGrid" class="gallery-grid cols-5" aria-live="polite"></div>
-      <nav id="pagination" class="pagination" aria-label="Gallery pages"></nav>
+      <div class="archive-layout">
+        <aside class="source-panel">
+          <p class="panel-head">已收錄帳號</p>
+          <div id="sourceList" class="source-list"><p class="list-empty">載入中…</p></div>
+        </aside>
+        <div class="archive-main">
+          <div id="galleryGrid" class="gallery-grid cols-5" aria-live="polite"></div>
+          <nav id="pagination" class="pagination" aria-label="Gallery pages"></nav>
+        </div>
+      </div>
     </section>
 
     <section id="submit" class="section reveal">
