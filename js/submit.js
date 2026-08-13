@@ -20,20 +20,20 @@ if (form) {
     btn.disabled = true;
     show('送出中…', '');
     try {
-      // Apps Script 不處理 CORS preflight，用 text/plain 讓它算「簡單請求」
-      const res = await fetch(SUBMIT_ENDPOINT, {
+      // Apps Script 的 /exec 會 302 轉址到 googleusercontent.com，而那一段沒有 CORS 標頭，
+      // 所以讀不到回應。用 no-cors 送出：請求仍會送達並執行，只是前端拿不到結果。
+      // 格式檢查在上面已經做過，後端也會再驗一次，所以這裡直接視為成功。
+      await fetch(SUBMIT_ENDPOINT, {
         method: 'POST',
+        mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'submit', ...data }),
       });
-      const out = await res.json();
-      if (!out.ok) throw new Error(out.error || '送出失敗');
-
-      show(out.duplicate ? '這個帳號已經有人推薦過了，謝謝！' : '收到了，感謝推薦！確認後就會加入圖庫。', 'ok');
+      show('收到了，感謝推薦！確認後就會加入圖庫。', 'ok');
       form.reset();
     } catch (err) {
       console.error(err);
-      show(String(err.message || err), 'err');
+      show('送出失敗，請稍後再試。', 'err');
     } finally {
       btn.disabled = false;
     }
