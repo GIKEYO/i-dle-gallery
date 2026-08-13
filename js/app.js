@@ -2,7 +2,10 @@ const state = { member: 'ALL', introSeen: false, page: 1, dateFrom: '', dateTo: 
 let media = null;
 let lightboxItem = null;
 let lightboxIndex = 0;
-const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/16HKKse5bNiwoQ7rG0sM50VkYPOHyO5rM1DlSdWl4WZY/export?format=csv';
+// 指定讀 posts 分頁。注意 gviz 在分頁名稱不存在時會靜默回退到第一個分頁，
+// 所以 loadData 會檢查欄位是否符合預期。
+const SHEET_ID = '16HKKse5bNiwoQ7rG0sM50VkYPOHyO5rM1DlSdWl4WZY';
+const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=posts`;
 // 每頁筆數：圖庫頁一次放比較多，首頁只是精選
 const PAGE_SIZE = document.querySelector('.gallery-grid.cols-5') ? 20 : 12;
 
@@ -27,12 +30,24 @@ async function loadData() {
 
   media = content;
   media.items = sheetRows.filter(r => r.type === 'item').map(r => ({
-    id: r.id, title: r.title, member: r.member, date: r.date, source: r.source,
+    id: r.id, title: r.title, member: r.member, date: normalizeDate(r.date), source: r.source,
     images: splitImages(r.image), link: r.link || '',
   })).filter(r => r.images.length);
 
   if (needsGallery) { renderLatest(); renderSources(); }
   if (needsSocial) { renderSocial(); renderTikTok(); renderBerriz(); }
+}
+
+/**
+ * 統一成 YYYY-MM-DD。
+ * Google Sheets 會把日期文字自動轉成日期值，匯出時變成 2026/8/12 這種格式，
+ * 直接拿去跟日期選擇器的 YYYY-MM-DD 做字串比較會錯（'/' 的字元碼大於 '-'）。
+ */
+function normalizeDate(value) {
+  const s = String(value || '').trim();
+  const m = s.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})/);
+  if (!m) return s;
+  return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
 }
 
 // 同一則貼文的多張圖用 | 隔開
@@ -43,7 +58,12 @@ function splitImages(value) {
 async function fetchSheetRows(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('Failed to load Google Sheet');
-  return parseCsv(await res.text());
+  const rows = parseCsv(await res.text());
+  // gviz 找不到指定分頁時會回退到第一個分頁，欄位對不上就當作讀錯了
+  if (rows.length && !('image' in rows[0] && 'member' in rows[0])) {
+    throw new Error('Sheet columns do not look like posts data');
+  }
+  return rows;
 }
 
 function parseCsv(text) {
