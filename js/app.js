@@ -116,26 +116,40 @@ function renderSources() {
   const panel = $('#sourceList');
   if (!panel) return;
 
-  const byMember = new Map();
+  // 平台 → 成員 → 帳號 → 則數
+  const tree = new Map();
   (media.items || []).forEach(item => {
-    if (!byMember.has(item.member)) byMember.set(item.member, new Map());
-    const accounts = byMember.get(item.member);
+    const platform = item.source === 'IG' ? 'INSTAGRAM' : item.source;
+    if (!tree.has(platform)) tree.set(platform, new Map());
+    const members = tree.get(platform);
+    if (!members.has(item.member)) members.set(item.member, new Map());
+    const accounts = members.get(item.member);
     accounts.set(item.title, (accounts.get(item.title) || 0) + 1);
   });
 
-  const members = MEMBER_ORDER.filter(m => byMember.has(m));
-  if (!members.length) { panel.innerHTML = '<p class="list-empty">尚無資料</p>'; return; }
+  const platforms = ['X', 'INSTAGRAM'].filter(p => tree.has(p));
+  if (!platforms.length) { panel.innerHTML = '<p class="list-empty">尚無資料</p>'; return; }
 
-  panel.innerHTML = members.map(m => {
-    const accounts = [...byMember.get(m)].sort((a, b) => b[1] - a[1]);
-    const total = accounts.reduce((sum, a) => sum + a[1], 0);
+  panel.innerHTML = platforms.map(platform => {
+    const members = tree.get(platform);
+    const order = MEMBER_ORDER.filter(m => members.has(m));
+    const platformTotal = order.reduce((sum, m) =>
+      sum + [...members.get(m).values()].reduce((a, b) => a + b, 0), 0);
+
     return `
-      <div class="source-group">
-        <p class="source-member">${m}<span>${total}</span></p>
-        ${accounts.map(([handle, n]) => `
-          <button class="source-item ${state.source === handle ? 'active' : ''}" data-handle="${escapeHtml(handle)}" type="button">
-            <span class="source-handle">${escapeHtml(handle)}</span><span class="source-count">${n}</span>
-          </button>`).join('')}
+      <div class="source-platform">
+        <p class="platform-name">${platform}<span>${platformTotal}</span></p>
+        ${order.map(m => {
+          const accounts = [...members.get(m)].sort((a, b) => b[1] - a[1]);
+          return `
+          <div class="source-group">
+            <p class="source-member">${m}</p>
+            ${accounts.map(([handle, n]) => `
+              <button class="source-item ${state.source === handle ? 'active' : ''}" data-handle="${escapeHtml(handle)}" type="button">
+                <span class="source-handle">${escapeHtml(handle)}</span><span class="source-count">${n}</span>
+              </button>`).join('')}
+          </div>`;
+        }).join('')}
       </div>`;
   }).join('');
 
