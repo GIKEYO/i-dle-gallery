@@ -11,5 +11,8 @@
     {"handle":"official_i_dle","member":"GROUP","embed":false},
     {"handle":"noodle.zip_offical","member":"MIYEON"},
     {"handle":"minicha1023","member":"MINNIE"}
+  ],
+  "berriz": [
+    {"label":"i-dle","member":"GROUP","url":"https://berriz.in/zh-Hans/i-dle/"}
   ]
 }

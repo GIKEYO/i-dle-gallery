@@ -32,7 +32,7 @@ async function loadData() {
   })).filter(r => r.images.length);
 
   if (needsGallery) renderLatest();
-  if (needsSocial) { renderSocial(); renderTikTok(); }
+  if (needsSocial) { renderSocial(); renderTikTok(); renderBerriz(); }
 }
 
 // 同一則貼文的多張圖用 | 隔開
@@ -164,10 +164,10 @@ function renderTikTok() {
   grid.innerHTML = list.map(t => {
     const url = `https://www.tiktok.com/@${t.handle}`;
     if (t.embed === false) {
-      return `<a class="social-card tiktok-link" href="${url}" target="_blank" rel="noopener">
-        <span class="tiktok-handle">@${escapeHtml(t.handle)}</span>
-        <span class="tiktok-member">${escapeHtml(t.member || '')}</span>
-        <span class="tiktok-cta">在 TikTok 開啟 ↗</span>
+      return `<a class="social-card link-card" href="${url}" target="_blank" rel="noopener">
+        <span class="link-title">@${escapeHtml(t.handle)}</span>
+        <span class="link-member">${escapeHtml(t.member || '')}</span>
+        <span class="link-cta">在 TikTok 開啟 ↗</span>
       </a>`;
     }
     return `<div class="social-card social-tt">
@@ -178,6 +178,19 @@ function renderTikTok() {
   }).join('');
 
   loadTikTokScript();
+}
+
+// Berriz 是需要登入的網頁應用，沒有嵌入元件，用連結卡片帶過去
+function renderBerriz() {
+  const grid = $('#berrizGrid');
+  if (!grid) return;
+  const list = media.berriz || [];
+  grid.innerHTML = list.map(b => `
+    <a class="social-card link-card" href="${b.url}" target="_blank" rel="noopener">
+      <span class="link-title">${escapeHtml(b.label)}</span>
+      <span class="link-member">${escapeHtml(b.member || '')}</span>
+      <span class="link-cta">在 Berriz 開啟 ↗</span>
+    </a>`).join('');
 }
 
 // embed.js 只會在載入時掃描一次，動態插入的內容要重新掛一次 script
