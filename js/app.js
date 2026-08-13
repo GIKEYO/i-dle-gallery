@@ -154,6 +154,39 @@ function showLightboxImage() {
   $('#lightboxNext').style.display = multi ? '' : 'none';
 }
 
+/**
+ * 把目前這張圖存成 .jpg。
+ * X 的圖片網址可以指定 format=jpg 直接要到 JPEG（顯示時用 webp 比較省流量）；
+ * IG 的圖本來就是 JPEG。兩邊都允許 CORS，所以可以抓成 blob 再帶檔名下載。
+ */
+async function saveCurrentImage() {
+  if (!lightboxItem) return;
+  const btn = $('#lightboxSave');
+  const src = lightboxItem.images[lightboxIndex];
+  const jpgUrl = src.replace(/format=\w+/, 'format=jpg');
+  const name = `${lightboxItem.title.replace(/^@/, '')}-${lightboxItem.date}-${lightboxIndex + 1}.jpg`;
+
+  btn.disabled = true;
+  btn.textContent = 'SAVING…';
+  try {
+    const res = await fetch(jpgUrl);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    console.error(err);
+    // 抓不到就退回開新分頁，使用者仍可自己另存
+    window.open(jpgUrl, '_blank', 'noopener');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'SAVE JPG ↓';
+  }
+}
+
 function stepLightbox(delta) {
   if (!lightboxItem) return;
   const len = lightboxItem.images.length;
@@ -194,6 +227,7 @@ setupIntro();
 setupReveal();
 $('#lightboxClose').addEventListener('click', closeLightbox);
 $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+$('#lightboxSave').addEventListener('click', saveCurrentImage);
 $('#lightboxPrev').addEventListener('click', e => { e.stopPropagation(); stepLightbox(-1); });
 $('#lightboxNext').addEventListener('click', e => { e.stopPropagation(); stepLightbox(1); });
 document.addEventListener('keydown', e => {

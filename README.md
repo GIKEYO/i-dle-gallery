@@ -8,6 +8,7 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 - Responsive masonry-style photo gallery，每頁 12 筆並附分頁
 - Member filtering: ALL / GROUP / MIYEON / MINNIE / SOYEON / YUQI / SHUHUA
 - Lightbox photo viewer — 多張圖的貼文可左右切換（也支援鍵盤 ←→），並附原貼文連結
+- **SAVE JPG** — 燈箱可直接下載目前這張圖。畫面顯示用 webp（省流量），下載時改要 `format=jpg` 拿真正的 JPEG，檔名自動帶來源帳號與日期
 - **Videos / Music** — 自訂 YouTube 播放器：側欄歌曲清單、搜尋、上下首、隨機、單曲循環、播完自動下一首。曲目資料由 GitHub Actions 用 YouTube Data API 定期同步
 - **Music 自動播放** — 按下 ENTER GALLERY 後 10 秒隨機播放一首（使用者已自行操作播放器時不搶播；被瀏覽器自動播放政策擋下時安靜略過）。延遲時間見 `js/players.js` 的 `MUSIC_AUTOPLAY_DELAY`
 - **Instagram 嵌入** — 用官方 embed.js 顯示各帳號的個人檔案卡片，合法且穩定
