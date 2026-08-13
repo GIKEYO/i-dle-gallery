@@ -3,26 +3,36 @@ let media = null;
 let lightboxItem = null;
 let lightboxIndex = 0;
 const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/16HKKse5bNiwoQ7rG0sM50VkYPOHyO5rM1DlSdWl4WZY/export?format=csv';
-const PAGE_SIZE = 12;
+// 每頁筆數：圖庫頁一次放比較多，首頁只是精選
+const PAGE_SIZE = document.querySelector('.gallery-grid.cols-5') ? 20 : 12;
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
+// 首頁和圖庫頁共用這支程式，各自只有部分區塊，所以每個 render 前都先確認元素在不在
 async function loadData() {
+  const needsGallery = !!$('#galleryGrid');
+  const needsSocial = !!$('#socialGrid');
+  if (!needsGallery && !needsSocial) return;
+
   const [content, sheetRows] = await Promise.all([
-    fetch(`data/content.json?v=${Date.now()}`).then(res => {
-      if (!res.ok) throw new Error('Failed to load data/content.json');
-      return res.json();
-    }),
-    fetchSheetRows(SHEET_CSV_URL),
+    needsSocial
+      ? fetch(`data/content.json?v=${Date.now()}`).then(res => {
+          if (!res.ok) throw new Error('Failed to load data/content.json');
+          return res.json();
+        })
+      : Promise.resolve({}),
+    needsGallery ? fetchSheetRows(SHEET_CSV_URL) : Promise.resolve([]),
   ]);
+
   media = content;
   media.items = sheetRows.filter(r => r.type === 'item').map(r => ({
     id: r.id, title: r.title, member: r.member, date: r.date, source: r.source,
     images: splitImages(r.image), link: r.link || '',
   })).filter(r => r.images.length);
-  renderLatest();
-  renderSocial();
+
+  if (needsGallery) renderLatest();
+  if (needsSocial) { renderSocial(); renderTikTok(); }
 }
 
 // 同一則貼文的多張圖用 | 隔開
@@ -130,6 +140,46 @@ function renderSocial() {
   if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
 }
 
+/**
+ * TikTok 官方 creator embed。
+ * 有些帳號（例如官方的 @official_i_dle）關閉了嵌入權限，卡片會一直空白，
+ * 那些在 content.json 標 embed:false，改用純連結卡片。
+ */
+function renderTikTok() {
+  const grid = $('#tiktokGrid');
+  if (!grid) return;
+  const list = media.tiktok || [];
+  if (!list.length) { grid.innerHTML = ''; return; }
+
+  grid.innerHTML = list.map(t => {
+    const url = `https://www.tiktok.com/@${t.handle}`;
+    if (t.embed === false) {
+      return `<a class="social-card tiktok-link" href="${url}" target="_blank" rel="noopener">
+        <span class="tiktok-handle">@${escapeHtml(t.handle)}</span>
+        <span class="tiktok-member">${escapeHtml(t.member || '')}</span>
+        <span class="tiktok-cta">在 TikTok 開啟 ↗</span>
+      </a>`;
+    }
+    return `<div class="social-card social-tt">
+      <blockquote class="tiktok-embed" cite="${url}" data-unique-id="${escapeHtml(t.handle)}" data-embed-type="creator">
+        <section><a target="_blank" rel="noopener" href="${url}?refer=creator_embed">@${escapeHtml(t.handle)}</a></section>
+      </blockquote>
+    </div>`;
+  }).join('');
+
+  loadTikTokScript();
+}
+
+// embed.js 只會在載入時掃描一次，動態插入的內容要重新掛一次 script
+function loadTikTokScript() {
+  document.querySelectorAll('script[data-tiktok]').forEach(s => s.remove());
+  const s = document.createElement('script');
+  s.src = 'https://www.tiktok.com/embed.js';
+  s.async = true;
+  s.dataset.tiktok = '1';
+  document.body.appendChild(s);
+}
+
 function openLightbox(item) {
   if (!item) return;
   lightboxItem = item;
@@ -211,29 +261,39 @@ function setupFilters() {
   }));
 }
 
+// 開場動畫只有首頁有
 function setupIntro() {
   const intro = $('#intro');
   const enter = $('#enterBtn');
-  const seen = sessionStorage.getItem('idle-gallery-intro');
-  if (seen) intro.classList.add('hide');
+  if (!intro || !enter) return;
+  if (sessionStorage.getItem('idle-gallery-intro')) intro.classList.add('hide');
   enter.addEventListener('click', () => { sessionStorage.setItem('idle-gallery-intro', '1'); intro.classList.add('hide'); });
 }
 function setupReveal() {
   const obs = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')), { threshold: .12 });
   $$('.reveal').forEach(el => obs.observe(el));
 }
+function setupLightbox() {
+  if (!$('#lightbox')) return;
+  $('#lightboxClose').addEventListener('click', closeLightbox);
+  $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
+  $('#lightboxSave').addEventListener('click', saveCurrentImage);
+  $('#lightboxPrev').addEventListener('click', e => { e.stopPropagation(); stepLightbox(-1); });
+  $('#lightboxNext').addEventListener('click', e => { e.stopPropagation(); stepLightbox(1); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+    if (!lightboxItem) return;
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+}
+
 setupFilters();
 setupIntro();
 setupReveal();
-$('#lightboxClose').addEventListener('click', closeLightbox);
-$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLightbox(); });
-$('#lightboxSave').addEventListener('click', saveCurrentImage);
-$('#lightboxPrev').addEventListener('click', e => { e.stopPropagation(); stepLightbox(-1); });
-$('#lightboxNext').addEventListener('click', e => { e.stopPropagation(); stepLightbox(1); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLightbox();
-  if (!lightboxItem) return;
-  if (e.key === 'ArrowLeft') stepLightbox(-1);
-  if (e.key === 'ArrowRight') stepLightbox(1);
+setupLightbox();
+loadData().catch(err => {
+  console.error(err);
+  const grid = $('#galleryGrid');
+  if (grid) grid.innerHTML = `<div style="grid-column:1/-1;padding:2rem;color:#777">Unable to load gallery data.</div>`;
 });
-loadData().catch(err => { console.error(err); $('#galleryGrid').innerHTML = `<div style="grid-column:1/-1;padding:2rem;color:#777">Unable to load gallery data.</div>`; });

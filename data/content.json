@@ -6,5 +6,10 @@
     {"type":"instagram","url":"https://www.instagram.com/tiny.pretty.j/","member":"SOYEON"},
     {"type":"instagram","url":"https://www.instagram.com/yuqisong.923/","member":"YUQI"},
     {"type":"instagram","url":"https://www.instagram.com/yeh.shaa_/","member":"SHUHUA"}
+  ],
+  "tiktok": [
+    {"handle":"official_i_dle","member":"GROUP","embed":false},
+    {"handle":"noodle.zip_offical","member":"MIYEON"},
+    {"handle":"minicha1023","member":"MINNIE"}
   ]
 }

@@ -11,7 +11,8 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 - **SAVE JPG** — 燈箱可直接下載目前這張圖。畫面顯示用 webp（省流量），下載時改要 `format=jpg` 拿真正的 JPEG，檔名自動帶來源帳號與日期
 - **Videos / Music** — 自訂 YouTube 播放器：側欄歌曲清單、搜尋、上下首、隨機、單曲循環、播完自動下一首。曲目資料由 GitHub Actions 用 YouTube Data API 定期同步
 - **Music 自動播放** — 按下 ENTER GALLERY 後 10 秒隨機播放一首（使用者已自行操作播放器時不搶播；被瀏覽器自動播放政策擋下時安靜略過）。延遲時間見 `js/players.js` 的 `MUSIC_AUTOPLAY_DELAY`
-- **Instagram 嵌入** — 用官方 embed.js 顯示各帳號的個人檔案卡片，合法且穩定
+- **Instagram / TikTok 嵌入** — 用官方 embed.js 顯示各帳號的個人檔案卡片。TikTok 有些帳號關閉了嵌入權限（例如官方的 @official_i_dle），在 `content.json` 標 `"embed": false` 就會改用連結卡片，不會留一塊空白
+- **獨立圖庫頁 `latest.html`** — 5 欄排版、每頁 20 筆，並附粉絲推薦帳號的表單
 - **畫廊資料來源是 Google Sheet**，不用改程式碼、不用推 GitHub 就能新增照片（見下方說明）
 - Social 帳號設定在 `data/content.json`
 - GitHub Pages-ready static project
@@ -63,6 +64,18 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 
 > API 免費額度為每天 10,000 單位，抓一次播放清單約 1 單位，每 6 小時跑一次完全用不完。
 
+## 粉絲推薦帳號（審核流程）
+
+`latest.html` 下方的表單會把推薦的 X 帳號寫進**同一份試算表的 `submissions` 分頁**，狀態一律是 `pending`。
+
+網站永遠不會讀 `submissions` 分頁，所以在你手動處理之前不會出現在圖庫。審核流程：
+
+1. 打開試算表的 `submissions` 分頁看有沒有新的 pending
+2. 覺得可以收錄的話，用瀏覽器去那個帳號收集照片，再寫進主分頁
+3. 把該列的 `status` 改成 `done` 或直接刪掉
+
+表單本身已有的防護：只接受 `https://x.com/帳號` 格式（單則貼文網址、IG 網址都會擋）、同帳號重複投稿只記一次、蜜罐欄位擋機器人。
+
 ## 新增 Instagram 帳號
 
 打開 `data/content.json` 的 `social` 陣列，貼上帳號主頁網址即可，例如：
@@ -74,6 +87,17 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 ```
 
 會顯示該帳號的個人檔案預覽卡片。
+
+TikTok 帳號則加在同一份檔案的 `tiktok` 陣列：
+
+```json
+"tiktok": [
+  { "handle": "noodle.zip_offical", "member": "MIYEON" },
+  { "handle": "official_i_dle", "member": "GROUP", "embed": false }
+]
+```
+
+`embed: false` 代表該帳號不支援嵌入，會改用連結卡片。
 
 ## Run locally
 
