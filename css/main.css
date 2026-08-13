@@ -39,7 +39,5 @@ main{max-width:1500px;margin:auto}.hero{min-height:82vh;display:grid;grid-templa
 @keyframes introIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
 /* 響應式重排版斷點已移除 —— 改用 js/scale.js 做整頁等比縮放，
    所有裝置都顯示同一份桌面版面，只是視覺上縮放大小 */
-/* 移出文件流：transform 不會縮減元素佔用的版面高度，留在流內會讓
-   捲動範圍變成未縮放前的高度，畫面就會錯位。改由 scale.js 設定 body 高度。 */
-#scaleRoot{width:1512px;transform-origin:top left;position:absolute;top:0;left:0}
-html,body{overflow-x:hidden}
+@media(max-width:900px){.main-nav{display:none}.hero{grid-template-columns:1fr;min-height:auto;padding-top:16vw}.hero-orbit{height:340px;margin-top:5vw}.gallery-card:nth-child(1){grid-column:span 12}.gallery-card:nth-child(n+2){grid-column:span 6}.gallery-grid.cols-5{grid-template-columns:repeat(3,1fr)}.archive-layout{grid-template-columns:1fr}.source-panel{position:static;max-height:300px}.player{grid-template-columns:1fr}.player-list{max-height:360px}.submit-form{grid-template-columns:1fr}.site-footer{flex-direction:column;gap:10px}}
+@media(max-width:580px){.site-header{padding:16px 5vw}.hero h1{font-size:19vw}.section{padding:18vw 5vw}.gallery-card,.gallery-card:nth-child(n){grid-column:span 12;min-height:360px}.gallery-grid.cols-5{grid-template-columns:repeat(2,1fr)}.gallery-grid.cols-5 .gallery-card,.gallery-grid.cols-5 .gallery-card:nth-child(n){grid-column:span 1;min-height:0}.intro-mark{font-size:17vw}}
