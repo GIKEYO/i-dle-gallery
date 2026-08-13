@@ -59,6 +59,17 @@
         <button class="filter-btn" data-member="YUQI">YUQI</button>
         <button class="filter-btn" data-member="SHUHUA">SHUHUA</button>
       </div>
+      <div class="date-filter">
+        <label class="date-field">
+          <span>從</span>
+          <input type="date" id="dateFrom" aria-label="起始日期">
+        </label>
+        <label class="date-field">
+          <span>到</span>
+          <input type="date" id="dateTo" aria-label="結束日期">
+        </label>
+        <button type="button" id="dateReset" class="date-reset">清除</button>
+      </div>
       <div id="galleryGrid" class="gallery-grid cols-5" aria-live="polite"></div>
       <nav id="pagination" class="pagination" aria-label="Gallery pages"></nav>
     </section>

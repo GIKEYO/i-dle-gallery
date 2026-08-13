@@ -1,4 +1,4 @@
-const state = { member: 'ALL', introSeen: false, page: 1 };
+const state = { member: 'ALL', introSeen: false, page: 1, dateFrom: '', dateTo: '' };
 let media = null;
 let lightboxItem = null;
 let lightboxIndex = 0;
@@ -69,8 +69,16 @@ function parseCsv(text) {
   });
 }
 
+// 日期是 YYYY-MM-DD 字串，可以直接比大小
+function matchesFilters(x) {
+  if (state.member !== 'ALL' && x.member !== state.member) return false;
+  if (state.dateFrom && x.date < state.dateFrom) return false;
+  if (state.dateTo && x.date > state.dateTo) return false;
+  return true;
+}
+
 function renderLatest() {
-  const list = (media.items || []).filter(x => state.member === 'ALL' || x.member === state.member);
+  const list = (media.items || []).filter(matchesFilters);
   const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   if (state.page > pageCount) state.page = pageCount;
   const pageList = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
@@ -79,7 +87,8 @@ function renderLatest() {
     ? `${list.length} ARCHIVES · ${state.page}/${pageCount}`
     : `${list.length} ARCHIVES`;
 
-  $('#galleryGrid').innerHTML = pageList.map(item => `
+  $('#galleryGrid').innerHTML = pageList.length
+    ? pageList.map(item => `
     <article class="gallery-card" data-id="${item.id}" tabindex="0">
       <img loading="lazy" src="${item.images[0]}" alt="${escapeHtml(item.title)}">
       <div class="card-overlay">
@@ -87,7 +96,8 @@ function renderLatest() {
         <span class="source-badge">${item.source}</span>
       </div>
       ${item.images.length > 1 ? `<span class="count-badge">1/${item.images.length}</span>` : ''}
-    </article>`).join('');
+    </article>`).join('')
+    : '<p class="grid-empty">這個條件下沒有照片，試著放寬日期或改選其他成員。</p>';
 
   $$('.gallery-card').forEach(card => {
     const item = pageList.find(x => x.id === card.dataset.id);
@@ -261,6 +271,31 @@ function setupFilters() {
   }));
 }
 
+// 日期區間篩選只有圖庫頁有
+function setupDateFilter() {
+  const from = $('#dateFrom');
+  const to = $('#dateTo');
+  const reset = $('#dateReset');
+  if (!from || !to) return;
+
+  const apply = () => {
+    state.dateFrom = from.value;
+    state.dateTo = to.value;
+    state.page = 1;
+    // 兩邊都填了就互相限制，避免選出空區間
+    from.max = to.value || '';
+    to.min = from.value || '';
+    if (media) renderLatest();
+  };
+
+  from.addEventListener('change', apply);
+  to.addEventListener('change', apply);
+  reset.addEventListener('click', () => {
+    from.value = ''; to.value = ''; from.max = ''; to.min = '';
+    apply();
+  });
+}
+
 // 開場動畫只有首頁有
 function setupIntro() {
   const intro = $('#intro');
@@ -289,6 +324,7 @@ function setupLightbox() {
 }
 
 setupFilters();
+setupDateFilter();
 setupIntro();
 setupReveal();
 setupLightbox();

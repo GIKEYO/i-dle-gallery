@@ -12,7 +12,7 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 - **Videos / Music** — 自訂 YouTube 播放器：側欄歌曲清單、搜尋、上下首、隨機、單曲循環、播完自動下一首。曲目資料由 GitHub Actions 用 YouTube Data API 定期同步
 - **Music 自動播放** — 按下 ENTER GALLERY 後 10 秒隨機播放一首（使用者已自行操作播放器時不搶播；被瀏覽器自動播放政策擋下時安靜略過）。延遲時間見 `js/players.js` 的 `MUSIC_AUTOPLAY_DELAY`
 - **Instagram / TikTok 嵌入** — 用官方 embed.js 顯示各帳號的個人檔案卡片。TikTok 有些帳號關閉了嵌入權限（例如官方的 @official_i_dle），在 `content.json` 標 `"embed": false` 就會改用連結卡片，不會留一塊空白
-- **獨立圖庫頁 `latest.html`** — 5 欄排版、每頁 20 筆，並附粉絲推薦帳號的表單
+- **獨立圖庫頁 `latest.html`** — 5 欄排版、每頁 20 筆，可依成員與**自訂日期區間**篩選（兩者可並用），並附粉絲推薦帳號的表單
 - **畫廊資料來源是 Google Sheet**，不用改程式碼、不用推 GitHub 就能新增照片（見下方說明）
 - Social 帳號設定在 `data/content.json`
 - GitHub Pages-ready static project
