@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-08-16T01:12:31.890Z",
+  "updatedAt": "2026-08-16T06:37:20.531Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
@@ -433,6 +433,13 @@
           "videoId": "KIjPVXOf54Y",
           "title": "THE BADDEST",
           "thumbnail": "https://i.ytimg.com/vi/KIjPVXOf54Y/hqdefault.jpg",
+          "channelTitle": "K/DA - Topic",
+          "publishedAt": "2025-08-06T20:15:48Z"
+        },
+        {
+          "videoId": "qsFlLV6UFwE",
+          "title": "MORE",
+          "thumbnail": "https://i.ytimg.com/vi/qsFlLV6UFwE/hqdefault.jpg",
           "channelTitle": "K/DA - Topic",
           "publishedAt": "2025-08-06T20:15:48Z"
         },
