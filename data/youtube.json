@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-08-21T18:34:16.203Z",
+  "updatedAt": "2026-08-22T01:07:50.492Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
@@ -584,6 +584,13 @@
           "publishedAt": "2021-01-11T09:13:50Z"
         },
         {
+          "videoId": "dskxJLJzIws",
+          "title": "Help Me",
+          "thumbnail": "https://i.ytimg.com/vi/dskxJLJzIws/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2019-04-12T10:29:11Z"
+        },
+        {
           "videoId": "aa-970O1GEc",
           "title": "Doll (Doll)",
           "thumbnail": "https://i.ytimg.com/vi/aa-970O1GEc/hqdefault.jpg",
@@ -598,20 +605,6 @@
           "publishedAt": "2024-01-29T09:00:09Z"
         },
         {
-          "videoId": "dskxJLJzIws",
-          "title": "Help Me",
-          "thumbnail": "https://i.ytimg.com/vi/dskxJLJzIws/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2019-04-12T10:29:11Z"
-        },
-        {
-          "videoId": "iY2zXgejnvI",
-          "title": "Abracadabra",
-          "thumbnail": "https://i.ytimg.com/vi/iY2zXgejnvI/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-03-08T09:01:39Z"
-        },
-        {
           "videoId": "wxmuTI96h68",
           "title": "Love Tease (Love Tease)",
           "thumbnail": "https://i.ytimg.com/vi/wxmuTI96h68/hqdefault.jpg",
@@ -624,6 +617,13 @@
           "thumbnail": "https://i.ytimg.com/vi/OYtjo3CTAOM/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2021-01-11T09:13:49Z"
+        },
+        {
+          "videoId": "iY2zXgejnvI",
+          "title": "Abracadabra",
+          "thumbnail": "https://i.ytimg.com/vi/iY2zXgejnvI/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-03-08T09:01:39Z"
         },
         {
           "videoId": "jYkvghyX_mo",
@@ -654,11 +654,11 @@
           "publishedAt": "2024-01-29T09:00:26Z"
         },
         {
-          "videoId": "HwC58-_VIpo",
-          "title": "HANN (Alone in winter) (한(寒))",
-          "thumbnail": "https://i.ytimg.com/vi/HwC58-_VIpo/hqdefault.jpg",
+          "videoId": "TAMmJfnUiBE",
+          "title": "HWAA (English Ver.)",
+          "thumbnail": "https://i.ytimg.com/vi/TAMmJfnUiBE/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-01-11T09:13:50Z"
+          "publishedAt": "2021-01-27T09:02:10Z"
         },
         {
           "videoId": "Y8j-t_Hdrv4",
@@ -668,18 +668,18 @@
           "publishedAt": "2024-09-22T10:00:26Z"
         },
         {
+          "videoId": "HwC58-_VIpo",
+          "title": "HANN (Alone in winter) (한(寒))",
+          "thumbnail": "https://i.ytimg.com/vi/HwC58-_VIpo/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-01-11T09:13:50Z"
+        },
+        {
           "videoId": "eUCxp41GMWE",
           "title": "DON'T DIE",
           "thumbnail": "https://i.ytimg.com/vi/eUCxp41GMWE/hqdefault.jpg",
           "channelTitle": "Odetari - Topic",
           "publishedAt": "2026-03-11T04:01:35Z"
-        },
-        {
-          "videoId": "TAMmJfnUiBE",
-          "title": "HWAA (English Ver.)",
-          "thumbnail": "https://i.ytimg.com/vi/TAMmJfnUiBE/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-01-27T09:02:10Z"
         },
         {
           "videoId": "QKhpMrixFco",
@@ -689,11 +689,11 @@
           "publishedAt": "2024-07-08T09:00:17Z"
         },
         {
-          "videoId": "SmuuDi5ZwOo",
-          "title": "LOVE",
-          "thumbnail": "https://i.ytimg.com/vi/SmuuDi5ZwOo/hqdefault.jpg",
+          "videoId": "t0Dox99MAIc",
+          "title": "Neverland (Neverland)",
+          "thumbnail": "https://i.ytimg.com/vi/t0Dox99MAIc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-10-17T08:59:00Z"
+          "publishedAt": "2024-07-08T09:00:42Z"
         },
         {
           "videoId": "5L9Yzy8KIyo",
@@ -703,11 +703,11 @@
           "publishedAt": "2022-05-20T04:01:07Z"
         },
         {
-          "videoId": "t0Dox99MAIc",
-          "title": "Neverland (Neverland)",
-          "thumbnail": "https://i.ytimg.com/vi/t0Dox99MAIc/hqdefault.jpg",
+          "videoId": "SmuuDi5ZwOo",
+          "title": "LOVE",
+          "thumbnail": "https://i.ytimg.com/vi/SmuuDi5ZwOo/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-07-08T09:00:42Z"
+          "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
           "videoId": "klKKrmRY2R8",
@@ -724,13 +724,6 @@
           "publishedAt": "2022-03-14T08:59:00Z"
         },
         {
-          "videoId": "tujptltnMvM",
-          "title": "Fate (Japanese ver.)",
-          "thumbnail": "https://i.ytimg.com/vi/tujptltnMvM/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-09-25T15:02:02Z"
-        },
-        {
           "videoId": "ILmHLmZiVG0",
           "title": "LOST",
           "thumbnail": "https://i.ytimg.com/vi/ILmHLmZiVG0/hqdefault.jpg",
@@ -738,11 +731,11 @@
           "publishedAt": "2021-01-11T09:13:49Z"
         },
         {
-          "videoId": "Y9T7Rm9dXxc",
-          "title": "Chain (Chain)",
-          "thumbnail": "https://i.ytimg.com/vi/Y9T7Rm9dXxc/hqdefault.jpg",
+          "videoId": "tujptltnMvM",
+          "title": "Fate (Japanese ver.)",
+          "thumbnail": "https://i.ytimg.com/vi/tujptltnMvM/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-05-19T09:03:42Z"
+          "publishedAt": "2025-09-25T15:02:02Z"
         },
         {
           "videoId": "TCF3lns94j8",
@@ -752,11 +745,11 @@
           "publishedAt": "2023-07-27T10:04:54Z"
         },
         {
-          "videoId": "xk9-O-NmIJo",
-          "title": "7Days (7Days)",
-          "thumbnail": "https://i.ytimg.com/vi/xk9-O-NmIJo/hqdefault.jpg",
+          "videoId": "Y9T7Rm9dXxc",
+          "title": "Chain (Chain)",
+          "thumbnail": "https://i.ytimg.com/vi/Y9T7Rm9dXxc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-01-29T09:00:43Z"
+          "publishedAt": "2025-05-19T09:03:42Z"
         },
         {
           "videoId": "pnwHULh5PMI",
@@ -764,6 +757,13 @@
           "thumbnail": "https://i.ytimg.com/vi/pnwHULh5PMI/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2023-09-01T09:54:06Z"
+        },
+        {
+          "videoId": "xk9-O-NmIJo",
+          "title": "7Days (7Days)",
+          "thumbnail": "https://i.ytimg.com/vi/xk9-O-NmIJo/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-01-29T09:00:43Z"
         },
         {
           "videoId": "iOoeLYqx3yI",
@@ -801,13 +801,6 @@
           "publishedAt": "2025-05-19T09:04:14Z"
         },
         {
-          "videoId": "siLW4UVw4hA",
-          "title": "EMPIRE (English Version)",
-          "thumbnail": "https://i.ytimg.com/vi/siLW4UVw4hA/hqdefault.jpg",
-          "channelTitle": "WENGIE - Topic",
-          "publishedAt": "2019-10-17T11:16:47Z"
-        },
-        {
           "videoId": "_2iwrMT2r5s",
           "title": "ALREADY",
           "thumbnail": "https://i.ytimg.com/vi/_2iwrMT2r5s/hqdefault.jpg",
@@ -815,11 +808,11 @@
           "publishedAt": "2022-03-14T08:59:01Z"
         },
         {
-          "videoId": "uC6tdOZRKms",
-          "title": "DARK (X-file)",
-          "thumbnail": "https://i.ytimg.com/vi/uC6tdOZRKms/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-10-17T08:59:00Z"
+          "videoId": "siLW4UVw4hA",
+          "title": "EMPIRE (English Version)",
+          "thumbnail": "https://i.ytimg.com/vi/siLW4UVw4hA/hqdefault.jpg",
+          "channelTitle": "WENGIE - Topic",
+          "publishedAt": "2019-10-17T11:16:47Z"
         },
         {
           "videoId": "zMQ9Mufkwb0",
@@ -829,11 +822,11 @@
           "publishedAt": "2024-01-29T09:00:44Z"
         },
         {
-          "videoId": "MYVB3IlTIFs",
-          "title": "사랑해 (Luv U)",
-          "thumbnail": "https://i.ytimg.com/vi/MYVB3IlTIFs/hqdefault.jpg",
+          "videoId": "uC6tdOZRKms",
+          "title": "DARK (X-file)",
+          "thumbnail": "https://i.ytimg.com/vi/uC6tdOZRKms/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2020-07-02T20:02:01Z"
+          "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
           "videoId": "ypsaGJzyAjg",
@@ -843,6 +836,13 @@
           "publishedAt": "2023-05-15T09:01:08Z"
         },
         {
+          "videoId": "ehXwFRCvTa8",
+          "title": "What’s in your house? (알고 싶어)",
+          "thumbnail": "https://i.ytimg.com/vi/ehXwFRCvTa8/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2018-05-02T09:37:04Z"
+        },
+        {
           "videoId": "2X6aKe3XKBs",
           "title": "Reset",
           "thumbnail": "https://i.ytimg.com/vi/2X6aKe3XKBs/hqdefault.jpg",
@@ -850,18 +850,18 @@
           "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
+          "videoId": "MYVB3IlTIFs",
+          "title": "사랑해 (Luv U)",
+          "thumbnail": "https://i.ytimg.com/vi/MYVB3IlTIFs/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2020-07-02T20:02:01Z"
+        },
+        {
           "videoId": "AdSQi7-xT8Y",
           "title": "Oh my god (English Ver.)",
           "thumbnail": "https://i.ytimg.com/vi/AdSQi7-xT8Y/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2020-07-02T20:02:01Z"
-        },
-        {
-          "videoId": "ehXwFRCvTa8",
-          "title": "What’s in your house? (알고 싶어)",
-          "thumbnail": "https://i.ytimg.com/vi/ehXwFRCvTa8/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:04Z"
         },
         {
           "videoId": "WzoexaKfeh8",
@@ -934,18 +934,18 @@
           "publishedAt": "2018-05-02T09:37:14Z"
         },
         {
-          "videoId": "k8pEDdNUvzI",
-          "title": "Maybe",
-          "thumbnail": "https://i.ytimg.com/vi/k8pEDdNUvzI/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2020-07-02T20:02:01Z"
-        },
-        {
           "videoId": "HmUlhIjkPYE",
           "title": "Give Me Your (주세요)",
           "thumbnail": "https://i.ytimg.com/vi/HmUlhIjkPYE/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2019-02-27T05:13:32Z"
+        },
+        {
+          "videoId": "k8pEDdNUvzI",
+          "title": "Maybe",
+          "thumbnail": "https://i.ytimg.com/vi/k8pEDdNUvzI/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2020-07-02T20:02:01Z"
         },
         {
           "videoId": "Q8RQiYxsQGk",
@@ -962,18 +962,18 @@
           "publishedAt": "2024-09-22T10:00:18Z"
         },
         {
-          "videoId": "2DN9sZzIFrg",
-          "title": "HWAA (火/花) (Chinese Ver.)",
-          "thumbnail": "https://i.ytimg.com/vi/2DN9sZzIFrg/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-01-29T09:31:09Z"
-        },
-        {
           "videoId": "9qXLfXLluQI",
           "title": "DON'T TEXT ME (DON'T TEXT ME)",
           "thumbnail": "https://i.ytimg.com/vi/9qXLfXLluQI/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2018-05-02T09:37:16Z"
+        },
+        {
+          "videoId": "2DN9sZzIFrg",
+          "title": "HWAA (火/花) (Chinese Ver.)",
+          "thumbnail": "https://i.ytimg.com/vi/2DN9sZzIFrg/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-01-29T09:31:09Z"
         },
         {
           "videoId": "FlpiE5vpEzY",
@@ -1018,18 +1018,18 @@
           "publishedAt": "2018-06-18T04:47:09Z"
         },
         {
-          "videoId": "Pa551_NmsK0",
-          "title": "Light My Fire",
-          "thumbnail": "https://i.ytimg.com/vi/Pa551_NmsK0/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-06-04T10:08:59Z"
-        },
-        {
           "videoId": "TKpzx1E3ywI",
           "title": "Tung-Tung (Empty)",
           "thumbnail": "https://i.ytimg.com/vi/TKpzx1E3ywI/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2021-06-04T09:03:09Z"
+        },
+        {
+          "videoId": "Pa551_NmsK0",
+          "title": "Light My Fire",
+          "thumbnail": "https://i.ytimg.com/vi/Pa551_NmsK0/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-06-04T10:08:59Z"
         },
         {
           "videoId": "ECNNYh57CH4",
