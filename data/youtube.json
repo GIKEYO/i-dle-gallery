@@ -1,9 +1,16 @@
 {
-  "updatedAt": "2026-08-23T12:36:27.402Z",
+  "updatedAt": "2026-08-23T18:26:50.134Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
       "items": [
+        {
+          "videoId": "MJAveqDtLyc",
+          "title": "소연 (SOYEON) 'STAR'",
+          "thumbnail": "https://i.ytimg.com/vi/MJAveqDtLyc/hqdefault.jpg",
+          "channelTitle": "i-dle (아이들)",
+          "publishedAt": "2026-08-23T13:00:08Z"
+        },
         {
           "videoId": "kO_AAjLbiys",
           "title": "MIYEON 'RUN AWAY' Official Music Video",
