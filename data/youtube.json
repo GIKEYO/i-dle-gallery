@@ -1,9 +1,16 @@
 {
-  "updatedAt": "2026-09-07T03:00:08.051Z",
+  "updatedAt": "2026-09-07T11:38:08.929Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
       "items": [
+        {
+          "videoId": "7mDDM0eBWR0",
+          "title": "소연 (SOYEON) '퇴사할게여 (Narr. 기안84)' Official Music Video",
+          "thumbnail": "https://i.ytimg.com/vi/7mDDM0eBWR0/hqdefault.jpg",
+          "channelTitle": "i-dle (아이들)",
+          "publishedAt": "2026-09-07T09:00:01Z"
+        },
         {
           "videoId": "MJAveqDtLyc",
           "title": "소연 (SOYEON) 'STAR'",
