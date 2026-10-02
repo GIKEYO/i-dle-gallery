@@ -1,9 +1,16 @@
 {
-  "updatedAt": "2026-10-01T22:22:05.680Z",
+  "updatedAt": "2026-10-02T04:10:22.058Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
       "items": [
+        {
+          "videoId": "PL9o0xj7RyM",
+          "title": "YUQI 'I Like You' Official Music Video",
+          "thumbnail": "https://i.ytimg.com/vi/PL9o0xj7RyM/hqdefault.jpg",
+          "channelTitle": "i-dle (아이들)",
+          "publishedAt": "2026-10-02T04:00:06Z"
+        },
         {
           "videoId": "7mDDM0eBWR0",
           "title": "소연 (SOYEON) '퇴사할게여 (Narr. 기안84)' Official Music Video",
