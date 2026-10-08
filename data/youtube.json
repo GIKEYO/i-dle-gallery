@@ -1,9 +1,16 @@
 {
-  "updatedAt": "2026-10-07T22:44:42.421Z",
+  "updatedAt": "2026-10-08T04:37:30.821Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
       "items": [
+        {
+          "videoId": "GdBXgPHM3h0",
+          "title": "YUQI 'Stay' Official Music Video",
+          "thumbnail": "https://i.ytimg.com/vi/GdBXgPHM3h0/hqdefault.jpg",
+          "channelTitle": "i-dle (아이들)",
+          "publishedAt": "2026-10-08T04:00:01Z"
+        },
         {
           "videoId": "PL9o0xj7RyM",
           "title": "YUQI 'I Like You' Official Music Video",
