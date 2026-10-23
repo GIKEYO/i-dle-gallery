@@ -1,9 +1,16 @@
 {
-  "updatedAt": "2026-10-22T21:13:00.824Z",
+  "updatedAt": "2026-10-23T03:28:39.338Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
       "items": [
+        {
+          "videoId": "FkEiAKgAF2c",
+          "title": "MINNIE 'to the moon :)' Official Music Video",
+          "thumbnail": "https://i.ytimg.com/vi/FkEiAKgAF2c/hqdefault.jpg",
+          "channelTitle": "i-dle (아이들)",
+          "publishedAt": "2026-10-23T03:00:08Z"
+        },
         {
           "videoId": "GdBXgPHM3h0",
           "title": "YUQI 'Stay' Official Music Video",
