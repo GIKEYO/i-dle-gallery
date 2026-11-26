@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-26T01:35:29.269Z",
+  "updatedAt": "2026-11-26T16:25:57.659Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
@@ -668,18 +668,18 @@
           "publishedAt": "2021-01-11T09:13:49Z"
         },
         {
-          "videoId": "eUCxp41GMWE",
-          "title": "DON'T DIE",
-          "thumbnail": "https://i.ytimg.com/vi/eUCxp41GMWE/hqdefault.jpg",
-          "channelTitle": "Odetari - Topic",
-          "publishedAt": "2026-03-11T04:01:35Z"
-        },
-        {
           "videoId": "5L9Yzy8KIyo",
           "title": "TOMBOY (R3HAB Remix)",
           "thumbnail": "https://i.ytimg.com/vi/5L9Yzy8KIyo/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2022-05-20T04:01:07Z"
+        },
+        {
+          "videoId": "eUCxp41GMWE",
+          "title": "DON'T DIE",
+          "thumbnail": "https://i.ytimg.com/vi/eUCxp41GMWE/hqdefault.jpg",
+          "channelTitle": "Odetari - Topic",
+          "publishedAt": "2026-03-11T04:01:35Z"
         },
         {
           "videoId": "jYkvghyX_mo",
@@ -710,6 +710,13 @@
           "publishedAt": "2018-05-02T09:37:26Z"
         },
         {
+          "videoId": "tG8-iN9WC4c",
+          "title": "Unstoppable (Unstoppable)",
+          "thumbnail": "https://i.ytimg.com/vi/tG8-iN9WC4c/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2025-05-19T09:04:14Z"
+        },
+        {
           "videoId": "iOoeLYqx3yI",
           "title": "All Night (All Night)",
           "thumbnail": "https://i.ytimg.com/vi/iOoeLYqx3yI/hqdefault.jpg",
@@ -722,6 +729,13 @@
           "thumbnail": "https://i.ytimg.com/vi/t0Dox99MAIc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2024-07-08T09:00:42Z"
+        },
+        {
+          "videoId": "m9SzjWF75GY",
+          "title": "Show (Show)",
+          "thumbnail": "https://i.ytimg.com/vi/m9SzjWF75GY/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2022-10-07T15:07:30Z"
         },
         {
           "videoId": "x1tBAR7HzyM",
@@ -745,13 +759,6 @@
           "publishedAt": "2021-01-11T09:13:50Z"
         },
         {
-          "videoId": "m9SzjWF75GY",
-          "title": "Show (Show)",
-          "thumbnail": "https://i.ytimg.com/vi/m9SzjWF75GY/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-10-07T15:07:30Z"
-        },
-        {
           "videoId": "TBrlE7qFx2o",
           "title": "Rollie (Rollie)",
           "thumbnail": "https://i.ytimg.com/vi/TBrlE7qFx2o/hqdefault.jpg",
@@ -764,20 +771,6 @@
           "thumbnail": "https://i.ytimg.com/vi/QKhpMrixFco/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2024-07-08T09:00:17Z"
-        },
-        {
-          "videoId": "tG8-iN9WC4c",
-          "title": "Unstoppable (Unstoppable)",
-          "thumbnail": "https://i.ytimg.com/vi/tG8-iN9WC4c/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-05-19T09:04:14Z"
-        },
-        {
-          "videoId": "TCF3lns94j8",
-          "title": "Expectations",
-          "thumbnail": "https://i.ytimg.com/vi/TCF3lns94j8/hqdefault.jpg",
-          "channelTitle": "Anne-Marie - Topic",
-          "publishedAt": "2023-07-27T10:04:54Z"
         },
         {
           "videoId": "MYVB3IlTIFs",
@@ -794,18 +787,11 @@
           "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
-          "videoId": "pnwHULh5PMI",
-          "title": "Last Dance (Prod. GroovyRoom)",
-          "thumbnail": "https://i.ytimg.com/vi/pnwHULh5PMI/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2023-09-01T09:54:06Z"
-        },
-        {
-          "videoId": "_RAyfk0K_gA",
-          "title": "EMPIRE",
-          "thumbnail": "https://i.ytimg.com/vi/_RAyfk0K_gA/hqdefault.jpg",
-          "channelTitle": "WENGIE - Topic",
-          "publishedAt": "2019-10-17T11:16:47Z"
+          "videoId": "TCF3lns94j8",
+          "title": "Expectations",
+          "thumbnail": "https://i.ytimg.com/vi/TCF3lns94j8/hqdefault.jpg",
+          "channelTitle": "Anne-Marie - Topic",
+          "publishedAt": "2023-07-27T10:04:54Z"
         },
         {
           "videoId": "ILmHLmZiVG0",
@@ -815,18 +801,25 @@
           "publishedAt": "2021-01-11T09:13:49Z"
         },
         {
+          "videoId": "_RAyfk0K_gA",
+          "title": "EMPIRE",
+          "thumbnail": "https://i.ytimg.com/vi/_RAyfk0K_gA/hqdefault.jpg",
+          "channelTitle": "WENGIE - Topic",
+          "publishedAt": "2019-10-17T11:16:47Z"
+        },
+        {
+          "videoId": "pnwHULh5PMI",
+          "title": "Last Dance (Prod. GroovyRoom)",
+          "thumbnail": "https://i.ytimg.com/vi/pnwHULh5PMI/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2023-09-01T09:54:06Z"
+        },
+        {
           "videoId": "sGEWAOcbMZ0",
           "title": "LIAR",
           "thumbnail": "https://i.ytimg.com/vi/sGEWAOcbMZ0/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2022-03-14T08:59:00Z"
-        },
-        {
-          "videoId": "sTnQ24z9hIw",
-          "title": "$$$ (달라($$$))",
-          "thumbnail": "https://i.ytimg.com/vi/sTnQ24z9hIw/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:38Z"
         },
         {
           "videoId": "SaRWYXkWvZI",
@@ -843,11 +836,11 @@
           "publishedAt": "2024-01-29T09:00:43Z"
         },
         {
-          "videoId": "Bd5950W2b5E",
-          "title": "Lucid (Lucid)",
-          "thumbnail": "https://i.ytimg.com/vi/Bd5950W2b5E/hqdefault.jpg",
+          "videoId": "sTnQ24z9hIw",
+          "title": "$$$ (달라($$$))",
+          "thumbnail": "https://i.ytimg.com/vi/sTnQ24z9hIw/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2023-05-15T09:04:52Z"
+          "publishedAt": "2018-05-02T09:37:38Z"
         },
         {
           "videoId": "WzoexaKfeh8",
@@ -855,6 +848,13 @@
           "thumbnail": "https://i.ytimg.com/vi/WzoexaKfeh8/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2024-09-22T10:00:27Z"
+        },
+        {
+          "videoId": "Bd5950W2b5E",
+          "title": "Lucid (Lucid)",
+          "thumbnail": "https://i.ytimg.com/vi/Bd5950W2b5E/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2023-05-15T09:04:52Z"
         },
         {
           "videoId": "ypsaGJzyAjg",
@@ -913,13 +913,6 @@
           "publishedAt": "2024-01-29T09:00:44Z"
         },
         {
-          "videoId": "L4WnbelD60E",
-          "title": "Where is love",
-          "thumbnail": "https://i.ytimg.com/vi/L4WnbelD60E/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-01-11T09:13:49Z"
-        },
-        {
           "videoId": "2X6aKe3XKBs",
           "title": "Reset",
           "thumbnail": "https://i.ytimg.com/vi/2X6aKe3XKBs/hqdefault.jpg",
@@ -932,6 +925,13 @@
           "thumbnail": "https://i.ytimg.com/vi/chjPWMknHgU/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2025-05-19T09:04:14Z"
+        },
+        {
+          "videoId": "L4WnbelD60E",
+          "title": "Where is love",
+          "thumbnail": "https://i.ytimg.com/vi/L4WnbelD60E/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-01-11T09:13:49Z"
         },
         {
           "videoId": "HmUlhIjkPYE",
@@ -990,18 +990,18 @@
           "publishedAt": "2020-07-02T20:02:01Z"
         },
         {
-          "videoId": "v8zTRXCgF1Y",
-          "title": "What's Your Name (What's Your Name)",
-          "thumbnail": "https://i.ytimg.com/vi/v8zTRXCgF1Y/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2019-02-27T05:13:33Z"
-        },
-        {
           "videoId": "KojRioQ4OYk",
           "title": "Tall Trees",
           "thumbnail": "https://i.ytimg.com/vi/KojRioQ4OYk/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2024-09-22T10:00:18Z"
+        },
+        {
+          "videoId": "v8zTRXCgF1Y",
+          "title": "What's Your Name (What's Your Name)",
+          "thumbnail": "https://i.ytimg.com/vi/v8zTRXCgF1Y/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2019-02-27T05:13:33Z"
         },
         {
           "videoId": "TAMmJfnUiBE",
@@ -1039,18 +1039,18 @@
           "publishedAt": "2025-10-02T15:04:31Z"
         },
         {
-          "videoId": "RSFeRM-s7VE",
-          "title": "Oh my god (Japanese Version)",
-          "thumbnail": "https://i.ytimg.com/vi/RSFeRM-s7VE/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-06-04T09:03:09Z"
-        },
-        {
           "videoId": "9qXLfXLluQI",
           "title": "DON'T TEXT ME (DON'T TEXT ME)",
           "thumbnail": "https://i.ytimg.com/vi/9qXLfXLluQI/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2018-05-02T09:37:16Z"
+        },
+        {
+          "videoId": "RSFeRM-s7VE",
+          "title": "Oh my god (Japanese Version)",
+          "thumbnail": "https://i.ytimg.com/vi/RSFeRM-s7VE/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-06-04T09:03:09Z"
         },
         {
           "videoId": "RmLvEyEAPmQ",
