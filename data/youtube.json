@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T01:16:39.540Z",
+  "updatedAt": "2026-12-03T06:17:15.706Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
@@ -430,18 +430,18 @@
           "publishedAt": "2024-01-29T09:00:12Z"
         },
         {
-          "videoId": "KGKhqdtUWyU",
-          "title": "LATATA (LATATA)",
-          "thumbnail": "https://i.ytimg.com/vi/KGKhqdtUWyU/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:36:59Z"
-        },
-        {
           "videoId": "b_lHhgt08yQ",
           "title": "Good Thing (Good Thing)",
           "thumbnail": "https://i.ytimg.com/vi/b_lHhgt08yQ/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2025-05-19T09:04:08Z"
+        },
+        {
+          "videoId": "KGKhqdtUWyU",
+          "title": "LATATA (LATATA)",
+          "thumbnail": "https://i.ytimg.com/vi/KGKhqdtUWyU/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2018-05-02T09:36:59Z"
         },
         {
           "videoId": "KTNyZKgy1D0",
@@ -605,18 +605,18 @@
           "publishedAt": "2024-07-08T09:00:35Z"
         },
         {
-          "videoId": "omgmCiMjNug",
-          "title": "Change",
-          "thumbnail": "https://i.ytimg.com/vi/omgmCiMjNug/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-10-17T08:59:00Z"
-        },
-        {
           "videoId": "PCbx5U-S5ec",
           "title": "Paradise (Paradise)",
           "thumbnail": "https://i.ytimg.com/vi/PCbx5U-S5ec/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2023-05-15T09:01:24Z"
+        },
+        {
+          "videoId": "omgmCiMjNug",
+          "title": "Change",
+          "thumbnail": "https://i.ytimg.com/vi/omgmCiMjNug/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
           "videoId": "mBLy9FO88uY",
@@ -633,18 +633,11 @@
           "publishedAt": "2025-10-02T15:01:55Z"
         },
         {
-          "videoId": "tG8-iN9WC4c",
-          "title": "Unstoppable (Unstoppable)",
-          "thumbnail": "https://i.ytimg.com/vi/tG8-iN9WC4c/hqdefault.jpg",
+          "videoId": "5L9Yzy8KIyo",
+          "title": "TOMBOY (R3HAB Remix)",
+          "thumbnail": "https://i.ytimg.com/vi/5L9Yzy8KIyo/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-05-19T09:04:14Z"
-        },
-        {
-          "videoId": "J2XMe2bGx4Q",
-          "title": "Revenge (Revenge)",
-          "thumbnail": "https://i.ytimg.com/vi/J2XMe2bGx4Q/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-01-29T09:00:09Z"
+          "publishedAt": "2022-05-20T04:01:07Z"
         },
         {
           "videoId": "adl0yFg8Ntc",
@@ -654,11 +647,11 @@
           "publishedAt": "2021-01-11T09:13:50Z"
         },
         {
-          "videoId": "5L9Yzy8KIyo",
-          "title": "TOMBOY (R3HAB Remix)",
-          "thumbnail": "https://i.ytimg.com/vi/5L9Yzy8KIyo/hqdefault.jpg",
+          "videoId": "tG8-iN9WC4c",
+          "title": "Unstoppable (Unstoppable)",
+          "thumbnail": "https://i.ytimg.com/vi/tG8-iN9WC4c/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-05-20T04:01:07Z"
+          "publishedAt": "2025-05-19T09:04:14Z"
         },
         {
           "videoId": "aa-970O1GEc",
@@ -666,6 +659,13 @@
           "thumbnail": "https://i.ytimg.com/vi/aa-970O1GEc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2024-01-29T09:00:03Z"
+        },
+        {
+          "videoId": "J2XMe2bGx4Q",
+          "title": "Revenge (Revenge)",
+          "thumbnail": "https://i.ytimg.com/vi/J2XMe2bGx4Q/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-01-29T09:00:09Z"
         },
         {
           "videoId": "OYtjo3CTAOM",
@@ -787,11 +787,11 @@
           "publishedAt": "2025-05-19T09:02:24Z"
         },
         {
-          "videoId": "klKKrmRY2R8",
-          "title": "MAZE (MAZE)",
-          "thumbnail": "https://i.ytimg.com/vi/klKKrmRY2R8/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:26Z"
+          "videoId": "_RAyfk0K_gA",
+          "title": "EMPIRE",
+          "thumbnail": "https://i.ytimg.com/vi/_RAyfk0K_gA/hqdefault.jpg",
+          "channelTitle": "WENGIE - Topic",
+          "publishedAt": "2019-10-17T11:16:47Z"
         },
         {
           "videoId": "SmuuDi5ZwOo",
@@ -801,11 +801,11 @@
           "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
-          "videoId": "_RAyfk0K_gA",
-          "title": "EMPIRE",
-          "thumbnail": "https://i.ytimg.com/vi/_RAyfk0K_gA/hqdefault.jpg",
-          "channelTitle": "WENGIE - Topic",
-          "publishedAt": "2019-10-17T11:16:47Z"
+          "videoId": "klKKrmRY2R8",
+          "title": "MAZE (MAZE)",
+          "thumbnail": "https://i.ytimg.com/vi/klKKrmRY2R8/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2018-05-02T09:37:26Z"
         },
         {
           "videoId": "uC6tdOZRKms",
@@ -829,13 +829,6 @@
           "publishedAt": "2022-03-14T08:59:00Z"
         },
         {
-          "videoId": "WzoexaKfeh8",
-          "title": "Flip It",
-          "thumbnail": "https://i.ytimg.com/vi/WzoexaKfeh8/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-09-22T10:00:27Z"
-        },
-        {
           "videoId": "xk9-O-NmIJo",
           "title": "7Days (7Days)",
           "thumbnail": "https://i.ytimg.com/vi/xk9-O-NmIJo/hqdefault.jpg",
@@ -848,6 +841,13 @@
           "thumbnail": "https://i.ytimg.com/vi/Bd5950W2b5E/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2023-05-15T09:04:52Z"
+        },
+        {
+          "videoId": "WzoexaKfeh8",
+          "title": "Flip It",
+          "thumbnail": "https://i.ytimg.com/vi/WzoexaKfeh8/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-09-22T10:00:27Z"
         },
         {
           "videoId": "SaRWYXkWvZI",
@@ -878,18 +878,18 @@
           "publishedAt": "2022-03-14T08:59:01Z"
         },
         {
-          "videoId": "AdSQi7-xT8Y",
-          "title": "Oh my god (English Ver.)",
-          "thumbnail": "https://i.ytimg.com/vi/AdSQi7-xT8Y/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2020-07-02T20:02:01Z"
-        },
-        {
           "videoId": "zMQ9Mufkwb0",
           "title": "Vision (Vision)",
           "thumbnail": "https://i.ytimg.com/vi/zMQ9Mufkwb0/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2024-01-29T09:00:44Z"
+        },
+        {
+          "videoId": "AdSQi7-xT8Y",
+          "title": "Oh my god (English Ver.)",
+          "thumbnail": "https://i.ytimg.com/vi/AdSQi7-xT8Y/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2020-07-02T20:02:01Z"
         },
         {
           "videoId": "2X6aKe3XKBs",
@@ -941,18 +941,18 @@
           "publishedAt": "2018-05-02T09:37:38Z"
         },
         {
-          "videoId": "BqUinMr1_yQ",
-          "title": "조각품 (Sculpture)",
-          "thumbnail": "https://i.ytimg.com/vi/BqUinMr1_yQ/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-10-17T08:59:01Z"
-        },
-        {
           "videoId": "k8pEDdNUvzI",
           "title": "Maybe",
           "thumbnail": "https://i.ytimg.com/vi/k8pEDdNUvzI/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2020-07-02T20:02:01Z"
+        },
+        {
+          "videoId": "BqUinMr1_yQ",
+          "title": "조각품 (Sculpture)",
+          "thumbnail": "https://i.ytimg.com/vi/BqUinMr1_yQ/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2022-10-17T08:59:01Z"
         },
         {
           "videoId": "KojRioQ4OYk",
@@ -969,13 +969,6 @@
           "publishedAt": "2019-02-27T05:13:32Z"
         },
         {
-          "videoId": "luN0GTy2Nto",
-          "title": "LATATA (Japanese Version)",
-          "thumbnail": "https://i.ytimg.com/vi/luN0GTy2Nto/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-06-04T10:32:34Z"
-        },
-        {
           "videoId": "ehXwFRCvTa8",
           "title": "What’s in your house? (알고 싶어)",
           "thumbnail": "https://i.ytimg.com/vi/ehXwFRCvTa8/hqdefault.jpg",
@@ -983,11 +976,11 @@
           "publishedAt": "2018-05-02T09:37:04Z"
         },
         {
-          "videoId": "tujptltnMvM",
-          "title": "Fate (Japanese ver.)",
-          "thumbnail": "https://i.ytimg.com/vi/tujptltnMvM/hqdefault.jpg",
+          "videoId": "luN0GTy2Nto",
+          "title": "LATATA (Japanese Version)",
+          "thumbnail": "https://i.ytimg.com/vi/luN0GTy2Nto/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-09-25T15:02:02Z"
+          "publishedAt": "2021-06-04T10:32:34Z"
         },
         {
           "videoId": "OVivuUWG9Qs",
@@ -995,6 +988,13 @@
           "thumbnail": "https://i.ytimg.com/vi/OVivuUWG9Qs/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2018-05-02T09:37:14Z"
+        },
+        {
+          "videoId": "tujptltnMvM",
+          "title": "Fate (Japanese ver.)",
+          "thumbnail": "https://i.ytimg.com/vi/tujptltnMvM/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2025-09-25T15:02:02Z"
         },
         {
           "videoId": "v8zTRXCgF1Y",
@@ -1011,18 +1011,18 @@
           "publishedAt": "2019-02-27T05:13:33Z"
         },
         {
-          "videoId": "REj1gds2OGo",
-          "title": "HWAA (Dimitri Vegas & Like Mike Remix)",
-          "thumbnail": "https://i.ytimg.com/vi/REj1gds2OGo/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-02-05T05:53:57Z"
-        },
-        {
           "videoId": "TAMmJfnUiBE",
           "title": "HWAA (English Ver.)",
           "thumbnail": "https://i.ytimg.com/vi/TAMmJfnUiBE/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2021-01-27T09:02:10Z"
+        },
+        {
+          "videoId": "REj1gds2OGo",
+          "title": "HWAA (Dimitri Vegas & Like Mike Remix)",
+          "thumbnail": "https://i.ytimg.com/vi/REj1gds2OGo/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-02-05T05:53:57Z"
         },
         {
           "videoId": "2DN9sZzIFrg",
@@ -1032,18 +1032,18 @@
           "publishedAt": "2021-01-29T09:31:09Z"
         },
         {
-          "videoId": "9qXLfXLluQI",
-          "title": "DON'T TEXT ME (DON'T TEXT ME)",
-          "thumbnail": "https://i.ytimg.com/vi/9qXLfXLluQI/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:16Z"
-        },
-        {
           "videoId": "RmLvEyEAPmQ",
           "title": "Upgrade (Upgrade)",
           "thumbnail": "https://i.ytimg.com/vi/RmLvEyEAPmQ/hqdefault.jpg",
           "channelTitle": "HyunA - Topic",
           "publishedAt": "2018-06-18T04:47:11Z"
+        },
+        {
+          "videoId": "9qXLfXLluQI",
+          "title": "DON'T TEXT ME (DON'T TEXT ME)",
+          "thumbnail": "https://i.ytimg.com/vi/9qXLfXLluQI/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2018-05-02T09:37:16Z"
         },
         {
           "videoId": "RSFeRM-s7VE",
@@ -1130,18 +1130,18 @@
           "publishedAt": "2024-03-08T09:02:22Z"
         },
         {
-          "videoId": "fZRnOfJXfcc",
-          "title": "ARISE (Instrumental)",
-          "thumbnail": "https://i.ytimg.com/vi/fZRnOfJXfcc/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-07-04T06:13:11Z"
-        },
-        {
           "videoId": "tH8-cZeWSys",
           "title": "EMPIRE (Instrumental)",
           "thumbnail": "https://i.ytimg.com/vi/tH8-cZeWSys/hqdefault.jpg",
           "channelTitle": "WENGIE - Topic",
           "publishedAt": "2019-10-17T11:16:52Z"
+        },
+        {
+          "videoId": "fZRnOfJXfcc",
+          "title": "ARISE (Instrumental)",
+          "thumbnail": "https://i.ytimg.com/vi/fZRnOfJXfcc/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2025-07-04T06:13:11Z"
         },
         {
           "videoId": "aNnuB4yfgms",
