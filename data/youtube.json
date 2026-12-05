@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T20:20:28.946Z",
+  "updatedAt": "2026-12-05T06:07:43.145Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
@@ -619,13 +619,6 @@
           "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
-          "videoId": "mBLy9FO88uY",
-          "title": "i'M THE TREND",
-          "thumbnail": "https://i.ytimg.com/vi/mBLy9FO88uY/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2020-07-06T09:01:38Z"
-        },
-        {
           "videoId": "8N7VN2kRGxc",
           "title": "Where Do We Go",
           "thumbnail": "https://i.ytimg.com/vi/8N7VN2kRGxc/hqdefault.jpg",
@@ -633,11 +626,11 @@
           "publishedAt": "2025-10-02T15:01:55Z"
         },
         {
-          "videoId": "5L9Yzy8KIyo",
-          "title": "TOMBOY (R3HAB Remix)",
-          "thumbnail": "https://i.ytimg.com/vi/5L9Yzy8KIyo/hqdefault.jpg",
+          "videoId": "mBLy9FO88uY",
+          "title": "i'M THE TREND",
+          "thumbnail": "https://i.ytimg.com/vi/mBLy9FO88uY/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-05-20T04:01:07Z"
+          "publishedAt": "2020-07-06T09:01:38Z"
         },
         {
           "videoId": "adl0yFg8Ntc",
@@ -645,6 +638,13 @@
           "thumbnail": "https://i.ytimg.com/vi/adl0yFg8Ntc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2021-01-11T09:13:50Z"
+        },
+        {
+          "videoId": "5L9Yzy8KIyo",
+          "title": "TOMBOY (R3HAB Remix)",
+          "thumbnail": "https://i.ytimg.com/vi/5L9Yzy8KIyo/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2022-05-20T04:01:07Z"
         },
         {
           "videoId": "aa-970O1GEc",
@@ -661,18 +661,18 @@
           "publishedAt": "2024-01-29T09:00:09Z"
         },
         {
-          "videoId": "tG8-iN9WC4c",
-          "title": "Unstoppable (Unstoppable)",
-          "thumbnail": "https://i.ytimg.com/vi/tG8-iN9WC4c/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-05-19T09:04:14Z"
-        },
-        {
           "videoId": "OYtjo3CTAOM",
           "title": "MOON",
           "thumbnail": "https://i.ytimg.com/vi/OYtjo3CTAOM/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2021-01-11T09:13:49Z"
+        },
+        {
+          "videoId": "tG8-iN9WC4c",
+          "title": "Unstoppable (Unstoppable)",
+          "thumbnail": "https://i.ytimg.com/vi/tG8-iN9WC4c/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2025-05-19T09:04:14Z"
         },
         {
           "videoId": "dskxJLJzIws",
@@ -724,20 +724,6 @@
           "publishedAt": "2022-10-07T15:07:30Z"
         },
         {
-          "videoId": "MYVB3IlTIFs",
-          "title": "사랑해 (Luv U)",
-          "thumbnail": "https://i.ytimg.com/vi/MYVB3IlTIFs/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2020-07-02T20:02:01Z"
-        },
-        {
-          "videoId": "t0Dox99MAIc",
-          "title": "Neverland (Neverland)",
-          "thumbnail": "https://i.ytimg.com/vi/t0Dox99MAIc/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-07-08T09:00:42Z"
-        },
-        {
           "videoId": "iOoeLYqx3yI",
           "title": "All Night (All Night)",
           "thumbnail": "https://i.ytimg.com/vi/iOoeLYqx3yI/hqdefault.jpg",
@@ -750,6 +736,20 @@
           "thumbnail": "https://i.ytimg.com/vi/x1tBAR7HzyM/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2025-07-04T06:13:11Z"
+        },
+        {
+          "videoId": "t0Dox99MAIc",
+          "title": "Neverland (Neverland)",
+          "thumbnail": "https://i.ytimg.com/vi/t0Dox99MAIc/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-07-08T09:00:42Z"
+        },
+        {
+          "videoId": "MYVB3IlTIFs",
+          "title": "사랑해 (Luv U)",
+          "thumbnail": "https://i.ytimg.com/vi/MYVB3IlTIFs/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2020-07-02T20:02:01Z"
         },
         {
           "videoId": "TBrlE7qFx2o",
@@ -794,13 +794,6 @@
           "publishedAt": "2019-10-17T11:16:47Z"
         },
         {
-          "videoId": "SmuuDi5ZwOo",
-          "title": "LOVE",
-          "thumbnail": "https://i.ytimg.com/vi/SmuuDi5ZwOo/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-10-17T08:59:00Z"
-        },
-        {
           "videoId": "klKKrmRY2R8",
           "title": "MAZE (MAZE)",
           "thumbnail": "https://i.ytimg.com/vi/klKKrmRY2R8/hqdefault.jpg",
@@ -808,11 +801,18 @@
           "publishedAt": "2018-05-02T09:37:26Z"
         },
         {
-          "videoId": "uC6tdOZRKms",
-          "title": "DARK (X-file)",
-          "thumbnail": "https://i.ytimg.com/vi/uC6tdOZRKms/hqdefault.jpg",
+          "videoId": "SmuuDi5ZwOo",
+          "title": "LOVE",
+          "thumbnail": "https://i.ytimg.com/vi/SmuuDi5ZwOo/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2022-10-17T08:59:00Z"
+        },
+        {
+          "videoId": "sGEWAOcbMZ0",
+          "title": "LIAR",
+          "thumbnail": "https://i.ytimg.com/vi/sGEWAOcbMZ0/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2022-03-14T08:59:00Z"
         },
         {
           "videoId": "pnwHULh5PMI",
@@ -822,11 +822,11 @@
           "publishedAt": "2023-09-01T09:54:06Z"
         },
         {
-          "videoId": "sGEWAOcbMZ0",
-          "title": "LIAR",
-          "thumbnail": "https://i.ytimg.com/vi/sGEWAOcbMZ0/hqdefault.jpg",
+          "videoId": "uC6tdOZRKms",
+          "title": "DARK (X-file)",
+          "thumbnail": "https://i.ytimg.com/vi/uC6tdOZRKms/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-03-14T08:59:00Z"
+          "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
           "videoId": "xk9-O-NmIJo",
@@ -885,18 +885,18 @@
           "publishedAt": "2024-01-29T09:00:44Z"
         },
         {
-          "videoId": "AdSQi7-xT8Y",
-          "title": "Oh my god (English Ver.)",
-          "thumbnail": "https://i.ytimg.com/vi/AdSQi7-xT8Y/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2020-07-02T20:02:01Z"
-        },
-        {
           "videoId": "ORFa4Ihl3Tc",
           "title": "싫다고 말해 Put It Straight (Nightmare Version)",
           "thumbnail": "https://i.ytimg.com/vi/ORFa4Ihl3Tc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2019-10-21T02:16:41Z"
+        },
+        {
+          "videoId": "AdSQi7-xT8Y",
+          "title": "Oh my god (English Ver.)",
+          "thumbnail": "https://i.ytimg.com/vi/AdSQi7-xT8Y/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2020-07-02T20:02:01Z"
         },
         {
           "videoId": "2X6aKe3XKBs",
@@ -906,6 +906,13 @@
           "publishedAt": "2022-10-17T08:59:00Z"
         },
         {
+          "videoId": "chjPWMknHgU",
+          "title": "If You Want (그래도 돼요)",
+          "thumbnail": "https://i.ytimg.com/vi/chjPWMknHgU/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2025-05-19T09:04:14Z"
+        },
+        {
           "videoId": "fSLJSUKiCfw",
           "title": "Relay",
           "thumbnail": "https://i.ytimg.com/vi/fSLJSUKiCfw/hqdefault.jpg",
@@ -913,11 +920,11 @@
           "publishedAt": "2018-11-19T10:16:16Z"
         },
         {
-          "videoId": "chjPWMknHgU",
-          "title": "If You Want (그래도 돼요)",
-          "thumbnail": "https://i.ytimg.com/vi/chjPWMknHgU/hqdefault.jpg",
+          "videoId": "L4WnbelD60E",
+          "title": "Where is love",
+          "thumbnail": "https://i.ytimg.com/vi/L4WnbelD60E/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-05-19T09:04:14Z"
+          "publishedAt": "2021-01-11T09:13:49Z"
         },
         {
           "videoId": "HmUlhIjkPYE",
@@ -927,11 +934,11 @@
           "publishedAt": "2019-02-27T05:13:32Z"
         },
         {
-          "videoId": "L4WnbelD60E",
-          "title": "Where is love",
-          "thumbnail": "https://i.ytimg.com/vi/L4WnbelD60E/hqdefault.jpg",
+          "videoId": "sTnQ24z9hIw",
+          "title": "$$$ (달라($$$))",
+          "thumbnail": "https://i.ytimg.com/vi/sTnQ24z9hIw/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-01-11T09:13:49Z"
+          "publishedAt": "2018-05-02T09:37:38Z"
         },
         {
           "videoId": "k8pEDdNUvzI",
@@ -946,13 +953,6 @@
           "thumbnail": "https://i.ytimg.com/vi/BqUinMr1_yQ/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2022-10-17T08:59:01Z"
-        },
-        {
-          "videoId": "sTnQ24z9hIw",
-          "title": "$$$ (달라($$$))",
-          "thumbnail": "https://i.ytimg.com/vi/sTnQ24z9hIw/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:38Z"
         },
         {
           "videoId": "KojRioQ4OYk",
@@ -990,18 +990,18 @@
           "publishedAt": "2025-09-25T15:02:02Z"
         },
         {
-          "videoId": "OVivuUWG9Qs",
-          "title": "Hear me (들어줘요)",
-          "thumbnail": "https://i.ytimg.com/vi/OVivuUWG9Qs/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:14Z"
-        },
-        {
           "videoId": "v8zTRXCgF1Y",
           "title": "What's Your Name (What's Your Name)",
           "thumbnail": "https://i.ytimg.com/vi/v8zTRXCgF1Y/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2019-02-27T05:13:33Z"
+        },
+        {
+          "videoId": "OVivuUWG9Qs",
+          "title": "Hear me (들어줘요)",
+          "thumbnail": "https://i.ytimg.com/vi/OVivuUWG9Qs/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2018-05-02T09:37:14Z"
         },
         {
           "videoId": "TAMmJfnUiBE",
@@ -1011,18 +1011,18 @@
           "publishedAt": "2021-01-27T09:02:10Z"
         },
         {
-          "videoId": "Q8RQiYxsQGk",
-          "title": "Blow Your Mind (Blow Your Mind)",
-          "thumbnail": "https://i.ytimg.com/vi/Q8RQiYxsQGk/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2019-02-27T05:13:33Z"
-        },
-        {
           "videoId": "REj1gds2OGo",
           "title": "HWAA (Dimitri Vegas & Like Mike Remix)",
           "thumbnail": "https://i.ytimg.com/vi/REj1gds2OGo/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2021-02-05T05:53:57Z"
+        },
+        {
+          "videoId": "Q8RQiYxsQGk",
+          "title": "Blow Your Mind (Blow Your Mind)",
+          "thumbnail": "https://i.ytimg.com/vi/Q8RQiYxsQGk/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2019-02-27T05:13:33Z"
         },
         {
           "videoId": "2DN9sZzIFrg",
@@ -1130,18 +1130,18 @@
           "publishedAt": "2024-03-08T09:02:22Z"
         },
         {
-          "videoId": "tH8-cZeWSys",
-          "title": "EMPIRE (Instrumental)",
-          "thumbnail": "https://i.ytimg.com/vi/tH8-cZeWSys/hqdefault.jpg",
-          "channelTitle": "WENGIE - Topic",
-          "publishedAt": "2019-10-17T11:16:52Z"
-        },
-        {
           "videoId": "fZRnOfJXfcc",
           "title": "ARISE (Instrumental)",
           "thumbnail": "https://i.ytimg.com/vi/fZRnOfJXfcc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2025-07-04T06:13:11Z"
+        },
+        {
+          "videoId": "tH8-cZeWSys",
+          "title": "EMPIRE (Instrumental)",
+          "thumbnail": "https://i.ytimg.com/vi/tH8-cZeWSys/hqdefault.jpg",
+          "channelTitle": "WENGIE - Topic",
+          "publishedAt": "2019-10-17T11:16:52Z"
         },
         {
           "videoId": "aNnuB4yfgms",
@@ -1163,13 +1163,6 @@
           "thumbnail": "https://i.ytimg.com/vi/sSTfsUHR0DM/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2022-10-07T15:07:30Z"
-        },
-        {
-          "videoId": "q5zqXGfZNLI",
-          "title": "i-dle – Girlfriend | dingo Live | 딩고뮤직 | DingoMusic",
-          "thumbnail": "https://i.ytimg.com/vi/q5zqXGfZNLI/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-06-30T09:01:29Z"
         },
         {
           "videoId": "0bXbHPizjx8",
