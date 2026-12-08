@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   update-youtube:
@@ -26,6 +27,8 @@ jobs:
         run: node scripts/fetch-youtube.js
 
       - name: Commit updated playlists
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -35,4 +38,6 @@ jobs:
           else
             git commit -m "chore: update YouTube playlists"
             git push
+            # 用 GITHUB_TOKEN 推的 commit 不會觸發 Pages 建置，要自己要求重建
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
           fi
