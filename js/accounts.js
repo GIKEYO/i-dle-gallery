@@ -10,6 +10,26 @@
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
   let official = [];
   let fans = [];
+  let current = 'ALL';
+
+  const fanCard = (a) => ({
+    member: a.member, handle: a.handle, title: `@${a.handle}`, site: SITES[a.platform].name,
+    url: SITES[a.platform].url(encodeURIComponent(a.handle)),
+  });
+
+  // 試算表核准的推薦帳號，接在固定清單後面；讀不到就維持原清單
+  function loadShared() {
+    if (!SHARE_ENDPOINT) return;
+    fetch(SHARE_ENDPOINT)
+      .then(r => r.json())
+      .then(list => {
+        const seen = new Set(fans.map(a => a.handle.toLowerCase()));
+        list.filter(a => SITES[a.platform] && a.handle && !seen.has(a.handle.toLowerCase()))
+          .forEach(a => { seen.add(a.handle.toLowerCase()); fans.push(fanCard(a)); });
+        render(current);
+      })
+      .catch(err => console.error(err));
+  }
 
   const card = (url, title, site) => `
     <a class="social-card link-card account-card" href="${esc(url)}" target="_blank" rel="noopener">
@@ -30,6 +50,7 @@
   }
 
   function render(member) {
+    current = member;
     buttons.forEach(b => b.classList.toggle('active', b.dataset.member === member));
     const blocks = [block('官方帳號', official, member), block('粉絲帳號分享', fans, member)];
     $('#resultCount').textContent = `${blocks.reduce((n, b) => n + b.count, 0)} ACCOUNTS`;
@@ -47,12 +68,11 @@
         { member: m.key, title: `@${m.instagram}`, site: 'Instagram', url: SITES.IG.url(m.instagram) },
         ...m.links.map(l => ({ member: m.key, title: l.name, site: l.site, url: l.url })),
       ]);
-      fans = shared.filter(a => SITES[a.platform]).map(a => ({
-        member: a.member, title: `@${a.handle}`, site: SITES[a.platform].name, url: SITES[a.platform].url(encodeURIComponent(a.handle)),
-      }));
+      fans = shared.filter(a => SITES[a.platform]).map(fanCard);
       // 首頁成員介紹的「看帳號」會帶 ?m=成員 過來
       const wanted = new URLSearchParams(location.search).get('m');
       render(ORDER.includes(wanted) ? wanted : 'ALL');
+      loadShared();
     })
     .catch(err => { console.error(err); $('#accountList').innerHTML = '<p class="list-empty">帳號清單載入失敗。</p>'; });
 })();
