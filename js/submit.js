@@ -1,5 +1,5 @@
 // 粉絲推薦 X 帳號的表單。送出後寫進試算表的 submissions 分頁等待審核，
-// 網站不會讀那個分頁，所以在管理者手動搬進主分頁之前不會出現在圖庫。
+// 網站不會讀那個分頁，所以在管理者把帳號加進 data/accounts.json 之前不會出現在網站上。
 
 const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztQF4Ku6h3U7gfy-aDgPW9A0fg5155ykX8aQd-1muQlr4PBrhOUn4UCM5xVxZU3Efn1g/exec';
 
@@ -29,7 +29,7 @@ if (form) {
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'submit', ...data }),
       });
-      show('收到了，感謝推薦！確認後就會加入圖庫。', 'ok');
+      show('收到了，感謝推薦！確認後就會加入清單。', 'ok');
       form.reset();
     } catch (err) {
       console.error(err);

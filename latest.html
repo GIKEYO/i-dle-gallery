@@ -7,13 +7,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
   <link rel="apple-touch-icon" href="assets/img/favicon-512.png" />
-  <title>Archive — i-dle Gallery</title>
-  <meta name="description" content="i-dle Gallery 完整照片庫，可依成員篩選。" />
+  <title>Accounts — i-dle Gallery</title>
+  <meta name="description" content="i-dle 官方與粉絲帳號連結，可依成員篩選。" />
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="i-dle Gallery">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="Archive — i-dle Gallery">
-  <meta property="og:description" content="i-dle Gallery 完整照片庫，可依成員篩選。">
+  <meta property="og:title" content="Accounts — i-dle Gallery">
+  <meta property="og:description" content="i-dle 官方與粉絲帳號連結，可依成員篩選。">
   <meta property="og:url" content="https://gikeyo.github.io/i-dle-gallery/latest.html">
   <meta property="og:image" content="https://gikeyo.github.io/i-dle-gallery/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -22,9 +22,6 @@
   <meta name="twitter:image" content="https://gikeyo.github.io/i-dle-gallery/assets/img/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://docs.google.com" crossorigin>
-  <link rel="preconnect" href="https://pbs.twimg.com">
-  <link rel="dns-prefetch" href="https://scontent-tpe1-1.cdninstagram.com">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css" />
 </head>
@@ -37,20 +34,20 @@
       <a href="index.html">HOME</a>
       <a href="members.html">MEMBERS</a>
       <a href="watch.html">WATCH</a>
-      <a href="latest.html" aria-current="page">ARCHIVE</a>
+      <a href="latest.html" aria-current="page">ACCOUNTS</a>
     </nav>
   </header>
 
   <main id="top">
-    <section id="latest" class="section reveal">
+    <section class="section">
       <div class="section-head">
         <div>
-          <p class="eyebrow">archive</p>
-          <h2>Freshly archived</h2>
+          <p class="eyebrow">accounts</p>
+          <h2>收錄帳號</h2>
         </div>
         <div id="resultCount" class="result-count"></div>
       </div>
-      <div class="filters" role="group" aria-label="Gallery filters">
+      <div class="filters" role="group" aria-label="成員">
         <button class="filter-btn active" data-member="ALL">ALL</button>
         <button class="filter-btn" data-member="GROUP">GROUP</button>
         <button class="filter-btn" data-member="MIYEON">MIYEON</button>
@@ -59,27 +56,7 @@
         <button class="filter-btn" data-member="YUQI">YUQI</button>
         <button class="filter-btn" data-member="SHUHUA">SHUHUA</button>
       </div>
-      <div class="date-filter">
-        <label class="date-field">
-          <span>從</span>
-          <input type="date" id="dateFrom" aria-label="起始日期">
-        </label>
-        <label class="date-field">
-          <span>到</span>
-          <input type="date" id="dateTo" aria-label="結束日期">
-        </label>
-        <button type="button" id="dateReset" class="date-reset">清除</button>
-      </div>
-      <div class="archive-layout">
-        <aside class="source-panel">
-          <p class="panel-head">已收錄帳號</p>
-          <div id="sourceList" class="source-list"><p class="list-empty">載入中…</p></div>
-        </aside>
-        <div class="archive-main">
-          <div id="galleryGrid" class="gallery-grid cols-5" aria-live="polite"></div>
-          <nav id="pagination" class="pagination" aria-label="Gallery pages"></nav>
-        </div>
-      </div>
+      <div id="accountList"><p class="list-empty">載入中…</p></div>
     </section>
 
     <section id="submit" class="section reveal">
@@ -89,7 +66,7 @@
           <h2>推薦帳號</h2>
         </div>
       </div>
-      <p class="submit-intro">看到值得收錄的 X 帳號嗎？填在這裡，管理者確認後才會加入圖庫。</p>
+      <p class="submit-intro">看到值得收錄的 X 帳號嗎？填在這裡，管理者確認後才會加入清單。</p>
       <form id="submitForm" class="submit-form" novalidate>
         <label class="field">
           <span>X 帳號網址</span>
@@ -123,24 +100,7 @@
     <div class="footer-note">Fan-made archive · not affiliated with i-dle or Cube Entertainment</div>
   </footer>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button id="lightboxClose" class="lightbox-close" aria-label="Close">×</button>
-    <div class="lightbox-inner">
-      <div class="lightbox-stage">
-        <button id="lightboxPrev" class="lightbox-nav prev" aria-label="Previous image">‹</button>
-        <img id="lightboxImage" alt="" />
-        <button id="lightboxNext" class="lightbox-nav next" aria-label="Next image">›</button>
-        <span id="lightboxCount" class="lightbox-count"></span>
-      </div>
-      <div id="lightboxMeta" class="lightbox-meta"></div>
-      <div class="lightbox-actions">
-        <button id="lightboxSave" class="lightbox-link" type="button">SAVE JPG ↓</button>
-        <a id="lightboxLink" class="lightbox-link" href="#" target="_blank" rel="noopener">VIEW POST ↗</a>
-      </div>
-    </div>
-  </div>
-
-  <script src="js/app.js" defer></script>
+  <script src="js/accounts.js" defer></script>
   <script src="js/submit.js" defer></script>
 </body>
 </html>
