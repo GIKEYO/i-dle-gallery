@@ -163,10 +163,6 @@ class Player {
   }
 }
 
-function escapeHtml(s = '') {
-  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[c]));
-}
-
 async function loadPlayers() {
   document.querySelectorAll('.player').forEach(el => players.push(new Player(el)));
   if (!players.length) return;

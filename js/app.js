@@ -1,103 +1,66 @@
-// 首頁：成員介紹、社群卡片、開場動畫、捲動淡入
-let media = null;
-
+// 首頁：團體介紹、成員介紹、作品列表、開場動畫、捲動淡入
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
+const esc = escapeHtml;
 
-async function loadData() {
-  if (!$('#socialGrid')) return;
-  const res = await fetch(`data/content.json?v=${Date.now()}`);
-  if (!res.ok) throw new Error('Failed to load data/content.json');
-  media = await res.json();
-  renderSocial();
-  renderTikTok();
-  renderBerriz();
+function memberHtml(m, i) {
+  return `
+    <article class="member" id="${m.key.toLowerCase()}">
+      <div class="member-ig">${accountsHtml(m)}</div>
+      <div class="member-body">
+        <p class="eyebrow">0${i + 1} / ${esc(m.role)}</p>
+        <h3>${m.key}</h3>
+        <p class="member-names">${[m.zh, m.ko, m.real].filter(Boolean).map(esc).join('　·　')}</p>
+        <dl class="member-facts">
+          <div><dt>生日</dt><dd>${esc(m.birth)}</dd></div>
+          <div><dt>出身</dt><dd>${esc(m.from)}</dd></div>
+        </dl>
+        <h4>SOLO</h4>
+        <ul class="timeline">${m.solo.map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+        <h4>其他活動</h4>
+        <ul class="member-more">${m.more.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <div class="member-links">
+          <a href="watch.html?m=${m.key}">看影音 →</a>
+          <a href="latest.html?m=${m.key}">看帳號 →</a>
+        </div>
+      </div>
+    </article>`;
 }
 
-// 首頁最上方的五人簡表，資料和成員頁共用 data/members.json
-async function loadMembers() {
-  const grid = $('#homeMembers');
-  if (!grid) return;
+function discoHtml({ lang, albums, singles }) {
+  return `
+    <div class="disco">
+      <h3>${esc(lang)}</h3>
+      <div>
+        <h4>專輯</h4>
+        <ol class="album-list">${albums.map(([d, title, type, track]) =>
+          `<li><b>${esc(d)}</b><span>${esc(title)}<small>${esc(type)}</small></span><em>${esc(track)}</em></li>`).join('')}</ol>
+      </div>
+      <div>
+        <h4>單曲</h4>
+        <ol class="timeline">${singles.map(([y, t]) => `<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')}</ol>
+      </div>
+    </div>`;
+}
+
+async function loadHome() {
+  const list = $('#memberList');
+  if (!list) return;
   const res = await fetch('data/members.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error('Failed to load data/members.json');
-  const data = await res.json();
-  $('#groupIntro').textContent = data.group.intro;
-  grid.innerHTML = data.members.map((m, i) => `
-    <a class="home-card" href="members.html#${m.key.toLowerCase()}">
-      <span class="home-no">0${i + 1}</span>
-      <span class="home-name">${m.key}</span>
-      <span class="home-alias">${[m.zh, m.ko].filter(Boolean).map(escapeHtml).join(' · ')}</span>
-      <span class="home-fact">${escapeHtml(m.role)}</span>
-      <span class="home-fact">${escapeHtml(m.birth)}</span>
-      <span class="home-fact">${escapeHtml(m.from)}</span>
-      <span class="home-more">MORE →</span>
-    </a>`).join('');
+  const { checked, group, members } = await res.json();
+
+  $('#groupIntro').textContent = group.intro;
+  $('#groupFacts').innerHTML = group.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('#memberJump').innerHTML = members.map(m => `<a class="filter-btn" href="#${m.key.toLowerCase()}">${m.key}</a>`).join('');
+  $('#groupAccounts').innerHTML = accountsHtml(group);
+  list.innerHTML = members.map(memberHtml).join('');
+  $('#discoList').innerHTML = group.discography.map(discoHtml).join('');
+  $('#checked').textContent = `成員與作品資料參考維基百科整理，查核日期 ${checked}。`;
+  loadEmbeds();
+  // 內容是後來才畫上去的，網址帶 #成員 時要自己捲過去
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 }
-
-function renderSocial() {
-  const list = media.social || [];
-  const grid = $('#socialGrid');
-  if (!list.length) { grid.innerHTML = '<p class="social-empty">尚未加入任何 Instagram 帳號。</p>'; return; }
-  grid.innerHTML = list.map(p => `
-    <div class="social-card social-ig"><blockquote class="instagram-media" data-instgrm-permalink="${p.url}" data-instgrm-version="14"></blockquote></div>`).join('');
-  // 官方 widget script 只有在頁面第一次載入時會自動掃描,動態插入的內容要手動再叫一次
-  if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-}
-
-/**
- * TikTok 官方 creator embed。
- * 有些帳號（例如官方的 @official_i_dle）關閉了嵌入權限，卡片會一直空白，
- * 那些在 content.json 標 embed:false，改用純連結卡片。
- */
-function renderTikTok() {
-  const grid = $('#tiktokGrid');
-  if (!grid) return;
-  const list = media.tiktok || [];
-  if (!list.length) { grid.innerHTML = ''; return; }
-
-  grid.innerHTML = list.map(t => {
-    const url = `https://www.tiktok.com/@${t.handle}`;
-    if (t.embed === false) {
-      return `<a class="social-card link-card" href="${url}" target="_blank" rel="noopener">
-        <span class="link-title">@${escapeHtml(t.handle)}</span>
-        <span class="link-member">${escapeHtml(t.member || '')}</span>
-        <span class="link-cta">在 TikTok 開啟 ↗</span>
-      </a>`;
-    }
-    return `<div class="social-card social-tt">
-      <blockquote class="tiktok-embed" cite="${url}" data-unique-id="${escapeHtml(t.handle)}" data-embed-type="creator">
-        <section><a target="_blank" rel="noopener" href="${url}?refer=creator_embed">@${escapeHtml(t.handle)}</a></section>
-      </blockquote>
-    </div>`;
-  }).join('');
-
-  loadTikTokScript();
-}
-
-// Berriz 是需要登入的網頁應用，沒有嵌入元件，用連結卡片帶過去
-function renderBerriz() {
-  const grid = $('#berrizGrid');
-  if (!grid) return;
-  const list = media.berriz || [];
-  grid.innerHTML = list.map(b => `
-    <a class="social-card link-card" href="${b.url}" target="_blank" rel="noopener">
-      <span class="link-title">${escapeHtml(b.label)}</span>
-      <span class="link-member">${escapeHtml(b.member || '')}</span>
-      <span class="link-cta">在 Berriz 開啟 ↗</span>
-    </a>`).join('');
-}
-
-// embed.js 只會在載入時掃描一次，動態插入的內容要重新掛一次 script
-function loadTikTokScript() {
-  document.querySelectorAll('script[data-tiktok]').forEach(s => s.remove());
-  const s = document.createElement('script');
-  s.src = 'https://www.tiktok.com/embed.js';
-  s.async = true;
-  s.dataset.tiktok = '1';
-  document.body.appendChild(s);
-}
-
-function escapeHtml(s = '') { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
 
 // 開場動畫只有首頁有
 function setupIntro() {
@@ -115,5 +78,8 @@ function setupReveal() {
 
 setupIntro();
 setupReveal();
-loadData().catch(err => console.error(err));
-loadMembers().catch(err => console.error(err));
+loadHome().catch(err => {
+  console.error(err);
+  const list = $('#memberList');
+  if (list && !list.children.length) list.textContent = '成員資料載入失敗。';
+});

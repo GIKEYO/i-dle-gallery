@@ -7,9 +7,7 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 - Intro / ENTER animation with session memory
 - **Videos / Music** — 自訂 YouTube 播放器：側欄歌曲清單、搜尋、上下首、隨機、單曲循環、播完自動下一首。曲目資料由 GitHub Actions 用 YouTube Data API 定期同步
 - **Music 自動播放** — 按下 ENTER GALLERY 後 10 秒隨機播放一首（使用者已自行操作播放器時不搶播；被瀏覽器自動播放政策擋下時安靜略過）。延遲時間見 `js/players.js` 的 `MUSIC_AUTOPLAY_DELAY`
-- **Social 區塊** — 分成 Instagram / TikTok / Berriz 三塊。前兩者用官方 embed.js 顯示個人檔案卡片；TikTok 有些帳號關閉了嵌入權限（例如官方的 @official_i_dle），在 `content.json` 標 `"embed": false` 就會改用連結卡片，不會留一塊空白。Berriz 是需登入的網頁應用，沒有嵌入元件，固定用連結卡片
 - **響應式排版** — 900px / 580px 兩組斷點，畫廊在桌面 5 欄、平板 3 欄、手機 2 欄。viewport 允許使用者自行雙指縮放（`user-scalable=yes`）
-- Social 帳號設定在 `data/content.json`
 - GitHub Pages-ready static project
 
 ## 帳號頁（`latest.html`）
@@ -39,40 +37,10 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 `latest.html` 下方的表單會把推薦的 X 帳號寫進試算表的 `submissions` 分頁，狀態是 `pending`。
 要收錄就把帳號加進 `data/accounts.json`，再把該列的 `status` 改成 `done` 或刪掉。
 
-## 新增 Instagram 帳號
+## 首頁的成員介紹與作品
 
-打開 `data/content.json` 的 `social` 陣列，貼上帳號主頁網址即可，例如：
-
-```json
-"social": [
-  { "type": "instagram", "url": "https://www.instagram.com/i_dle_official/", "member": "GROUP" }
-]
-```
-
-會顯示該帳號的個人檔案預覽卡片。
-
-TikTok 帳號則加在同一份檔案的 `tiktok` 陣列：
-
-```json
-"tiktok": [
-  { "handle": "noodle.zip_offical", "member": "MIYEON" },
-  { "handle": "official_i_dle", "member": "GROUP", "embed": false }
-]
-```
-
-`embed: false` 代表該帳號不支援嵌入，會改用連結卡片。
-
-Berriz 則加在 `berriz` 陣列：
-
-```json
-"berriz": [
-  { "label": "i-dle", "member": "GROUP", "url": "https://berriz.in/zh-Hans/i-dle/" }
-]
-```
-
-## 成員介紹（`members.html`）
-
-文字資料在 `data/members.json`；圖片區是 Instagram 官方嵌入卡片（依 `instagram` 欄位），會自動顯示最新貼文。
+文字與帳號都在 `data/members.json`：`instagram`、`tiktok` 用官方嵌入卡片（自動顯示最新內容），其他平台寫在 `links`。
+團體介紹、官方帳號與專輯／單曲列表（`discography`）是同一份檔案的 `group`。
 
 ## 影音庫（`watch.html`）
 
@@ -98,7 +66,7 @@ Then open `http://localhost:8080`.
 
 ## Replace media
 
-Social accounts are in `data/content.json`. Videos and music come from the YouTube playlist embedded in `index.html` (see above).
+Videos and music come from the YouTube playlist embedded in `index.html` (see above).
 
 ## Next integration layer
 

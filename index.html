@@ -48,10 +48,10 @@
       <img class="brand-main" src="assets/img/logo.png" alt="i-dle*" /><span class="brand-sub">GALLERY</span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="members.html">MEMBERS</a>
+      <a href="#members">MEMBERS</a>
+      <a href="#discography">DISCOGRAPHY</a>
       <a href="watch.html">WATCH</a>
       <a href="latest.html">ACCOUNTS</a>
-      <a href="#social">SOCIAL</a>
       <a href="#videos">VIDEOS</a>
       <a href="#music">MUSIC</a>
     </nav>
@@ -59,41 +59,33 @@
 
   <main id="top">
     <section class="section home-members">
-      <div class="section-head">
+      <div class="home-top">
         <div>
           <p class="eyebrow">members</p>
           <h1>i-dle</h1>
+          <p id="groupIntro" class="group-intro"></p>
+          <dl id="groupFacts" class="group-facts"></dl>
+          <nav id="memberJump" class="filters" aria-label="跳到成員"></nav>
         </div>
-        <a class="text-link" href="members.html">完整介紹 ↗</a>
+        <div id="groupAccounts" class="member-ig"></div>
       </div>
-      <p id="groupIntro" class="group-intro"></p>
-      <div id="homeMembers" class="home-grid"></div>
     </section>
 
-    <section id="social" class="section reveal">
-      <div class="section-head compact">
-        <div>
-          <p class="eyebrow">01 / social</p>
-          <h2>Instagram</h2>
-        </div>
-      </div>
-      <div id="socialGrid" class="social-grid"></div>
+    <section id="members" class="section">
+      <div class="section-head compact"><div><p class="eyebrow">01 / members</p><h2>成員介紹</h2></div></div>
+      <div id="memberList"></div>
+    </section>
 
-      <div class="section-head compact sub">
-        <div><h2>TikTok</h2></div>
-      </div>
-      <div id="tiktokGrid" class="social-grid"></div>
-
-      <div class="section-head compact sub">
-        <div><h2>Berriz</h2></div>
-      </div>
-      <div id="berrizGrid" class="social-grid"></div>
+    <section id="discography" class="section">
+      <div class="section-head compact"><div><p class="eyebrow">02 / discography</p><h2>專輯與單曲</h2></div></div>
+      <div id="discoList"></div>
+      <p id="checked" class="data-note"></p>
     </section>
 
     <section id="videos" class="section reveal">
       <div class="section-head compact">
         <div>
-          <p class="eyebrow">02 / videos</p>
+          <p class="eyebrow">03 / videos</p>
           <h2>Moving images</h2>
         </div>
         <a class="text-link" id="videosPlaylistLink" href="https://www.youtube.com/playlist?list=PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X" target="_blank" rel="noopener">OPEN PLAYLIST ↗</a>
@@ -129,7 +121,7 @@
     <section id="music" class="section music-section reveal">
       <div class="section-head compact">
         <div>
-          <p class="eyebrow">03 / music</p>
+          <p class="eyebrow">04 / music</p>
           <h2>Now playing</h2>
         </div>
         <a class="text-link" id="musicPlaylistLink" href="https://music.youtube.com/playlist?list=OLAK5uy_nsqlD2_RJ-HE2rjfygPHv76qT2cGLW_QI" target="_blank" rel="noopener">OPEN PLAYLIST ↗</a>
@@ -168,7 +160,7 @@
     <div class="footer-note">Fan-made archive · not affiliated with i-dle or Cube Entertainment</div>
   </footer>
 
-  <script async src="https://www.instagram.com/embed.js"></script>
+  <script src="js/social.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/players.js" defer></script>
   <script async src="https://www.youtube.com/iframe_api"></script>
