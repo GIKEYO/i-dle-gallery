@@ -52,7 +52,7 @@ async function loadHome() {
 
   $('#groupIntro').textContent = group.intro;
   $('#groupFacts').innerHTML = group.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('#memberJump').innerHTML = $('#memberTabs').innerHTML = members.map(m => `<a class="filter-btn" href="#${m.key.toLowerCase()}">${m.key}</a>`).join('');
+  $('#memberTabs').innerHTML = members.map(m => `<a class="filter-btn" href="#${m.key.toLowerCase()}">${m.key}</a>`).join('');
   $('#groupAccounts').innerHTML = accountsHtml(group);
   list.innerHTML = members.map(memberHtml).join('');
   $('#discoList').innerHTML = group.discography.map(discoHtml).join('');
