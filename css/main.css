@@ -47,7 +47,7 @@ main{max-width:1500px;margin:auto}.hero{min-height:82vh;display:grid;grid-templa
 .data-note{color:#666;font-size:.68rem;line-height:1.9;margin:2.4rem 0 0}.data-note a{color:#aaa;border-bottom:1px solid #444}
 .group-intro{color:#bbb;line-height:2;max-width:70ch;margin:0 0 1.6rem;font-size:.9rem}
 .group-facts,.member-facts{display:flex;flex-wrap:wrap;gap:1rem 2.6rem;margin:0 0 2rem}.group-facts dt,.member-facts dt{font-size:.58rem;letter-spacing:.2em;color:#777;margin-bottom:.4rem}.group-facts dd,.member-facts dd{margin:0;font-size:.84rem}
-.member{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:4vw;padding:4rem 0;border-top:1px solid var(--line);scroll-margin-top:80px}.member:nth-child(even) .member-ig{order:2}.member:nth-child(even){grid-template-columns:1fr minmax(0,420px)}
+.member{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:4vw;padding:4rem 0;border-top:1px solid var(--line);scroll-margin-top:80px}
 .member-ig{align-self:start;min-width:0}.member-ig .instagram-media{margin:0!important;width:100%!important;min-width:0!important}.member-ig blockquote.instagram-media{background:#111;border:1px solid #202020;padding:2rem 1.3rem;font-size:.76rem;color:#aaa}
 .member h3{font-size:clamp(2.6rem,6vw,5.5rem);letter-spacing:-.06em;margin:0 0 .6rem;line-height:.95}.member-names{color:#999;font-size:.76rem;margin:0 0 1.4rem}.member h4{font-size:.6rem;letter-spacing:.22em;color:#777;margin:1.8rem 0 .8rem}
 .timeline,.member-more,.album-list{list-style:none;margin:0;padding:0;font-size:.78rem;line-height:1.8}.timeline li{display:flex;gap:1.2rem;padding:.35rem 0;border-bottom:1px solid #191919}.timeline b{color:#777;font-weight:600;min-width:4ch}.member-more li{color:#aaa;padding:.15rem 0}
@@ -60,7 +60,7 @@ main{max-width:1500px;margin:auto}.hero{min-height:82vh;display:grid;grid-templa
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #2c2c2c;padding:4px 9px;font-size:.62rem;color:#bbb;transition:.15s}a.chip:hover{border-color:#aaa;color:#fff}.chip i{font-style:normal;color:#666;margin-left:.5em;font-size:.54rem}.chip.dead{text-decoration:line-through;color:#555;border-color:#1c1c1c}.chip.none{color:#555;border-style:dashed}
 .video-inner{width:min(1100px,92vw);text-align:center}
 @media(max-width:1100px){.watch-list{grid-template-columns:1fr}}
-@media(max-width:900px){.site-header{flex-wrap:wrap;gap:10px}.main-nav{scrollbar-width:none;gap:1.1rem;overflow-x:auto;max-width:100%;white-space:nowrap}.member,.member:nth-child(even){grid-template-columns:1fr}.member:nth-child(even) .member-ig{order:0}.member-ig{max-width:420px;width:100%}}
+@media(max-width:900px){.site-header{flex-wrap:wrap;gap:10px}.main-nav{scrollbar-width:none;gap:1.1rem;overflow-x:auto;max-width:100%;white-space:nowrap}.member{grid-template-columns:1fr}.member-ig{max-width:420px;width:100%}}
 @media(max-width:580px){.watch-thumb{width:104px}.album-list li{grid-template-columns:48px 1fr}.album-list em{grid-column:2}}
 .account-member{font-size:.6rem;letter-spacing:.22em;color:#777;margin:2.2rem 0 .9rem}.account-card{min-height:0;gap:.4rem}
 .home-members h1{margin:0;font-size:clamp(3rem,7vw,6.5rem);letter-spacing:-.06em;line-height:.95}
