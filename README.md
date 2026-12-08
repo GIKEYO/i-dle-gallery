@@ -108,6 +108,15 @@ Berriz 則加在 `berriz` 陣列：
 ]
 ```
 
+## 成員介紹（`members.html`）
+
+文字資料在 `data/members.json`；照片自動取圖庫試算表裡該成員最新的一張。
+
+## 影音庫（`watch.html`）
+
+- `data/archive.json`：整理自粉絲製作的《I-DLE 影音整理》試算表，加上從官方頻道補的集數
+- `data/programs.json`：GitHub Actions 同步的官方節目清單，頁面只會補上試算表還沒收到的新集數
+
 ## Run locally
 
 Because the site loads JSON with `fetch()`, use a local web server instead of opening `index.html` directly.

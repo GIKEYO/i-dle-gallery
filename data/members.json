@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-08",
+  "group": {
+    "intro": "i-dle（原 (G)I-DLE）是 Cube Entertainment 旗下女子團體，2018 年 5 月 2 日以迷你專輯《I am》主打〈LATATA〉出道，2025 年 5 月 2 日出道七週年時改名為 i-dle。",
+    "facts": [["出道", "2018.05.02"], ["經紀公司", "Cube Entertainment"], ["粉絲名", "NEVERLAND"], ["應援色", "NEON RED · CHIC VIOLET"]],
+    "albums": [
+      ["2018", "I am", "LATATA"], ["2019", "I made", "Senorita"], ["2020", "I trust", "Oh my god"],
+      ["2020", "DUMDi DUMDi", "DUMDi DUMDi"], ["2021", "I burn", "HWAA"], ["2022", "I NEVER DIE", "TOMBOY"],
+      ["2022", "I love", "Nxde"], ["2023", "I feel", "Queencard"], ["2024", "2", "Super Lady"],
+      ["2024", "I SWAY", "Klaxon"], ["2025", "We are", "Good Thing"], ["2025", "We are i-dle", ""],
+      ["2026", "WE MADE", "Gimme Dat Love"]
+    ]
+  },
+  "members": [
+    {
+      "key": "MIYEON", "zh": "曹薇娟", "ko": "조미연", "real": "Cho Mi-yeon",
+      "birth": "1997.01.31", "from": "韓國 仁川", "role": "主唱",
+      "intro": "清亮的主唱音色是她的招牌。團體活動之外長期擔任主持人，也參與網路劇演出。",
+      "solo": [["2022", "迷你專輯《MY》主打〈Drive〉— SOLO 出道"], ["2025", "數位單曲〈Sky Walking〉（首支自作曲）"], ["2025", "迷你專輯《MY, Lover》"], ["2026", "日文單曲〈RUN AWAY〉"]],
+      "more": ["Mnet《M Countdown》MC（2021–2023）", "網路劇《REPLAY》（2020）、《Delivery》（2021）", "K/DA 阿璃（Ahri）配唱"],
+      "instagram": "noodle.zip"
+    },
+    {
+      "key": "MINNIE", "zh": "", "ko": "민니", "real": "Nicha Yontararak",
+      "birth": "1997.10.23", "from": "泰國 曼谷", "role": "主唱",
+      "intro": "泰國出身，音色辨識度高，也參與團體歌曲創作，常與各國歌手合作。",
+      "solo": [["2025", "迷你專輯《HER》— SOLO 出道"], ["2026", "泰語迷你專輯《I love you to the moon and back》"]],
+      "more": ["Netflix 情境劇《So Not Worth It》", "創作〈Blow Your Mind〉，合作曲〈Moon〉〈Dahlia〉", "合作曲：Heize、Loco、Anne-Marie 等"],
+      "instagram": "min.nicha"
+    },
+    {
+      "key": "SOYEON", "zh": "田小娟", "ko": "전소연", "real": "Jeon So-yeon",
+      "birth": "1998.08.26", "from": "韓國 首爾", "role": "隊長・主 Rapper",
+      "intro": "隊長兼主要製作人，寫下〈LATATA〉等多首團體代表作，出道前就以 Rap 實力受到注目。",
+      "solo": [["2017", "數位單曲〈Jelly〉〈Idle Song〉— SOLO 出道"], ["2021", "迷你專輯《Windy》主打〈삠삠 (BEAM BEAM)〉"], ["2026", "正規專輯《What a Wonderful Life》主打〈퇴사할게여〉"]],
+      "more": ["《Produce 101》（2016）、《Unpretty Rapstar 3》（2016）", "為 CLC、QWER 寫歌", "K/DA 阿卡莉（Akali）、True Damage 配唱"],
+      "instagram": "tiny.pretty.j"
+    },
+    {
+      "key": "YUQI", "zh": "宋雨琦", "ko": "우기", "real": "Song Yuqi",
+      "birth": "1999.09.23", "from": "中國 北京", "role": "領舞・副唱",
+      "intro": "低沉嗓音與爽朗個性是特色，綜藝表現活躍，也參與多首收錄曲創作。",
+      "solo": [["2021", "單曲專輯《A Page》— SOLO 出道"], ["2023", "單曲專輯《Grey Track》"], ["2024", "迷你專輯《YUQ1》主打〈FREAK〉"], ["2025", "單曲專輯《Motivation》主打〈M.O.〉"], ["2026", "迷你專輯《27》"]],
+      "more": ["中國綜藝《奔跑吧》固定成員", "Netflix 韓劇《Celebrity》（2023）", "創作〈Lost〉〈Liar〉〈All Night〉等"],
+      "instagram": "yuqisong.923"
+    },
+    {
+      "key": "SHUHUA", "zh": "葉舒華", "ko": "슈화", "real": "Yeh Shu-hua",
+      "birth": "2000.01.06", "from": "台灣 桃園", "role": "副唱・忙內",
+      "intro": "來自桃園楊梅的忙內，直率的反應常是團綜亮點，近年也跨足電影演出。",
+      "solo": [["2025", "與 Minnie 合唱影集《回魂計》OST"]],
+      "more": ["電影《Happily Ever After》（2026）", "網路節目《Workdol》MC（2023）", "桃園觀光大使（2025）"],
+      "instagram": "yeh.shaa_"
+    }
+  ]
+}

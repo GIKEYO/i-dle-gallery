@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon-512.png" />
+  <title>Watch — i-dle Gallery</title>
+  <meta name="description" content="i-dle 影音整理：綜藝、團綜、舞台、音樂放送、直播與官方影片，可依成員、年份與中字篩選。" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="i-dle Gallery">
+  <meta property="og:title" content="Watch — i-dle Gallery">
+  <meta property="og:url" content="https://gikeyo.github.io/i-dle-gallery/watch.html">
+  <meta property="og:image" content="https://gikeyo.github.io/i-dle-gallery/assets/img/og-image.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="i-dle Gallery home">
+      <img class="brand-main" src="assets/img/logo.png" alt="i-dle*" /><span class="brand-sub">GALLERY</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="members.html">MEMBERS</a>
+      <a href="watch.html" aria-current="page">WATCH</a>
+      <a href="latest.html">ARCHIVE</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="section">
+      <div class="section-head">
+        <div><p class="eyebrow">watch</p><h2>影音庫</h2></div>
+        <div id="count" class="result-count" aria-live="polite"></div>
+      </div>
+
+      <div id="catTabs" class="filters" role="group" aria-label="分類"></div>
+      <div id="memberTabs" class="filters" role="group" aria-label="成員"></div>
+      <div class="watch-tools">
+        <input type="search" id="q" placeholder="搜尋節目、歌曲、成員…" aria-label="搜尋" autocomplete="off">
+        <select id="year" aria-label="年份"><option value="">全部年份</option></select>
+        <select id="sort" aria-label="排序">
+          <option value="new">新 → 舊</option>
+          <option value="old">舊 → 新</option>
+        </select>
+        <label class="check"><input type="checkbox" id="sub"> 只看有中字</label>
+        <label class="check" id="groupWrap" hidden><input type="checkbox" id="group"> 含未標成員的團體內容</label>
+      </div>
+
+      <div id="list" class="watch-list"><p class="list-empty">載入中…</p></div>
+      <nav id="pagination" class="pagination" aria-label="分頁"></nav>
+      <p id="note" class="data-note"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>i-dle GALLERY</div>
+    <div class="footer-note">Fan-made archive · not affiliated with i-dle or Cube Entertainment</div>
+  </footer>
+
+  <div id="videoBox" class="lightbox" aria-hidden="true">
+    <button id="videoClose" class="lightbox-close" aria-label="關閉">×</button>
+    <div class="video-inner">
+      <div class="embed-frame" id="videoFrame"></div>
+      <div id="videoMeta" class="lightbox-meta"></div>
+      <div class="lightbox-actions"><a id="videoLink" class="lightbox-link" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+    </div>
+  </div>
+
+  <script src="js/watch.js" defer></script>
+</body>
+</html>

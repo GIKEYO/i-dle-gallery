@@ -12,6 +12,21 @@ const PLAYLISTS = [
   { key: 'music',  id: process.env.YOUTUBE_MUSIC_PLAYLIST_ID  || 'OLAK5uy_nsqlD2_RJ-HE2rjfygPHv76qT2cGLW_QI' },
 ];
 
+// 影音庫（watch.html）用的官方節目清單，輸出到 data/programs.json
+const PROGRAMS = [
+  { id: 'PLG8DKAYW6M25DujDXo0laGI4O4cM64Tcg', category: 'italk', name: 'I-TALK' },
+  { id: 'PLG8DKAYW6M27fw09bLbtGh4x4GDzAXgHZ', category: 'own', name: 'I-LOG' },
+  { id: 'PLG8DKAYW6M27QwRH09xiI8Zel7F1pmOS4', category: 'own', name: '#HASHTALK' },
+  { id: 'PLG8DKAYW6M27_pBvSg8enr3RVrNlYF_pE', category: 'own', name: 'MY, Talk', members: ['MIYEON'] },
+  { id: 'PLG8DKAYW6M24ZmCfDw4ylwX1DVKgVlihO', category: 'own', name: 'LeMINTalk', members: ['MINNIE'] },
+  { id: 'PLG8DKAYW6M248qSNgKStucf-EHAk3BfzS', category: 'own', name: 'SONG TALK TALK', members: ['YUQI'] },
+  { id: 'PLG8DKAYW6M25M0VNcud-7NEY2fAHakXV0', category: 'own', name: '네맘대로 아이들' },
+  { id: 'PLG8DKAYW6M27gAmR3CxzM_MFnL35KNeeR', category: 'own', name: 'Syncopation 巡演幕後' },
+  { id: 'PLG8DKAYW6M24BczmcRZjvNniyZsegTw6y', category: 'own', name: '日本巡演 逢い-dle 幕後' },
+  { id: 'PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X', category: 'official', name: 'Music Video' },
+  { id: 'PLG8DKAYW6M27vdXN6we4C2q-_1GFjTMVA', category: 'official', name: '練習室 / 舞蹈' },
+];
+
 if (!API_KEY) {
   console.error('缺少 YOUTUBE_API_KEY');
   process.exit(1);
@@ -79,6 +94,32 @@ async function main() {
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
   console.log('已寫入 data/youtube.json');
+
+  await writePrograms();
+}
+
+// 某個清單失敗時沿用上次的內容，不影響其他清單
+async function writePrograms() {
+  const file = path.join(__dirname, '..', 'data', 'programs.json');
+  let previous = [];
+  try { previous = JSON.parse(fs.readFileSync(file, 'utf8')).series || []; } catch {}
+
+  const series = [];
+  for (const program of PROGRAMS) {
+    try {
+      const items = (await fetchPlaylist(program.id))
+        .map(({ videoId, title, publishedAt }) => ({ videoId, title, publishedAt }));
+      series.push({ ...program, items });
+      console.log(`${program.name}: ${items.length} 部影片`);
+    } catch (err) {
+      console.warn(`${program.name} 抓取失敗：${err.message}`);
+      const old = previous.find(s => s.id === program.id);
+      if (old) series.push(old);
+    }
+  }
+
+  fs.writeFileSync(file, JSON.stringify({ updatedAt: new Date().toISOString(), series }) + '\n', 'utf8');
+  console.log('已寫入 data/programs.json');
 }
 
 main().catch((err) => {

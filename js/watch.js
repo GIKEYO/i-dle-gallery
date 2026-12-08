@@ -1,0 +1,212 @@
+// 影音庫：data/archive.json（整理自粉絲試算表）＋ data/programs.json（官方節目清單自動同步）
+(() => {
+  const PAGE_SIZE = 40;
+  const MEMBERS = ['MIYEON', 'MINNIE', 'SOYEON', 'YUQI', 'SHUHUA'];
+  const YT = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+
+  const state = { c: '', m: '', q: '', year: '', sort: 'new', sub: false, group: false, page: 1 };
+  let items = [];
+  let categories = [];
+  let shown = [];
+
+  // 篩選條件寫進網址，方便分享與返回
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    state.c = p.get('c') || '';
+    state.m = MEMBERS.includes(p.get('m')) ? p.get('m') : '';
+    state.q = p.get('q') || '';
+    state.year = p.get('year') || '';
+    state.sort = p.get('sort') === 'old' ? 'old' : 'new';
+    state.sub = p.get('sub') === '1';
+    state.group = p.get('group') === '1';
+    state.page = Math.max(1, parseInt(p.get('page'), 10) || 1);
+  }
+
+  function writeUrl() {
+    const p = new URLSearchParams();
+    ['c', 'm', 'q', 'year'].forEach(k => state[k] && p.set(k, state[k]));
+    if (state.sort === 'old') p.set('sort', 'old');
+    if (state.sub) p.set('sub', '1');
+    if (state.group && state.m) p.set('group', '1');
+    if (state.page > 1) p.set('page', state.page);
+    const s = p.toString();
+    history.replaceState(null, '', s ? `?${s}` : location.pathname);
+  }
+
+  // 官方節目清單裡，只補上試算表還沒收到的新集數
+  function mergePrograms(programs) {
+    const idsOf = (it) => it.links.map(l => (l.u.match(YT) || [])[1]).filter(Boolean);
+    const dateById = new Map();
+    const known = new Set();
+    items.forEach(it => idsOf(it).forEach(id => {
+      known.add(id);
+      if (!it.new) dateById.set(id, it.d);
+    }));
+    (programs.series || []).forEach(s => {
+      const cutoff = s.items.map(v => dateById.get(v.videoId) || '').sort().pop() || '2025-01-01';
+      s.items.forEach(v => {
+        if (!v.publishedAt || known.has(v.videoId)) return;
+        // 以韓國日期為準
+        const d = new Date(Date.parse(v.publishedAt) + 9 * 3600e3).toISOString().slice(0, 10);
+        if (d <= cutoff) return;
+        known.add(v.videoId);
+        const ep = v.title.replace(/#HASHTALK/i, '').match(/(?:#|EP\.?\s?)(\d+)/i);
+        items.push({
+          c: s.category, d, s: s.name, k: ep ? `#${ep[1]}` : '', t: v.title, song: '', who: '',
+          m: s.members || [], new: 1, links: [{ n: '官方', u: `https://youtu.be/${v.videoId}` }],
+        });
+      });
+    });
+  }
+
+  const hasSub = (it) => it.links.some(l => !l.x && l.n.includes('中字'));
+
+  function filtered() {
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = items.filter(it => {
+      if (state.c && it.c !== state.c) return false;
+      if (state.m && !(it.m.includes(state.m) || (state.group && !it.m.length))) return false;
+      if (state.year && !it.d.startsWith(state.year)) return false;
+      if (state.sub && !hasSub(it)) return false;
+      return words.every(w => it.hay.includes(w));
+    });
+    // 沒有日期的一律排最後
+    const dir = state.sort === 'old' ? 1 : -1;
+    return list.sort((a, b) => (!a.d - !b.d) || a.d.localeCompare(b.d) * dir);
+  }
+
+  function renderTabs() {
+    const tab = (key, value, label, n) =>
+      `<button type="button" class="filter-btn ${state[key] === value ? 'active' : ''}" data-key="${key}" data-value="${value}" aria-pressed="${state[key] === value}">${esc(label)}${n === undefined ? '' : ` <small>${n}</small>`}</button>`;
+    $('#catTabs').innerHTML = tab('c', '', '全部', items.length) +
+      categories.map(c => tab('c', c.key, c.name, items.filter(it => it.c === c.key).length)).join('');
+    $('#memberTabs').innerHTML = tab('m', '', 'ALL') + MEMBERS.map(m => tab('m', m, m)).join('');
+    $('#groupWrap').hidden = !state.m;
+  }
+
+  function linkHtml(l, i, j) {
+    if (l.x) return `<span class="chip dead" title="這個連結已經失效">${esc(l.n)}</span>`;
+    const yt = YT.test(l.u);
+    const host = yt ? 'YT' : /bilibili|b23\.tv/.test(l.u) ? 'B站' : '';
+    return `<a class="chip" href="${esc(l.u)}" target="_blank" rel="noopener"${yt ? ` data-play="${i}:${j}"` : ''}>${esc(l.n)}${host ? `<i>${host}</i>` : ''}</a>`;
+  }
+
+  function renderList() {
+    const list = filtered();
+    const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    state.page = Math.min(state.page, pages);
+    shown = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+    $('#count').textContent = `${list.length} 筆${pages > 1 ? ` · ${state.page}/${pages}` : ''}`;
+    const names = Object.fromEntries(categories.map(c => [c.key, c.name]));
+
+    $('#list').innerHTML = shown.length ? shown.map((it, i) => {
+      const title = [it.t, it.song && it.song !== it.t ? it.song : ''].filter(Boolean).join(' — ');
+      const meta = [names[it.c], it.s && !/^\d{4}年?$/.test(it.s) && it.s !== names[it.c] ? it.s : '', it.k, it.who].filter(Boolean);
+      const ytLink = it.links.find(l => !l.x && YT.test(l.u));
+      const thumb = ytLink
+        ? `<img loading="lazy" src="https://i.ytimg.com/vi/${ytLink.u.match(YT)[1]}/mqdefault.jpg" alt="">`
+        : '<span>▶</span>';
+      return `<article class="watch-item">
+        <div class="watch-thumb"${ytLink ? ` data-play="${i}:${it.links.indexOf(ytLink)}"` : ''}>${thumb}</div>
+        <div class="watch-info">
+          <p class="watch-date">${it.d ? it.d.replace(/-/g, '.') : '日期未記載'}${it.new ? '<b class="new-badge">新增</b>' : ''}</p>
+          <h3>${esc(title || it.s)}</h3>
+          <p class="watch-meta">${meta.map(esc).join(' · ')}</p>
+          <div class="chips">${it.links.length ? it.links.map((l, j) => linkHtml(l, i, j)).join('') : '<span class="chip none">尚無連結</span>'}</div>
+        </div>
+      </article>`;
+    }).join('') : '<p class="list-empty">找不到符合的內容，試著放寬條件。</p>';
+
+    renderPagination(pages);
+    writeUrl();
+  }
+
+  function renderPagination(pages) {
+    if (pages <= 1) { $('#pagination').innerHTML = ''; return; }
+    const set = [...new Set([1, state.page - 2, state.page - 1, state.page, state.page + 1, state.page + 2, pages])]
+      .filter(p => p >= 1 && p <= pages).sort((a, b) => a - b);
+    const btn = (p, label, off) => `<button type="button" class="page-btn ${p === state.page && !off && label === p ? 'active' : ''}" data-page="${p}" ${off ? 'disabled' : ''}>${label}</button>`;
+    $('#pagination').innerHTML = btn(state.page - 1, '‹ PREV', state.page === 1) +
+      set.map((p, i) => (i && p - set[i - 1] > 1 ? '<span class="page-gap">…</span>' : '') + btn(p, p)).join('') +
+      btn(state.page + 1, 'NEXT ›', state.page === pages);
+  }
+
+  function play(key) {
+    const [i, j] = key.split(':').map(Number);
+    const it = shown[i];
+    const l = it.links[j];
+    const id = l.u.match(YT)[1];
+    const t = l.u.match(/[?&]t=(\d+)/);
+    $('#videoFrame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1${t ? `&start=${t[1]}` : ''}" title="${esc(it.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    $('#videoMeta').textContent = [it.d, it.t || it.song, l.n].filter(Boolean).join('  ·  ');
+    $('#videoLink').href = l.u;
+    $('#videoBox').classList.add('open');
+    $('#videoBox').setAttribute('aria-hidden', 'false');
+  }
+
+  function closeVideo() {
+    $('#videoFrame').innerHTML = '';
+    $('#videoBox').classList.remove('open');
+    $('#videoBox').setAttribute('aria-hidden', 'true');
+  }
+
+  function bind() {
+    $('#q').value = state.q;
+    $('#year').value = state.year;
+    $('#sort').value = state.sort;
+    $('#sub').checked = state.sub;
+    $('#group').checked = state.group;
+
+    const apply = (patch) => { Object.assign(state, { page: 1 }, patch); renderTabs(); renderList(); };
+    let timer;
+    $('#q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => apply({ q: e.target.value }), 200); });
+    $('#year').addEventListener('change', e => apply({ year: e.target.value }));
+    $('#sort').addEventListener('change', e => apply({ sort: e.target.value }));
+    $('#sub').addEventListener('change', e => apply({ sub: e.target.checked }));
+    $('#group').addEventListener('change', e => apply({ group: e.target.checked }));
+
+    document.addEventListener('click', e => {
+      const tab = e.target.closest('[data-key]');
+      if (tab) return apply({ [tab.dataset.key]: tab.dataset.value });
+      const page = e.target.closest('#pagination [data-page]');
+      if (page) {
+        apply({ page: Number(page.dataset.page) });
+        return $('#count').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      const p = e.target.closest('[data-play]');
+      // 按住 Ctrl / ⌘ 時照常開新分頁
+      if (p && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); play(p.dataset.play); }
+    });
+    $('#videoClose').addEventListener('click', closeVideo);
+    $('#videoBox').addEventListener('click', e => { if (e.target.id === 'videoBox') closeVideo(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
+  }
+
+  async function init() {
+    const [archive, programs] = await Promise.all([
+      fetch('data/archive.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('archive.json'); return r.json(); }),
+      fetch('data/programs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    ]);
+    categories = archive.categories;
+    items = archive.items;
+    mergePrograms(programs);
+    const names = Object.fromEntries(categories.map(c => [c.key, c.name]));
+    items.forEach(it => {
+      it.hay = [it.d, it.d.replace(/-/g, '').slice(2), names[it.c], it.s, it.k, it.t, it.song, it.who, ...it.m].join(' ').toLowerCase();
+    });
+    const years = [...new Set(items.map(it => it.d.slice(0, 4)).filter(Boolean))].sort().reverse();
+    $('#year').insertAdjacentHTML('beforeend', years.map(y => `<option value="${y}">${y}</option>`).join(''));
+    $('#note').innerHTML = `主要資料整理自粉絲製作的<a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQahpZGU0SizzuSQLMKPEwbjW-WiieTXLIPYBVopC0VVrkeFt_fEdsr18LGbl6tAoTjzS9NJY1fAnN_/pubhtml" target="_blank" rel="noopener">《I-DLE 影音整理》</a>（${esc(archive.sheetUpdated)} 版），感謝整理者。標「新增」的是本站從官方頻道補上的。影片版權屬原上傳者與權利人；劃掉的連結代表已失效。`;
+    readUrl();
+    bind();
+    renderTabs();
+    renderList();
+  }
+
+  init().catch(err => {
+    console.error(err);
+    $('#list').innerHTML = '<p class="list-empty">資料載入失敗。本機預覽請用網頁伺服器開啟，不要直接點兩下 html。</p>';
+  });
+})();

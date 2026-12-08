@@ -412,6 +412,13 @@ function setupLightbox() {
   });
 }
 
+// 成員頁的「看照片」會帶 ?m=成員 過來
+const wanted = new URLSearchParams(location.search).get('m');
+if (MEMBER_ORDER.includes(wanted) && $('.filter-btn')) {
+  state.member = wanted;
+  $$('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.member === wanted));
+}
+
 setupFilters();
 setupDateFilter();
 setupIntro();
