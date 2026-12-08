@@ -39,7 +39,7 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 
 ## 首頁的成員介紹與作品
 
-文字與帳號都在 `data/members.json`：`instagram`、`tiktok` 用官方嵌入卡片（自動顯示最新內容），其他平台寫在 `links`。
+文字與帳號都在 `data/members.json`：`instagram` 用官方嵌入卡片（自動顯示最新內容），其他平台（含 TikTok）寫在 `links`。
 團體介紹、官方帳號與專輯／單曲列表（`discography`）是同一份檔案的 `group`。
 
 ## 影音庫（`watch.html`）

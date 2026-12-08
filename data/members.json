@@ -288,8 +288,12 @@
         "K/DA 阿璃（Ahri）配唱"
       ],
       "instagram": "noodle.zip",
-      "tiktok": "noodle.zip_offical",
       "links": [
+        {
+          "site": "TikTok",
+          "name": "@noodle.zip_offical",
+          "url": "https://www.tiktok.com/@noodle.zip_offical"
+        },
         {
           "site": "YouTube",
           "name": "미연zip MIYEON",
@@ -326,8 +330,12 @@
         "合作曲：Heize、Loco、Anne-Marie 等"
       ],
       "instagram": "min.nicha",
-      "tiktok": "minicha1023",
       "links": [
+        {
+          "site": "TikTok",
+          "name": "@minicha1023",
+          "url": "https://www.tiktok.com/@minicha1023"
+        },
         {
           "site": "微博",
           "name": "Minnie",
@@ -368,7 +376,6 @@
         "K/DA 阿卡莉（Akali）、True Damage 配唱"
       ],
       "instagram": "tiny.pretty.j",
-      "tiktok": "",
       "links": [
         {
           "site": "YouTube",
@@ -418,7 +425,6 @@
         "創作〈Lost〉〈Liar〉〈All Night〉等"
       ],
       "instagram": "yuqisong.923",
-      "tiktok": "",
       "links": [
         {
           "site": "微博",
@@ -457,7 +463,6 @@
         "桃園觀光大使（2025）"
       ],
       "instagram": "yeh.shaa_",
-      "tiktok": "",
       "links": [
         {
           "site": "微博",

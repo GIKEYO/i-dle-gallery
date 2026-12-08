@@ -64,7 +64,6 @@ main{max-width:1500px;margin:auto}.hero{min-height:82vh;display:grid;grid-templa
 @media(max-width:580px){.watch-thumb{width:104px}.album-list li{grid-template-columns:48px 1fr}.album-list em{grid-column:2}}
 .account-member{font-size:.6rem;letter-spacing:.22em;color:#777;margin:2.2rem 0 .9rem}.account-card{min-height:0;gap:.4rem}
 .home-members h1{margin:0;font-size:clamp(3rem,7vw,6.5rem);letter-spacing:-.06em;line-height:.95}
-.member-ig .tiktok-embed{margin:12px 0 0!important;min-width:0!important;max-width:100%!important}.member-ig blockquote.tiktok-embed section{padding:1.2rem;font-size:.76rem;color:#aaa}
 .account-links{display:grid;gap:8px;margin-top:12px}.account-links a{display:flex;gap:1rem;align-items:center;border:1px solid #262626;background:#0f0f0f;padding:.85rem 1rem;transition:.2s}.account-links a:hover{border-color:#888;background:#161616}.account-links b{font-size:.62rem;letter-spacing:.14em;min-width:5.5em}.account-links span{flex:1;min-width:0;font-size:.72rem;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-links i{font-style:normal;color:#666}
 .home-top{display:grid;grid-template-columns:1fr minmax(0,420px);gap:4vw;align-items:start}.home-top .member-ig{order:0}.home-top .filters{margin-bottom:0}.home-members .group-intro{margin-top:2rem}
 @media(max-width:900px){.home-top{grid-template-columns:1fr}}
