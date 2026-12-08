@@ -1,4 +1,4 @@
-// 帳號頁：清單在 data/accounts.json，新增帳號只要加一行
+// 帳號頁：上方官方帳號取自 data/members.json（和首頁同一份），下方粉絲帳號在 data/accounts.json
 (() => {
   const ORDER = ['GROUP', 'MIYEON', 'MINNIE', 'SOYEON', 'YUQI', 'SHUHUA'];
   const SITES = {
@@ -8,31 +8,49 @@
   const $ = (s) => document.querySelector(s);
   const buttons = [...document.querySelectorAll('.filter-btn')];
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
-  let accounts = [];
+  let official = [];
+  let fans = [];
+
+  const card = (url, title, site) => `
+    <a class="social-card link-card account-card" href="${esc(url)}" target="_blank" rel="noopener">
+      <span class="link-title">${esc(title)}</span>
+      <span class="link-member">${esc(site)}</span>
+    </a>`;
+
+  // 依成員分組；沒有帳號的成員不顯示標題
+  function block(title, list, member) {
+    const groups = ORDER.filter(m => member === 'ALL' || m === member)
+      .map(m => [m, list.filter(a => a.member === m)])
+      .filter(([, items]) => items.length);
+    const html = `<h3 class="account-section">${title}</h3>` + (groups.length ? groups.map(([m, items]) => `
+      <h4 class="account-member">${m}</h4>
+      <div class="social-grid">${items.map(a => card(a.url, a.title, a.site)).join('')}</div>`).join('')
+      : '<p class="list-empty">這位成員還沒有收錄帳號。</p>');
+    return { html, count: groups.reduce((n, [, items]) => n + items.length, 0) };
+  }
 
   function render(member) {
     buttons.forEach(b => b.classList.toggle('active', b.dataset.member === member));
-    const groups = ORDER.filter(m => member === 'ALL' || m === member)
-      .map(m => [m, accounts.filter(a => a.member === m && SITES[a.platform])])
-      .filter(([, list]) => list.length);
-    $('#resultCount').textContent = `${groups.reduce((n, [, l]) => n + l.length, 0)} ACCOUNTS`;
-    $('#accountList').innerHTML = groups.length ? groups.map(([m, list]) => `
-      <h3 class="account-member">${m}</h3>
-      <div class="social-grid">${list.map(a => `
-        <a class="social-card link-card account-card" href="${SITES[a.platform].url(encodeURIComponent(a.handle))}" target="_blank" rel="noopener">
-          <span class="link-title">@${esc(a.handle)}</span>
-          <span class="link-member">${SITES[a.platform].name}</span>
-        </a>`).join('')}
-      </div>`).join('') : '<p class="list-empty">這位成員還沒有收錄帳號。</p>';
+    const blocks = [block('官方帳號', official, member), block('粉絲帳號分享', fans, member)];
+    $('#resultCount').textContent = `${blocks.reduce((n, b) => n + b.count, 0)} ACCOUNTS`;
+    $('#accountList').innerHTML = blocks.map(b => b.html).join('');
   }
 
   buttons.forEach(b => b.addEventListener('click', () => render(b.dataset.member)));
 
-  fetch('data/accounts.json', { cache: 'no-cache' })
-    .then(r => { if (!r.ok) throw new Error('accounts.json'); return r.json(); })
-    .then(data => {
-      accounts = data;
-      // 成員頁的「看帳號」會帶 ?m=成員 過來
+  const load = (file) => fetch(file, { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(file); return r.json(); });
+
+  Promise.all([load('data/members.json'), load('data/accounts.json')])
+    .then(([data, shared]) => {
+      official = [{ key: 'GROUP', ...data.group }, ...data.members].flatMap(m => [
+        { member: m.key, title: `@${m.instagram}`, site: 'Instagram', url: SITES.IG.url(m.instagram) },
+        ...m.links.map(l => ({ member: m.key, title: l.name, site: l.site, url: l.url })),
+      ]);
+      fans = shared.filter(a => SITES[a.platform]).map(a => ({
+        member: a.member, title: `@${a.handle}`, site: SITES[a.platform].name, url: SITES[a.platform].url(encodeURIComponent(a.handle)),
+      }));
+      // 首頁成員介紹的「看帳號」會帶 ?m=成員 過來
       const wanted = new URLSearchParams(location.search).get('m');
       render(ORDER.includes(wanted) ? wanted : 'ALL');
     })

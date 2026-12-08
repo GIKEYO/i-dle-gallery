@@ -12,7 +12,7 @@ A fan-made i-dle visual archive starter built for GitHub Pages.
 
 ## 帳號頁（`latest.html`）
 
-只列帳號連結，不放照片。清單在 `data/accounts.json`，新增帳號就加一行（`platform` 填 `IG` 或 `X`）。
+只列帳號連結，不放照片。上方「官方帳號」取自 `data/members.json`；下方「粉絲帳號分享」在 `data/accounts.json`，新增帳號就加一行（`platform` 填 `IG` 或 `X`）。
 
 ## Videos / Music 播放清單
 
