@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon-512.png" />
+  <title>Message — i-dle Gallery</title>
+  <meta name="description" content="留言、回報錯誤連結、推薦影音。" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="i-dle Gallery">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Message — i-dle Gallery">
+  <meta property="og:description" content="留言、回報錯誤連結、推薦影音。">
+  <meta property="og:url" content="https://gikeyo.github.io/i-dle-gallery/contact.html">
+  <meta property="og:image" content="https://gikeyo.github.io/i-dle-gallery/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gikeyo.github.io/i-dle-gallery/assets/img/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="i-dle Gallery home">
+      <img class="brand-main" src="assets/img/logo.png" alt="i-dle*" /><span class="brand-sub">GALLERY</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="index.html#members">MEMBERS</a>
+      <a href="watch.html">WATCH</a>
+      <a href="latest.html">ACCOUNTS</a>
+      <a href="contact.html" aria-current="page">MESSAGE</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">message</p>
+          <h2>留言與回報</h2>
+        </div>
+      </div>
+      <p class="submit-intro">想說的話、壞掉的連結、影音庫缺的影片，都可以填在這裡。內容只有管理者看得到，請不要填寫個人資料。想推薦帳號請到<a href="latest.html#submit" style="text-decoration:underline">帳號頁</a>。</p>
+      <form id="messageForm" class="submit-form" novalidate>
+        <label class="field wide">
+          <span>類型</span>
+          <select name="type">
+            <option value="留言">留言／意見</option>
+            <option value="回報錯誤">回報錯誤或失效連結</option>
+            <option value="推薦影音">推薦影音連結</option>
+          </select>
+        </label>
+        <label class="field wide">
+          <span id="urlLabel">相關網址（可留空）</span>
+          <input type="url" name="url" maxlength="500" placeholder="https://">
+        </label>
+        <label class="field wide">
+          <span id="contentLabel">內容</span>
+          <textarea name="content" rows="6" maxlength="1000"></textarea>
+        </label>
+        <label class="field">
+          <span>暱稱（可留空）</span>
+          <input type="text" name="name" maxlength="40">
+        </label>
+        <!-- 蜜罐欄位，給機器人填的，真人看不到 -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="submit-btn">送出</button>
+        <p id="submitMsg" class="submit-msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>i-dle GALLERY</div>
+    <div class="footer-note">Fan-made archive · not affiliated with i-dle or Cube Entertainment</div>
+  </footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</body>
+</html>

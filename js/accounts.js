@@ -4,6 +4,8 @@
   const SITES = {
     IG: { name: 'Instagram', url: h => `https://www.instagram.com/${h}/` },
     X: { name: 'X', url: h => `https://x.com/${h}` },
+    TikTok: { name: 'TikTok', url: h => `https://www.tiktok.com/@${h}` },
+    YouTube: { name: 'YouTube', url: h => `https://www.youtube.com/@${h}` },
   };
   const $ = (s) => document.querySelector(s);
   const buttons = [...document.querySelectorAll('.filter-btn')];
@@ -23,9 +25,10 @@
     fetch(SHARE_ENDPOINT)
       .then(r => r.json())
       .then(list => {
-        const seen = new Set(fans.map(a => a.handle.toLowerCase()));
-        list.filter(a => SITES[a.platform] && a.handle && !seen.has(a.handle.toLowerCase()))
-          .forEach(a => { seen.add(a.handle.toLowerCase()); fans.push(fanCard(a)); });
+        const key = (a) => `${a.site || SITES[a.platform].name}/${a.handle}`.toLowerCase();
+        const seen = new Set(fans.map(key));
+        list.filter(a => SITES[a.platform] && a.handle && !seen.has(key(a)))
+          .forEach(a => { seen.add(key(a)); fans.push(fanCard(a)); });
         render(current);
       })
       .catch(err => console.error(err));
