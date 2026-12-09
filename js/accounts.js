@@ -45,7 +45,7 @@
     const html = `<h3 class="account-section">${title}</h3>` + (groups.length ? groups.map(([m, items]) => `
       <h4 class="account-member">${m}</h4>
       <div class="social-grid">${items.map(a => card(a.url, a.title, a.site)).join('')}</div>`).join('')
-      : '<p class="list-empty">這位成員還沒有收錄帳號。</p>');
+      : '<p class="list-empty">還沒有收錄帳號，歡迎在下方推薦。</p>');
     return { html, count: groups.reduce((n, [, items]) => n + items.length, 0) };
   }
 
