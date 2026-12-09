@@ -1,4 +1,5 @@
-// 影音庫：data/archive.json（整理自粉絲試算表）＋ data/programs.json（官方節目清單自動同步）
+// 影音庫：data/archive.json（整理自粉絲試算表）＋ data/custom.json（站長的試算表）
+// ＋ data/programs.json（官方節目清單自動同步）
 (() => {
   const PAGE_SIZE = 40;
   const MEMBERS = ['MIYEON', 'MINNIE', 'SOYEON', 'YUQI', 'SHUHUA'];
@@ -35,27 +36,33 @@
     history.replaceState(null, '', s ? `?${s}` : location.pathname);
   }
 
-  // 官方節目清單裡，只補上試算表還沒收到的新集數
-  function mergePrograms(programs) {
-    const idsOf = (it) => it.links.map(l => (l.u.match(YT) || [])[1]).filter(Boolean);
-    const dateById = new Map();
-    const known = new Set();
-    items.forEach(it => idsOf(it).forEach(id => {
-      known.add(id);
-      if (!it.new) dateById.set(id, it.d);
-    }));
+  const idsOf = (it) => it.links.map(l => (l.u.match(YT) || [])[1]).filter(Boolean);
+
+  // 站長試算表新增的項目；網址已經在影音庫裡的不重複放
+  function mergeCustom(custom) {
+    const known = new Set(items.flatMap(idsOf));
+    (custom.items || []).forEach(it => {
+      if (!idsOf(it).some(id => known.has(id))) items.push(it);
+    });
+  }
+
+  // 官方節目清單裡，補上影音庫還沒有的影片（用影片 ID 比對）。
+  // skip 是已經用其他連結收錄過的影片。
+  function mergePrograms(programs, skip) {
+    const known = new Set([...items.flatMap(idsOf), ...Object.keys(skip)]);
     (programs.series || []).forEach(s => {
-      const cutoff = s.items.map(v => dateById.get(v.videoId) || '').sort().pop() || '2025-01-01';
       s.items.forEach(v => {
         if (!v.publishedAt || known.has(v.videoId)) return;
         // 以韓國日期為準
         const d = new Date(Date.parse(v.publishedAt) + 9 * 3600e3).toISOString().slice(0, 10);
-        if (d <= cutoff) return;
         known.add(v.videoId);
         const ep = v.title.replace(/#HASHTALK/i, '').match(/(?:#|EP\.?\s?)(\d+)/i);
+        // MV 和練習室清單沒有指定成員，個人作品從標題開頭的名字判斷
+        const artist = s.category === 'official' ? v.title.split(/['‘「『]/)[0].toUpperCase() : '';
         items.push({
           c: s.category, d, s: s.name, k: ep ? `#${ep[1]}` : '', t: v.title, song: '', who: '',
-          m: s.members || [], new: 1, links: [{ n: '官方', u: `https://youtu.be/${v.videoId}` }],
+          m: s.members || MEMBERS.filter(m => artist.includes(m)), new: 1,
+          links: [{ n: '官方', u: `https://youtu.be/${v.videoId}` }],
         });
       });
     });
@@ -185,20 +192,24 @@
   }
 
   async function init() {
-    const [archive, programs] = await Promise.all([
+    const optional = (file) => fetch(file, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    const [archive, programs, custom, skip] = await Promise.all([
       fetch('data/archive.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('archive.json'); return r.json(); }),
-      fetch('data/programs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      optional('data/programs.json'),
+      optional('data/custom.json'),
+      optional('data/skip.json'),
     ]);
     categories = archive.categories;
     items = archive.items;
-    mergePrograms(programs);
+    mergeCustom(custom);
+    mergePrograms(programs, skip);
     const names = Object.fromEntries(categories.map(c => [c.key, c.name]));
     items.forEach(it => {
       it.hay = [it.d, it.d.replace(/-/g, '').slice(2), names[it.c], it.s, it.k, it.t, it.song, it.who, ...it.m].join(' ').toLowerCase();
     });
     const years = [...new Set(items.map(it => it.d.slice(0, 4)).filter(Boolean))].sort().reverse();
     $('#year').insertAdjacentHTML('beforeend', years.map(y => `<option value="${y}">${y}</option>`).join(''));
-    $('#note').innerHTML = `主要資料整理自粉絲製作的<a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQahpZGU0SizzuSQLMKPEwbjW-WiieTXLIPYBVopC0VVrkeFt_fEdsr18LGbl6tAoTjzS9NJY1fAnN_/pubhtml" target="_blank" rel="noopener">《I-DLE 影音整理》</a>（${esc(archive.sheetUpdated)} 版），感謝整理者。標「新增」的是本站從官方頻道補上的。影片版權屬原上傳者與權利人；劃掉的連結代表已失效。`;
+    $('#note').innerHTML = `主要資料整理自粉絲製作的<a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQahpZGU0SizzuSQLMKPEwbjW-WiieTXLIPYBVopC0VVrkeFt_fEdsr18LGbl6tAoTjzS9NJY1fAnN_/pubhtml" target="_blank" rel="noopener">《I-DLE 影音整理》</a>（${esc(archive.sheetUpdated)} 版），感謝整理者。標「新增」的是本站另外補上的。影片版權屬原上傳者與權利人；劃掉的連結代表已失效。`;
     readUrl();
     bind();
     renderTabs();
