@@ -8,7 +8,7 @@
     YouTube: { name: 'YouTube', url: h => `https://www.youtube.com/@${h}` },
   };
   const $ = (s) => document.querySelector(s);
-  const buttons = [...document.querySelectorAll('.filter-btn')];
+  const buttons = [...document.querySelectorAll('.filter-btn[data-member]')];
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
   let official = [];
   let fans = [];
