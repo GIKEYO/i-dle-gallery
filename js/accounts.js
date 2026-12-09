@@ -58,6 +58,8 @@
     const blocks = [block('官方帳號', official, member), block('粉絲帳號分享', fans, member)];
     $('#resultCount').textContent = `${blocks.reduce((n, b) => n + b.count, 0)} ACCOUNTS`;
     $('#accountList').innerHTML = blocks.map(b => b.html).join('');
+    // 清單是載入後才畫上去的，帶 #submit 進來時要重新捲到表單
+    if (location.hash === '#submit') $('#submit').scrollIntoView({ behavior: 'instant' });
   }
 
   buttons.forEach(b => b.addEventListener('click', () => render(b.dataset.member)));

@@ -72,3 +72,4 @@ main{max-width:1500px;margin:auto}.hero{min-height:82vh;display:grid;grid-templa
 .disco .album-list li{grid-template-columns:86px minmax(0,1fr) minmax(0,1fr)}.disco .album-list small{margin-left:.6rem;font-size:.6rem;color:#666}
 @media(max-width:900px){.disco{grid-template-columns:1fr;gap:1.8rem}.disco h3{margin:0}}
 @media(max-width:580px){.disco .album-list li{grid-template-columns:78px minmax(0,1fr);row-gap:0}.disco .album-list em{grid-column:2}}
+.suggest-link{display:inline-block;margin-bottom:2rem;border-color:#555;color:#eee}#submit{scroll-margin-top:70px}
