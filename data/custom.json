@@ -19371,11 +19371,93 @@
     {
      "n": "8K",
      "u": "https://youtu.be/vek8nsKw3o8?si=mxWRltst0sX7pKcw"
+    },
+    {
+     "n": "薇娟4K",
+     "u": "https://youtu.be/qnCZQA6Cgcw?si=aXDDQ3_w5hGGbrr-"
+    },
+    {
+     "n": "舒華4K",
+     "u": "https://youtu.be/m3a4AtKDi_4?si=vx-rdCl6NqKs3QqG"
     }
    ],
    "auto": {
     "t": "i-dle (아이들) - Mono (feat. skaiwater) | Show! MusicCore | MBC260131방송",
     "d": "2026-01-31"
+   }
+  },
+  {
+   "c": "musicshow",
+   "d": "2025-05-24",
+   "s": "WE ARE",
+   "k": "",
+   "t": "i-dle (아이들) - Good Thing | Show! MusicCore | MBC250524방송",
+   "song": "Good Thing",
+   "who": "",
+   "m": [],
+   "new": 1,
+   "links": [
+    {
+     "n": "連結",
+     "u": "https://youtu.be/vr73VuO3JCw?si=IftzPwGZDJLPr8Lt"
+    },
+    {
+     "n": "薇娟直拍",
+     "u": "https://youtu.be/6utPqvw5Bu4?si=p9pEuvvx3iZ2DnxE"
+    },
+    {
+     "n": "米妮直拍",
+     "u": "https://youtu.be/-2RdGYEuHUc?si=uQQ8AOXB6qe3qdU-"
+    },
+    {
+     "n": "小娟直拍",
+     "u": "https://youtu.be/BJrdXIKv4EI?si=ZrXvjS0myzNLflIo"
+    },
+    {
+     "n": "雨琦直拍",
+     "u": "https://youtu.be/OvAQGhn5dJs?si=v3cHFl_O2114gTIZ"
+    },
+    {
+     "n": "舒華直拍",
+     "u": "https://youtu.be/HtnvvX9GUJU?si=9UYfJ8SbzRgDxiX1"
+    },
+    {
+     "n": "8K",
+     "u": "https://youtu.be/6pVnuGHA-_w?si=GpERqjc0gXaWXr2o"
+    },
+    {
+     "n": "薇娟4K",
+     "u": "https://www.youtube.com/watch?v=iOmtmEYZNRE"
+    }
+   ],
+   "auto": {
+    "t": "i-dle (아이들) - Good Thing | Show! MusicCore | MBC250524방송",
+    "d": "2025-05-24"
+   }
+  },
+  {
+   "c": "musicshow",
+   "d": "2025-05-31",
+   "s": "WE ARE",
+   "k": "",
+   "t": "i-dle (아이들) - Good Thing | Show! MusicCore | MBC250531방송",
+   "song": "Good Thing",
+   "who": "",
+   "m": [],
+   "new": 1,
+   "links": [
+    {
+     "n": "連結",
+     "u": "https://youtu.be/xwEgu6CoJ-w?si=7NkZA-KZGjABZduN"
+    },
+    {
+     "n": "舒華直拍",
+     "u": "https://youtu.be/QrDpDkpQ1J0?si=3JnbcsOkaqEEbUGI"
+    }
+   ],
+   "auto": {
+    "t": "i-dle (아이들) - Good Thing | Show! MusicCore | MBC250531방송",
+    "d": "2025-05-31"
    }
   },
   {
