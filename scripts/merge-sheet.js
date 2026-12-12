@@ -1,5 +1,6 @@
 // 讀取站長自己維護的 Google 試算表（發布到網路的 CSV），輸出 data/custom.json。
-// 網址填在 scripts/sheet-config.json（或環境變數 SHEET_CSV_URL）；沒填就跳過。
+// 網址放在 GitHub 的隱藏設定 SHEET_CSV_URL（Secret），不寫進專案；沒設定就跳過。
+// 本機測試時也可以把 SHEET_CSV_URL 設成 CSV 檔案路徑。
 // 有問題的列只跳過那一列並寫進 workflow 摘要，這支腳本不會讓整個更新失敗。
 
 const fs = require('fs');
@@ -175,7 +176,7 @@ function report(headline) {
 }
 
 async function main() {
-  const source = process.env.SHEET_CSV_URL || readJson(path.join(__dirname, 'sheet-config.json'), {}).csvUrl;
+  const source = process.env.SHEET_CSV_URL;
   if (!source) return report('還沒設定試算表網址，跳過。');
 
   const items = await build(await loadCsv(source));

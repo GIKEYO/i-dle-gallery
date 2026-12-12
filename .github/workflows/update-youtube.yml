@@ -28,6 +28,7 @@ jobs:
 
       - name: Merge custom video sheet
         env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/merge-sheet.js
 
