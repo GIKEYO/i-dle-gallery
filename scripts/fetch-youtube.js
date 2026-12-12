@@ -95,7 +95,8 @@ async function main() {
   fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
   console.log('已寫入 data/youtube.json');
 
-  await writePrograms();
+  // 影音庫整理期間暫停同步官方節目清單（要恢復就拿掉下面這行的註解）
+  // await writePrograms();
 }
 
 // 某個清單失敗時沿用上次的內容，不影響其他清單

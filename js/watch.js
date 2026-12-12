@@ -124,7 +124,7 @@
           <div class="chips">${it.links.length ? it.links.map((l, j) => linkHtml(l, i, j)).join('') : '<span class="chip none">尚無連結</span>'}</div>
         </div>
       </article>`;
-    }).join('') : '<p class="list-empty">找不到符合的內容，試著放寬條件。</p>';
+    }).join('') : `<p class="list-empty">${items.length ? '找不到符合的內容，試著放寬條件。' : '影音庫整理中，之後會陸續補上。'}</p>`;
 
     renderPagination(pages);
     writeUrl();
@@ -209,7 +209,7 @@
     });
     const years = [...new Set(items.map(it => it.d.slice(0, 4)).filter(Boolean))].sort().reverse();
     $('#year').insertAdjacentHTML('beforeend', years.map(y => `<option value="${y}">${y}</option>`).join(''));
-    $('#note').innerHTML = `主要資料整理自粉絲製作的<a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQahpZGU0SizzuSQLMKPEwbjW-WiieTXLIPYBVopC0VVrkeFt_fEdsr18LGbl6tAoTjzS9NJY1fAnN_/pubhtml" target="_blank" rel="noopener">《I-DLE 影音整理》</a>（${esc(archive.sheetUpdated)} 版），感謝整理者。標「新增」的是本站另外補上的。影片版權屬原上傳者與權利人；劃掉的連結代表已失效。`;
+    $('#note').innerHTML = !items.length ? '' : `主要資料整理自粉絲製作的<a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQahpZGU0SizzuSQLMKPEwbjW-WiieTXLIPYBVopC0VVrkeFt_fEdsr18LGbl6tAoTjzS9NJY1fAnN_/pubhtml" target="_blank" rel="noopener">《I-DLE 影音整理》</a>（${esc(archive.sheetUpdated)} 版），感謝整理者。標「新增」的是本站另外補上的。影片版權屬原上傳者與權利人；劃掉的連結代表已失效。`;
     readUrl();
     bind();
     renderTabs();
