@@ -1,6 +1,7 @@
-// 讀取站長自己維護的 Google 試算表（發布到網路的 CSV），輸出 data/custom.json。
-// 網址放在 GitHub 的隱藏設定 SHEET_CSV_URL（Secret），不寫進專案；沒設定就跳過。
-// 本機測試時也可以把 SHEET_CSV_URL 設成 CSV 檔案路徑。
+// 讀取站長自己維護的 Google 試算表（整份發布到網路），每個分類一個工作表，輸出 data/custom.json。
+// 發布網址放在 GitHub 的隱藏設定 SHEET_CSV_URL（Secret），不寫進專案；沒設定就跳過。
+// 工作表名稱就是分類，各工作表的編號在 scripts/sheet-tabs.json。
+// 本機測試時 SHEET_CSV_URL 可以設成資料夾路徑，裡面放「工作表名稱.csv」。
 // 有問題的列只跳過那一列並寫進 workflow 摘要，這支腳本不會讓整個更新失敗。
 
 const fs = require('fs');
@@ -87,48 +88,83 @@ async function youtubeInfo(id) {
   }
 }
 
-async function loadCsv(source) {
-  // 本機測試可以直接給 CSV 檔案路徑
-  if (!/^https?:\/\//i.test(source)) return fs.readFileSync(source, 'utf8');
-  const res = await fetch(source, { signal: AbortSignal.timeout(30000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
+const TABS = readJson(path.join(__dirname, 'sheet-tabs.json'), {});
+
+// 發布網址可能是 .../pubhtml、.../pub?output=csv 等，統一轉成單一工作表的 CSV 網址
+function tabUrl(source, gid) {
+  const base = source.split(/[?#]/)[0].replace(/\/pubhtml$/, '/pub');
+  return `${base}?gid=${gid}&single=true&output=csv`;
 }
 
-async function build(csv) {
+async function fetchText(url) {
+  // Google 偶爾會暫時回傳錯誤頁（HTML），所以最多試 3 次
+  let last = '';
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      // 加一個隨機參數，避免拿到 Google 幾分鐘前的快取
+      const res = await fetch(`${url}&_=${Date.now()}`, { signal: AbortSignal.timeout(30000) });
+      const text = await res.text();
+      const head = text.replace(/^﻿/, '').trimStart();
+      if (res.ok && !/^<(!doctype|html)/i.test(head)) return text;
+      last = `HTTP ${res.status}，收到的內容開頭是：${head.slice(0, 80).replace(/\s+/g, ' ')}`;
+    } catch (err) {
+      last = String(err && err.message || err);
+    }
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 5000));
+  }
+  throw new Error(`試了 3 次都讀不到。${last}`);
+}
+
+async function loadTab(source, name) {
+  if (!/^https?:\/\//i.test(source)) return fs.readFileSync(path.join(source, `${name}.csv`), 'utf8');
+  try {
+    return await fetchText(tabUrl(source, TABS[name]));
+  } catch (err) {
+    throw new Error(`「${name}」工作表：${err.message}`);
+  }
+}
+
+// 連結欄可以寫「名稱 網址」，只寫網址時名稱是「連結」
+function parseLink(text) {
+  const m = text.match(/^(.*?)\s*(https?:\/\/\S+)$/);
+  return m ? { n: m[1].trim() || '連結', u: m[2] } : null;
+}
+
+async function buildTab(name, csv, category, previous) {
   const rows = parseCsv(csv.replace(/^﻿/, ''));
   const header = (rows.shift() || []).map(h => h.trim());
-  const col = Object.fromEntries(['網址', '分類', '成員', '標題', '日期', '備註'].map(n => [n, header.indexOf(n)]));
-  if (col['網址'] < 0) throw new Error('找不到「網址」欄位。請確認發布的是「影音新增」這張工作表，格式選 CSV');
+  const idx = (n) => header.indexOf(n);
+  const linkCols = header.map((h, i) => /^連結\d+$/.test(h) ? i : -1).filter(i => i >= 0);
+  if (!linkCols.length) throw new Error(`「${name}」工作表找不到「連結1」欄位。收到的第一列是：${header.slice(0, 6).join(' / ').slice(0, 80) || '（空的）'}`);
 
-  const archive = readJson(path.join(ROOT, 'data', 'archive.json'), { categories: [], items: [] });
-  const archived = new Set(archive.items.flatMap(it => it.links.filter(l => !l.x).map(l => urlKey(l.u))));
-  const previous = new Map(readJson(OUT, { items: [] }).items.map(it => [urlKey(it.links[0].u), it]));
   const seen = new Set();
   const items = [];
-
   for (const [i, row] of rows.entries()) {
-    const get = (name) => (row[col[name]] || '').trim();
+    const get = (n) => idx(n) < 0 ? '' : (row[idx(n)] || '').trim();
     const line = i + 2;
-    const url = get('網址');
-    const skip = (why) => notes.skipped.push(`第 ${line} 列：${why}`);
+    const skip = (why) => notes.skipped.push(`${name} 第 ${line} 列：${why}`);
+    const note = get('備註');
+    if (note.startsWith('範例')) continue;
+    if (note.includes('隱藏')) continue;
 
-    if (get('備註').startsWith('範例')) continue;
-    if (!url) {
-      if (['分類', '成員', '標題', '日期'].some(get)) skip('沒有填網址');
+    const cells = linkCols.map(c => (row[c] || '').trim()).filter(Boolean);
+    if (!cells.length) {
+      if (['日期', '標題', '節目／系列'].some(get)) skip('沒有填連結');
       continue;
     }
-    if (!/^https?:\/\/[^\s/]+\.[^\s]+$/i.test(url)) { skip(`網址格式不對（${url}）`); continue; }
+    const links = [];
+    let bad = '';
+    for (const cell of cells) {
+      const link = parseLink(cell);
+      if (!link) { bad = cell; break; }
+      if (!links.some(l => urlKey(l.u) === urlKey(link.u))) links.push(link);
+    }
+    if (bad) { skip(`連結格式不對（${bad.slice(0, 60)}）`); continue; }
 
-    const key = urlKey(url);
-    if (seen.has(key)) { skip(`和上面的列是同一個網址（${url}）`); continue; }
-    if (archived.has(key)) { skip(`影音庫原本就有這個網址（${url}）`); continue; }
+    const key = urlKey(links[0].u);
+    if (seen.has(key)) { skip(`和上面的列是同一個網址（${links[0].u}）`); continue; }
 
-    const catName = get('分類');
-    const category = archive.categories.find(c => c.name.replace(/\s/g, '').toLowerCase() === catName.replace(/\s/g, '').toLowerCase());
-    if (catName && !category) { skip(`沒有「${catName}」這個分類`); continue; }
-
-    const names = get('成員').toUpperCase().split(/[,，、/\s]+/).filter(n => n && n !== '全團');
+    const names = get('成員標籤').toUpperCase().split(/[,，、/\s]+/).filter(n => n && n !== '全團');
     const unknown = names.filter(n => !MEMBERS.includes(n));
     if (unknown.length) { skip(`認不得的成員「${unknown.join('、')}」`); continue; }
 
@@ -138,10 +174,10 @@ async function build(csv) {
     let title = get('標題');
     let date = typedDate;
     let auto;
-    const id = (url.match(YT) || [])[1];
+    const id = (links[0].u.match(YT) || [])[1];
     if (id && (!title || !date)) {
       // 抓過的就沿用，只補還缺的
-      auto = previous.get(key)?.auto || {};
+      auto = previous.get(`${category.key}|${key}`)?.auto || {};
       if ((!title && !auto.t) || (!date && !auto.d)) {
         const info = await youtubeInfo(id);
         auto = { t: info.t || auto.t || '', d: info.d || auto.d || '' };
@@ -149,19 +185,19 @@ async function build(csv) {
       title = title || auto.t;
       date = date || auto.d;
     }
-    if (!title) notes.check.push(`第 ${line} 列：抓不到標題，暫時用網址當標題（${url}）`);
-    if (!date) notes.check.push(`第 ${line} 列：沒有日期，會排在影音庫最後面（${url}）`);
+    if (!title) notes.check.push(`${name} 第 ${line} 列：抓不到標題，暫時用網址當標題`);
+    if (!date) notes.check.push(`${name} 第 ${line} 列：沒有日期，會排在影音庫最後面`);
 
     seen.add(key);
     items.push({
-      c: category?.key || '',
+      c: category.key,
       d: date,
-      s: '', k: '',
-      t: title || url,
-      song: '', who: '',
+      s: get('節目／系列'), k: get('集數'),
+      t: title || links[0].u,
+      song: get('歌曲'), who: '',
       m: MEMBERS.filter(n => names.includes(n)),
       new: 1,
-      links: [{ n: get('備註').includes('中字') ? '中字' : '連結', u: url }],
+      links: note.includes('中字') ? links.map((l, n) => n === 0 && l.n === '連結' ? { ...l, n: '中字' } : l) : links,
       ...(auto ? { auto } : {}),
     });
   }
@@ -170,7 +206,7 @@ async function build(csv) {
 
 function report(headline) {
   const section = (name, list) => list.length ? `\n### ${name}\n${list.map(s => `- ${s}`).join('\n')}\n` : '';
-  const text = `## 影音新增試算表\n${headline}\n${section('跳過的列', notes.skipped)}${section('請檢查', notes.check)}`;
+  const text = `## 影音庫試算表\n${headline}\n${section('跳過的列', notes.skipped)}${section('請檢查', notes.check)}`;
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
 }
@@ -179,9 +215,20 @@ async function main() {
   const source = process.env.SHEET_CSV_URL;
   if (!source) return report('還沒設定試算表網址，跳過。');
 
-  const items = await build(await loadCsv(source));
+  const { categories } = readJson(path.join(ROOT, 'data', 'archive.json'), { categories: [] });
+  const previous = new Map(readJson(OUT, { items: [] }).items.map(it => [`${it.c}|${urlKey(it.links[0].u)}`, it]));
+  const items = [];
+  const counts = [];
+  // 只要有一個工作表讀不到就整個放棄，沿用上一次，避免整個分類突然消失
+  for (const name of Object.keys(TABS)) {
+    const category = categories.find(c => c.name === name);
+    if (!category) throw new Error(`影音庫沒有「${name}」這個分類，請檢查 data/archive.json`);
+    const got = await buildTab(name, await loadTab(source, name), category, previous);
+    items.push(...got);
+    counts.push(`${name} ${got.length}`);
+  }
   fs.writeFileSync(OUT, JSON.stringify({ items }, null, 1) + '\n', 'utf8');
-  report(`收錄 ${items.length} 筆，跳過 ${notes.skipped.length} 列。`);
+  report(`共 ${items.length} 筆（${counts.join('、')}），跳過 ${notes.skipped.length} 列。`);
 }
 
 // 讀不到試算表時保留上一次的 custom.json
