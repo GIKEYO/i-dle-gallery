@@ -124,18 +124,21 @@ async function loadTab(source, name) {
   }
 }
 
-// 連結欄可以寫「名稱 網址」，只寫網址時名稱是「連結」
-function parseLink(text) {
+// 連結欄可以寫「名稱 網址」。只寫網址時，名稱用該欄第一列的標題；標題是「連結1」這類就叫「連結」
+function parseLink(text, fallback) {
   const m = text.match(/^(.*?)\s*(https?:\/\/\S+)$/);
-  return m ? { n: m[1].trim() || '連結', u: m[2] } : null;
+  return m ? { n: m[1].trim() || fallback, u: m[2] } : null;
 }
 
 async function buildTab(name, csv, category, previous) {
   const rows = parseCsv(csv.replace(/^﻿/, ''));
   const header = (rows.shift() || []).map(h => h.trim());
   const idx = (n) => header.indexOf(n);
-  const linkCols = header.map((h, i) => /^連結\d+$/.test(h) ? i : -1).filter(i => i >= 0);
-  if (!linkCols.length) throw new Error(`「${name}」工作表找不到「連結1」欄位。收到的第一列是：${header.slice(0, 6).join(' / ').slice(0, 80) || '（空的）'}`);
+  // 「備註」右邊的每一欄都是連結欄；沒有「備註」欄時，只認「連結1」這類標題
+  const noteAt = idx('備註');
+  const linkCols = header.map((h, i) => (noteAt >= 0 ? i > noteAt : /^連結\d*$/.test(h)) ? i : -1).filter(i => i >= 0);
+  const labelOf = (i) => /^連結\s*\d*$/.test(header[i]) || !header[i] ? '連結' : header[i];
+  if (!linkCols.length || !header.some(h => /^連結\s*\d*$/.test(h))) throw new Error(`「${name}」工作表找不到「連結1」欄位。收到的第一列是：${header.slice(0, 6).join(' / ').slice(0, 80) || '（空的）'}`);
 
   const seen = new Set();
   const items = [];
@@ -147,15 +150,15 @@ async function buildTab(name, csv, category, previous) {
     if (note.startsWith('範例')) continue;
     if (note.includes('隱藏')) continue;
 
-    const cells = linkCols.map(c => (row[c] || '').trim()).filter(Boolean);
+    const cells = linkCols.map(c => [(row[c] || '').trim(), labelOf(c)]).filter(([text]) => text);
     if (!cells.length) {
       if (['日期', '標題', '節目／系列'].some(get)) skip('沒有填連結');
       continue;
     }
     const links = [];
     let bad = '';
-    for (const cell of cells) {
-      const link = parseLink(cell);
+    for (const [cell, label] of cells) {
+      const link = parseLink(cell, label);
       if (!link) { bad = cell; break; }
       if (!links.some(l => urlKey(l.u) === urlKey(link.u))) links.push(link);
     }
