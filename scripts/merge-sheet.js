@@ -138,7 +138,7 @@ async function buildTab(name, csv, category, previous) {
   const noteAt = idx('備註');
   const linkCols = header.map((h, i) => (noteAt >= 0 ? i > noteAt : /^連結\d*$/.test(h)) ? i : -1).filter(i => i >= 0);
   const labelOf = (i) => /^連結\s*\d*$/.test(header[i]) || !header[i] ? '連結' : header[i];
-  if (!linkCols.length || !header.some(h => /^連結\s*\d*$/.test(h))) throw new Error(`「${name}」工作表找不到「連結1」欄位。收到的第一列是：${header.slice(0, 6).join(' / ').slice(0, 80) || '（空的）'}`);
+  if (!linkCols.length) throw new Error(`「${name}」工作表找不到連結欄位（要有「備註」欄，連結放在它右邊）。收到的第一列是：${header.slice(0, 6).join(' / ').slice(0, 80) || '（空的）'}`);
 
   const seen = new Set();
   const items = [];
@@ -152,7 +152,7 @@ async function buildTab(name, csv, category, previous) {
 
     const cells = linkCols.map(c => [(row[c] || '').trim(), labelOf(c)]).filter(([text]) => text);
     if (!cells.length) {
-      if (['日期', '標題', '節目／系列'].some(get)) skip('沒有填連結');
+      if (['日期', '標題'].some(get)) skip('沒有填連結');
       continue;
     }
     const links = [];
