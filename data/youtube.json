@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T00:04:15.036Z",
+  "updatedAt": "2026-12-22T13:30:39.776Z",
   "playlists": {
     "videos": {
       "playlistId": "PLG8DKAYW6M264immTa4KjaGkYBF1FHJ5X",
@@ -430,18 +430,18 @@
           "publishedAt": "2025-05-19T09:04:08Z"
         },
         {
-          "videoId": "B0WWnKfat1A",
-          "title": "Wife (Wife)",
-          "thumbnail": "https://i.ytimg.com/vi/B0WWnKfat1A/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-01-29T09:00:12Z"
-        },
-        {
           "videoId": "KGKhqdtUWyU",
           "title": "LATATA (LATATA)",
           "thumbnail": "https://i.ytimg.com/vi/KGKhqdtUWyU/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2018-05-02T09:36:59Z"
+        },
+        {
+          "videoId": "B0WWnKfat1A",
+          "title": "Wife (Wife)",
+          "thumbnail": "https://i.ytimg.com/vi/B0WWnKfat1A/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-01-29T09:00:12Z"
         },
         {
           "videoId": "Gcp87-ZegRA",
@@ -598,18 +598,18 @@
           "publishedAt": "2021-01-11T09:13:50Z"
         },
         {
-          "videoId": "docmg0oGpXY",
-          "title": "Last Forever (Last Forever)",
-          "thumbnail": "https://i.ytimg.com/vi/docmg0oGpXY/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-07-08T09:00:35Z"
-        },
-        {
           "videoId": "7UQ7AVKsYvc",
           "title": "ESCAPE",
           "thumbnail": "https://i.ytimg.com/vi/7UQ7AVKsYvc/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2022-03-14T08:59:01Z"
+        },
+        {
+          "videoId": "docmg0oGpXY",
+          "title": "Last Forever (Last Forever)",
+          "thumbnail": "https://i.ytimg.com/vi/docmg0oGpXY/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-07-08T09:00:35Z"
         },
         {
           "videoId": "PCbx5U-S5ec",
@@ -654,18 +654,18 @@
           "publishedAt": "2026-03-11T04:01:35Z"
         },
         {
-          "videoId": "mBLy9FO88uY",
-          "title": "i'M THE TREND",
-          "thumbnail": "https://i.ytimg.com/vi/mBLy9FO88uY/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2020-07-06T09:01:38Z"
-        },
-        {
           "videoId": "dskxJLJzIws",
           "title": "Help Me",
           "thumbnail": "https://i.ytimg.com/vi/dskxJLJzIws/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2019-04-12T10:29:11Z"
+        },
+        {
+          "videoId": "mBLy9FO88uY",
+          "title": "i'M THE TREND",
+          "thumbnail": "https://i.ytimg.com/vi/mBLy9FO88uY/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2020-07-06T09:01:38Z"
         },
         {
           "videoId": "aa-970O1GEc",
@@ -717,6 +717,13 @@
           "publishedAt": "2026-07-06T09:02:48Z"
         },
         {
+          "videoId": "klKKrmRY2R8",
+          "title": "MAZE (MAZE)",
+          "thumbnail": "https://i.ytimg.com/vi/klKKrmRY2R8/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2018-05-02T09:37:26Z"
+        },
+        {
           "videoId": "m9SzjWF75GY",
           "title": "Show (Show)",
           "thumbnail": "https://i.ytimg.com/vi/m9SzjWF75GY/hqdefault.jpg",
@@ -729,13 +736,6 @@
           "thumbnail": "https://i.ytimg.com/vi/QKhpMrixFco/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2024-07-08T09:00:17Z"
-        },
-        {
-          "videoId": "klKKrmRY2R8",
-          "title": "MAZE (MAZE)",
-          "thumbnail": "https://i.ytimg.com/vi/klKKrmRY2R8/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:26Z"
         },
         {
           "videoId": "wxmuTI96h68",
@@ -752,18 +752,18 @@
           "publishedAt": "2021-01-11T09:13:50Z"
         },
         {
-          "videoId": "t0Dox99MAIc",
-          "title": "Neverland (Neverland)",
-          "thumbnail": "https://i.ytimg.com/vi/t0Dox99MAIc/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-07-08T09:00:42Z"
-        },
-        {
           "videoId": "iOoeLYqx3yI",
           "title": "All Night (All Night)",
           "thumbnail": "https://i.ytimg.com/vi/iOoeLYqx3yI/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2023-05-15T09:01:44Z"
+        },
+        {
+          "videoId": "t0Dox99MAIc",
+          "title": "Neverland (Neverland)",
+          "thumbnail": "https://i.ytimg.com/vi/t0Dox99MAIc/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2024-07-08T09:00:42Z"
         },
         {
           "videoId": "pnwHULh5PMI",
@@ -773,18 +773,18 @@
           "publishedAt": "2023-09-01T09:54:06Z"
         },
         {
-          "videoId": "_RAyfk0K_gA",
-          "title": "EMPIRE",
-          "thumbnail": "https://i.ytimg.com/vi/_RAyfk0K_gA/hqdefault.jpg",
-          "channelTitle": "WENGIE - Topic",
-          "publishedAt": "2019-10-17T11:16:47Z"
-        },
-        {
           "videoId": "tG8-iN9WC4c",
           "title": "Unstoppable (Unstoppable)",
           "thumbnail": "https://i.ytimg.com/vi/tG8-iN9WC4c/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2025-05-19T09:04:14Z"
+        },
+        {
+          "videoId": "_RAyfk0K_gA",
+          "title": "EMPIRE",
+          "thumbnail": "https://i.ytimg.com/vi/_RAyfk0K_gA/hqdefault.jpg",
+          "channelTitle": "WENGIE - Topic",
+          "publishedAt": "2019-10-17T11:16:47Z"
         },
         {
           "videoId": "SmuuDi5ZwOo",
@@ -829,13 +829,6 @@
           "publishedAt": "2022-03-14T08:59:00Z"
         },
         {
-          "videoId": "WzoexaKfeh8",
-          "title": "Flip It",
-          "thumbnail": "https://i.ytimg.com/vi/WzoexaKfeh8/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2024-09-22T10:00:27Z"
-        },
-        {
           "videoId": "SaRWYXkWvZI",
           "title": "POLAROID",
           "thumbnail": "https://i.ytimg.com/vi/SaRWYXkWvZI/hqdefault.jpg",
@@ -843,11 +836,18 @@
           "publishedAt": "2022-03-14T08:59:01Z"
         },
         {
-          "videoId": "_2iwrMT2r5s",
-          "title": "ALREADY",
-          "thumbnail": "https://i.ytimg.com/vi/_2iwrMT2r5s/hqdefault.jpg",
+          "videoId": "WzoexaKfeh8",
+          "title": "Flip It",
+          "thumbnail": "https://i.ytimg.com/vi/WzoexaKfeh8/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2022-03-14T08:59:01Z"
+          "publishedAt": "2024-09-22T10:00:27Z"
+        },
+        {
+          "videoId": "Pa551_NmsK0",
+          "title": "Light My Fire",
+          "thumbnail": "https://i.ytimg.com/vi/Pa551_NmsK0/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-06-04T10:08:59Z"
         },
         {
           "videoId": "MYVB3IlTIFs",
@@ -864,11 +864,11 @@
           "publishedAt": "2025-05-19T09:03:42Z"
         },
         {
-          "videoId": "Pa551_NmsK0",
-          "title": "Light My Fire",
-          "thumbnail": "https://i.ytimg.com/vi/Pa551_NmsK0/hqdefault.jpg",
+          "videoId": "_2iwrMT2r5s",
+          "title": "ALREADY",
+          "thumbnail": "https://i.ytimg.com/vi/_2iwrMT2r5s/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-06-04T10:08:59Z"
+          "publishedAt": "2022-03-14T08:59:01Z"
         },
         {
           "videoId": "AdSQi7-xT8Y",
@@ -948,18 +948,18 @@
           "publishedAt": "2019-02-27T05:13:32Z"
         },
         {
-          "videoId": "MIAtuJ31l98",
-          "title": "Put It Straight (싫다고 말해)",
-          "thumbnail": "https://i.ytimg.com/vi/MIAtuJ31l98/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2019-02-27T05:13:32Z"
-        },
-        {
           "videoId": "ehXwFRCvTa8",
           "title": "What’s in your house? (알고 싶어)",
           "thumbnail": "https://i.ytimg.com/vi/ehXwFRCvTa8/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2018-05-02T09:37:04Z"
+        },
+        {
+          "videoId": "MIAtuJ31l98",
+          "title": "Put It Straight (싫다고 말해)",
+          "thumbnail": "https://i.ytimg.com/vi/MIAtuJ31l98/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2019-02-27T05:13:32Z"
         },
         {
           "videoId": "luN0GTy2Nto",
@@ -983,11 +983,11 @@
           "publishedAt": "2018-05-02T09:37:14Z"
         },
         {
-          "videoId": "tujptltnMvM",
-          "title": "Fate (Japanese ver.)",
-          "thumbnail": "https://i.ytimg.com/vi/tujptltnMvM/hqdefault.jpg",
+          "videoId": "v8zTRXCgF1Y",
+          "title": "What's Your Name (What's Your Name)",
+          "thumbnail": "https://i.ytimg.com/vi/v8zTRXCgF1Y/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-09-25T15:02:02Z"
+          "publishedAt": "2019-02-27T05:13:33Z"
         },
         {
           "videoId": "k8pEDdNUvzI",
@@ -997,6 +997,13 @@
           "publishedAt": "2020-07-02T20:02:01Z"
         },
         {
+          "videoId": "tujptltnMvM",
+          "title": "Fate (Japanese ver.)",
+          "thumbnail": "https://i.ytimg.com/vi/tujptltnMvM/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2025-09-25T15:02:02Z"
+        },
+        {
           "videoId": "TAMmJfnUiBE",
           "title": "HWAA (English Ver.)",
           "thumbnail": "https://i.ytimg.com/vi/TAMmJfnUiBE/hqdefault.jpg",
@@ -1004,9 +1011,9 @@
           "publishedAt": "2021-01-27T09:02:10Z"
         },
         {
-          "videoId": "v8zTRXCgF1Y",
-          "title": "What's Your Name (What's Your Name)",
-          "thumbnail": "https://i.ytimg.com/vi/v8zTRXCgF1Y/hqdefault.jpg",
+          "videoId": "Q8RQiYxsQGk",
+          "title": "Blow Your Mind (Blow Your Mind)",
+          "thumbnail": "https://i.ytimg.com/vi/Q8RQiYxsQGk/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2019-02-27T05:13:33Z"
         },
@@ -1016,13 +1023,6 @@
           "thumbnail": "https://i.ytimg.com/vi/REj1gds2OGo/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2021-02-05T05:53:57Z"
-        },
-        {
-          "videoId": "Q8RQiYxsQGk",
-          "title": "Blow Your Mind (Blow Your Mind)",
-          "thumbnail": "https://i.ytimg.com/vi/Q8RQiYxsQGk/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2019-02-27T05:13:33Z"
         },
         {
           "videoId": "2DN9sZzIFrg",
@@ -1039,18 +1039,18 @@
           "publishedAt": "2018-11-19T10:16:16Z"
         },
         {
+          "videoId": "9qXLfXLluQI",
+          "title": "DON'T TEXT ME (DON'T TEXT ME)",
+          "thumbnail": "https://i.ytimg.com/vi/9qXLfXLluQI/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2018-05-02T09:37:16Z"
+        },
+        {
           "videoId": "RmLvEyEAPmQ",
           "title": "Upgrade (Upgrade)",
           "thumbnail": "https://i.ytimg.com/vi/RmLvEyEAPmQ/hqdefault.jpg",
           "channelTitle": "HyunA - Topic",
           "publishedAt": "2018-06-18T04:47:11Z"
-        },
-        {
-          "videoId": "FlpiE5vpEzY",
-          "title": "Farewell to the World",
-          "thumbnail": "https://i.ytimg.com/vi/FlpiE5vpEzY/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2025-10-02T15:04:31Z"
         },
         {
           "videoId": "RSFeRM-s7VE",
@@ -1060,11 +1060,11 @@
           "publishedAt": "2021-06-04T09:03:09Z"
         },
         {
-          "videoId": "9qXLfXLluQI",
-          "title": "DON'T TEXT ME (DON'T TEXT ME)",
-          "thumbnail": "https://i.ytimg.com/vi/9qXLfXLluQI/hqdefault.jpg",
+          "videoId": "FlpiE5vpEzY",
+          "title": "Farewell to the World",
+          "thumbnail": "https://i.ytimg.com/vi/FlpiE5vpEzY/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
-          "publishedAt": "2018-05-02T09:37:16Z"
+          "publishedAt": "2025-10-02T15:04:31Z"
         },
         {
           "videoId": "TKpzx1E3ywI",
@@ -1081,18 +1081,18 @@
           "publishedAt": "2021-06-04T10:08:55Z"
         },
         {
-          "videoId": "6T9HK7ktRxI",
-          "title": "Relay (iLYKE to Run Run Remix)",
-          "thumbnail": "https://i.ytimg.com/vi/6T9HK7ktRxI/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2019-02-09T10:18:15Z"
-        },
-        {
           "videoId": "EUDAEOscAtk",
           "title": "Young & One (Young & One)",
           "thumbnail": "https://i.ytimg.com/vi/EUDAEOscAtk/hqdefault.jpg",
           "channelTitle": "HyunA - Topic",
           "publishedAt": "2018-06-18T04:47:09Z"
+        },
+        {
+          "videoId": "6T9HK7ktRxI",
+          "title": "Relay (iLYKE to Run Run Remix)",
+          "thumbnail": "https://i.ytimg.com/vi/6T9HK7ktRxI/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2019-02-09T10:18:15Z"
         },
         {
           "videoId": "yi_mLufni2Y",
@@ -1102,18 +1102,18 @@
           "publishedAt": "2026-06-30T15:02:27Z"
         },
         {
-          "videoId": "n0T5Bg0F4Ps",
-          "title": "DUMDi DUMDi (Japanese Version)",
-          "thumbnail": "https://i.ytimg.com/vi/n0T5Bg0F4Ps/hqdefault.jpg",
-          "channelTitle": "i-dle - Topic",
-          "publishedAt": "2021-06-04T09:03:10Z"
-        },
-        {
           "videoId": "6V9zcApp9a8",
           "title": "Relay (hue Remix)",
           "thumbnail": "https://i.ytimg.com/vi/6V9zcApp9a8/hqdefault.jpg",
           "channelTitle": "i-dle - Topic",
           "publishedAt": "2019-02-09T10:16:16Z"
+        },
+        {
+          "videoId": "n0T5Bg0F4Ps",
+          "title": "DUMDi DUMDi (Japanese Version)",
+          "thumbnail": "https://i.ytimg.com/vi/n0T5Bg0F4Ps/hqdefault.jpg",
+          "channelTitle": "i-dle - Topic",
+          "publishedAt": "2021-06-04T09:03:10Z"
         },
         {
           "videoId": "aIDDre3KS_A",
