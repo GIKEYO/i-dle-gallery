@@ -2,10 +2,22 @@
 // ＋ data/programs.json（官方節目清單自動同步）
 (() => {
   const PAGE_SIZE = 40;
+  const NEW_DAYS = 14; // 發布後幾天內顯示「新增」
   const MEMBERS = ['MIYEON', 'MINNIE', 'SOYEON', 'YUQI', 'SHUHUA'];
   const YT = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/;
   const $ = (s) => document.querySelector(s);
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+
+  // 連結所屬平台：短標籤給按鈕用，full 給沒有縮圖時的底圖用
+  const PLATFORMS = [
+    { test: /youtu\.?be/, tag: 'YT', full: 'YouTube' },
+    { test: /bilibili|b23\.tv/, tag: 'B站', full: 'bilibili' },
+    { test: /weverse\.io/, tag: 'Weverse', full: 'Weverse' },
+    { test: /berriz\.in/, tag: 'Berriz', full: 'Berriz' },
+  ];
+  const platformOf = (url) => PLATFORMS.find(p => p.test.test(url));
+  // 以韓國日期計算
+  const newSince = new Date(Date.now() + 9 * 3600e3 - NEW_DAYS * 864e5).toISOString().slice(0, 10);
 
   const state = { c: '', m: '', q: '', year: '', sort: 'new', sub: false, group: false, page: 1 };
   let items = [];
@@ -61,7 +73,7 @@
         const artist = s.category === 'official' ? v.title.split(/['‘「『]/)[0].toUpperCase() : '';
         items.push({
           c: s.category, d, s: s.name, k: ep ? `#${ep[1]}` : '', t: v.title, song: '', who: '',
-          m: s.members || MEMBERS.filter(m => artist.includes(m)), new: 1,
+          m: s.members || MEMBERS.filter(m => artist.includes(m)),
           links: [{ n: '官方', u: `https://youtu.be/${v.videoId}` }],
         });
       });
@@ -88,7 +100,10 @@
     const tab = (key, value, label, n) =>
       `<button type="button" class="filter-btn ${state[key] === value ? 'active' : ''}" data-key="${key}" data-value="${value}" aria-pressed="${state[key] === value}">${esc(label)}${n === undefined ? '' : ` <small>${n}</small>`}</button>`;
     $('#catTabs').innerHTML = tab('c', '', '全部', items.length) +
-      categories.map(c => tab('c', c.key, c.name, items.filter(it => it.c === c.key).length)).join('');
+      categories.map(c => [c, items.filter(it => it.c === c.key).length])
+        // 沒有內容的分類先不顯示，有資料就會自動出現
+        .filter(([c, n]) => n || state.c === c.key)
+        .map(([c, n]) => tab('c', c.key, c.name, n)).join('');
     $('#memberTabs').innerHTML = tab('m', '', 'ALL') + MEMBERS.map(m => tab('m', m, m)).join('');
     $('#groupWrap').hidden = !state.m;
   }
@@ -96,8 +111,20 @@
   function linkHtml(l, i, j) {
     if (l.x) return `<span class="chip dead" title="這個連結已經失效">${esc(l.n)}</span>`;
     const yt = YT.test(l.u);
-    const host = yt ? 'YT' : /bilibili|b23\.tv/.test(l.u) ? 'B站' : '';
-    return `<a class="chip" href="${esc(l.u)}" target="_blank" rel="noopener"${yt ? ` data-play="${i}:${j}"` : ''}>${esc(l.n)}${host ? `<i>${host}</i>` : ''}</a>`;
+    const p = platformOf(l.u);
+    // 沒有另外取名的連結：Weverse／Berriz 直接寫平台名，其他寫「觀看」
+    const plain = l.n === '連結';
+    const name = !plain ? l.n : p && p.tag === p.full ? p.full : '觀看';
+    const host = p && p.tag !== name ? p.tag : '';
+    return `<a class="chip" href="${esc(l.u)}" target="_blank" rel="noopener"${yt ? ` data-play="${i}:${j}"` : ''}>${esc(name)}${host ? `<i>${host}</i>` : ''}</a>`;
+  }
+
+  // 抓不到 YouTube 縮圖時，用平台名稱當底圖，點了開原網頁
+  function placeholder(it) {
+    const l = it.links.find(x => !x.x);
+    const p = l && platformOf(l.u);
+    if (!l) return '<span>▶</span>';
+    return `<a class="thumb-platform${p ? ` is-${p.full.toLowerCase()}` : ''}" href="${esc(l.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${p ? p.full : '▶'}</a>`;
   }
 
   function renderList() {
@@ -114,11 +141,11 @@
       const ytLink = it.links.find(l => !l.x && YT.test(l.u));
       const thumb = ytLink
         ? `<img loading="lazy" src="https://i.ytimg.com/vi/${ytLink.u.match(YT)[1]}/mqdefault.jpg" alt="">`
-        : '<span>▶</span>';
+        : placeholder(it);
       return `<article class="watch-item">
         <div class="watch-thumb"${ytLink ? ` data-play="${i}:${it.links.indexOf(ytLink)}"` : ''}>${thumb}</div>
         <div class="watch-info">
-          <p class="watch-date">${it.d ? it.d.replace(/-/g, '.') : '日期未記載'}${it.new ? '<b class="new-badge">新增</b>' : ''}</p>
+          <p class="watch-date">${it.d ? it.d.replace(/-/g, '.') : '日期未記載'}${it.d >= newSince ? '<b class="new-badge">新增</b>' : ''}</p>
           <h3>${esc(title || it.s)}</h3>
           <p class="watch-meta">${meta.map(esc).join(' · ')}</p>
           <div class="chips">${it.links.length ? it.links.map((l, j) => linkHtml(l, i, j)).join('') : '<span class="chip none">尚無連結</span>'}</div>
@@ -147,7 +174,7 @@
     const id = l.u.match(YT)[1];
     const t = l.u.match(/[?&]t=(\d+)/);
     $('#videoFrame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1${t ? `&start=${t[1]}` : ''}" title="${esc(it.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    $('#videoMeta').textContent = [it.d, it.t || it.song, l.n].filter(Boolean).join('  ·  ');
+    $('#videoMeta').textContent = [it.d, it.t || it.song, l.n === '連結' ? '' : l.n].filter(Boolean).join('  ·  ');
     $('#videoLink').href = l.u;
     $('#videoBox').classList.add('open');
     $('#videoBox').setAttribute('aria-hidden', 'false');
@@ -214,6 +241,11 @@
     bind();
     renderTabs();
     renderList();
+    // 手機上按鈕是一排左右滑動，開啟時先捲到選中的那顆
+    document.querySelectorAll('.filters').forEach(row => {
+      const on = row.querySelector('.active');
+      if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 24;
+    });
   }
 
   init().catch(err => {
