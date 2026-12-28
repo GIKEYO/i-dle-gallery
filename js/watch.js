@@ -30,7 +30,7 @@
     state.c = p.get('c') || '';
     state.m = MEMBERS.includes(p.get('m')) ? p.get('m') : '';
     state.q = p.get('q') || '';
-    state.year = p.get('year') || '';
+    state.year = /^\d{4}$/.test(p.get('year') || '') ? p.get('year') : '';
     state.sort = p.get('sort') === 'old' ? 'old' : 'new';
     state.sub = p.get('sub') === '1';
     state.group = p.get('group') === '1';
@@ -82,18 +82,24 @@
 
   const hasSub = (it) => it.links.some(l => !l.x && l.n.includes('中字'));
 
-  function filtered() {
+  function filtered(year = state.year) {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     const list = items.filter(it => {
       if (state.c && it.c !== state.c) return false;
       if (state.m && !(it.m.includes(state.m) || (state.group && !it.m.length))) return false;
-      if (state.year && !it.d.startsWith(state.year)) return false;
+      if (year && !it.d.startsWith(year)) return false;
       if (state.sub && !hasSub(it)) return false;
       return words.every(w => it.hay.includes(w));
     });
     // 沒有日期的一律排最後
     const dir = state.sort === 'old' ? 1 : -1;
     return list.sort((a, b) => (!a.d - !b.d) || a.d.localeCompare(b.d) * dir);
+  }
+
+  function countYears(list) {
+    const n = {};
+    list.forEach(it => { const y = it.d.slice(0, 4); n[y] = (n[y] || 0) + 1; });
+    return n;
   }
 
   function renderTabs() {
@@ -106,6 +112,12 @@
         .map(([c, n]) => tab('c', c.key, c.name, n)).join('');
     $('#memberTabs').innerHTML = tab('m', '', 'ALL') + MEMBERS.map(m => tab('m', m, m)).join('');
     $('#groupWrap').hidden = !state.m;
+    // 年份的筆數跟著目前的分類、成員、搜尋變動
+    const inYear = countYears(filtered(''));
+    const years = Object.keys(inYear).filter(Boolean);
+    if (state.year && !inYear[state.year]) years.push(state.year);
+    $('#yearTabs').innerHTML = tab('year', '', '全部年份') +
+      years.sort().reverse().map(y => tab('year', y, y, inYear[y] || 0)).join('');
   }
 
   function linkHtml(l, i, j) {
@@ -135,14 +147,20 @@
     $('#count').textContent = `${list.length} 筆${pages > 1 ? ` · ${state.page}/${pages}` : ''}`;
     const names = Object.fromEntries(categories.map(c => [c.key, c.name]));
 
+    const inYear = countYears(list);
+    let year = null;
     $('#list').innerHTML = shown.length ? shown.map((it, i) => {
+      // 換年份時插入年份標題
+      const y = it.d.slice(0, 4);
+      const head = y === year ? '' : `<h3 class="year-head">${y || '日期未記載'} <small>${inYear[y]} 筆</small></h3>`;
+      year = y;
       const title = [it.t, it.song && it.song !== it.t ? it.song : ''].filter(Boolean).join(' — ');
       const meta = [names[it.c], it.s && !/^\d{4}年?$/.test(it.s) && it.s !== names[it.c] ? it.s : '', it.k, it.who].filter(Boolean);
       const ytLink = it.links.find(l => !l.x && YT.test(l.u));
       const thumb = ytLink
         ? `<img loading="lazy" src="https://i.ytimg.com/vi/${ytLink.u.match(YT)[1]}/mqdefault.jpg" alt="">`
         : placeholder(it);
-      return `<article class="watch-item">
+      return `${head}<article class="watch-item">
         <div class="watch-thumb"${ytLink ? ` data-play="${i}:${it.links.indexOf(ytLink)}"` : ''}>${thumb}</div>
         <div class="watch-info">
           <p class="watch-date">${it.d ? it.d.replace(/-/g, '.') : '日期未記載'}${it.d >= newSince ? '<b class="new-badge">新增</b>' : ''}</p>
@@ -188,7 +206,6 @@
 
   function bind() {
     $('#q').value = state.q;
-    $('#year').value = state.year;
     $('#sort').value = state.sort;
     $('#sub').checked = state.sub;
     $('#group').checked = state.group;
@@ -196,7 +213,6 @@
     const apply = (patch) => { Object.assign(state, { page: 1 }, patch); renderTabs(); renderList(); };
     let timer;
     $('#q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => apply({ q: e.target.value }), 200); });
-    $('#year').addEventListener('change', e => apply({ year: e.target.value }));
     $('#sort').addEventListener('change', e => apply({ sort: e.target.value }));
     $('#sub').addEventListener('change', e => apply({ sub: e.target.checked }));
     $('#group').addEventListener('change', e => apply({ group: e.target.checked }));
@@ -234,8 +250,6 @@
     items.forEach(it => {
       it.hay = [it.d, it.d.replace(/-/g, '').slice(2), names[it.c], it.s, it.k, it.t, it.song, it.who, ...it.m].join(' ').toLowerCase();
     });
-    const years = [...new Set(items.map(it => it.d.slice(0, 4)).filter(Boolean))].sort().reverse();
-    $('#year').insertAdjacentHTML('beforeend', years.map(y => `<option value="${y}">${y}</option>`).join(''));
     $('#note').innerHTML = !items.length ? '' : `影片版權屬原上傳者與權利人；劃掉的連結代表已失效。`;
     readUrl();
     bind();
