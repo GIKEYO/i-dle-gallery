@@ -19,7 +19,7 @@
   // 以韓國日期計算
   const newSince = new Date(Date.now() + 9 * 3600e3 - NEW_DAYS * 864e5).toISOString().slice(0, 10);
 
-  const state = { c: '', m: '', q: '', year: '', sort: 'new', sub: false, group: false, page: 1 };
+  const state = { c: '', m: '', q: '', year: '', sort: 'new', sub: false, group: true, page: 1 };
   let items = [];
   let categories = [];
   let shown = [];
@@ -33,7 +33,7 @@
     state.year = /^\d{4}$/.test(p.get('year') || '') ? p.get('year') : '';
     state.sort = p.get('sort') === 'old' ? 'old' : 'new';
     state.sub = p.get('sub') === '1';
-    state.group = p.get('group') === '1';
+    state.group = p.get('group') !== '0'; // 選成員時預設也列出沒標成員的影片
     state.page = Math.max(1, parseInt(p.get('page'), 10) || 1);
   }
 
@@ -42,7 +42,7 @@
     ['c', 'm', 'q', 'year'].forEach(k => state[k] && p.set(k, state[k]));
     if (state.sort === 'old') p.set('sort', 'old');
     if (state.sub) p.set('sub', '1');
-    if (state.group && state.m) p.set('group', '1');
+    if (!state.group && state.m) p.set('group', '0');
     if (state.page > 1) p.set('page', state.page);
     const s = p.toString();
     history.replaceState(null, '', s ? `?${s}` : location.pathname);
